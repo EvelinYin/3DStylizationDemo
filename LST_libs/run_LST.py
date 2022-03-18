@@ -7,8 +7,8 @@ import torchvision.utils as vutils
 import torch.backends.cudnn as cudnn
 #from libs.utils import print_options
 import sys
-sys.path.insert(1, os.path.join(sys.path[0], '..'))
-import models
+# sys.path.insert(1, os.path.join(sys.path[0], '..'))
+from .models import encoder3,encoder4,decoder3,decoder4
 
 
 def LST_run(parser):
