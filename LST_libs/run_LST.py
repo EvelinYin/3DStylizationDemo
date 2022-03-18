@@ -6,7 +6,9 @@ from .Matrix import MulLayer
 import torchvision.utils as vutils
 import torch.backends.cudnn as cudnn
 #from libs.utils import print_options
-from .. import models
+import sys
+sys.path.insert(1, os.path.join(sys.path[0], '..'))
+import models
 
 
 def run_LST(parser):
