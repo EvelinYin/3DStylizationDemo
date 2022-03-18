@@ -8,10 +8,10 @@ import cv2
 import argparse
 
 from torchvision.transforms import Compose
-from dpt_depth import DPTDepthModel
-from midas_net import MidasNet
-from midas_net_custom import MidasNet_small
-from transforms import Resize, NormalizeImage, PrepareForNet
+from .dpt_depth import DPTDepthModel
+from .midas_net import MidasNet
+from .midas_net_custom import MidasNet_small
+from .transforms import Resize, NormalizeImage, PrepareForNet
 
 
 def run_depth(input_path, output_path, model_path, model_type="large", optimize=True):
