@@ -64,7 +64,8 @@ if __name__ == "__main__":
     }
 
     if args.model_weights is None:
-        args.model_weights = default_models[args.model_type]
+        args.model_weights = "models/dpt_large-midas-2f21e586.pt"
+        # args.model_weights = default_models[args.model_type]
 
     # set torch options
     torch.backends.cudnn.enabled = True
