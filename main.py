@@ -1,6 +1,6 @@
 import argparse
-from LST_libs.run_LST import run_LST
-from Midas_lib.run_depth import run_depth
+from LST_libs.run_LST import LST_run
+from Midas_lib.run_depth import depth_run
 import torch
 
 
@@ -71,7 +71,7 @@ if __name__ == "__main__":
     torch.backends.cudnn.benchmark = True
 
     # compute depth maps
-    run_depth(args.contentPath, args.depth_out, args.model_weights, args.model_type, args.optimize)
+    depth_run(args.contentPath, args.depth_out, args.model_weights, args.model_type, args.optimize)
 
     # comput LST
-    run_LST(parser)
+    LST_run(parser)

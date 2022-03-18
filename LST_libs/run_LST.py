@@ -11,7 +11,7 @@ sys.path.insert(1, os.path.join(sys.path[0], '..'))
 import models
 
 
-def run_LST(parser):
+def LST_run(parser):
     ################# PREPARATIONS #################
     opt = parser.parse_args()
     opt.cuda = torch.cuda.is_available()

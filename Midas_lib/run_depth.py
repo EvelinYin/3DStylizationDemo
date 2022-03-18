@@ -14,7 +14,7 @@ from .midas_net_custom import MidasNet_small
 from .transforms import Resize, NormalizeImage, PrepareForNet
 
 
-def run_depth(input_path, output_path, model_path, model_type="large", optimize=True):
+def depth_run(input_path, output_path, model_path, model_type="large", optimize=True):
     """Run MonoDepthNN to compute depth maps.
 
     Args:
