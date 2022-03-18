@@ -3,7 +3,7 @@
 import os
 import glob
 import torch
-from utils import read_image,write_depth
+from .utils import read_image,write_depth
 import cv2
 import argparse
 
