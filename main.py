@@ -1,6 +1,6 @@
 import argparse
-from LST_libs import run_LST
-from Midas_lib import run_depth
+from LST_libs.run_LST import run_LST
+from Midas_lib.run_depth import run_depth
 import torch
 
 
