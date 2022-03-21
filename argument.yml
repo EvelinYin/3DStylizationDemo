@@ -1,0 +1,53 @@
+depth_edge_model_ckpt: checkpoints/edge-model.pth
+depth_feat_model_ckpt: checkpoints/depth-model.pth
+rgb_feat_model_ckpt: checkpoints/color-model.pth
+MiDaS_model_ckpt: MiDaS/model.pt
+use_boostmonodepth: False
+fps: 40
+num_frames: 240
+# LeReS
+x_shift_range: [0, -0.01] # [0, 0, -0.01, -0.01]
+y_shift_range: [0, -0.01] # [0, 0, -0.01, 0]
+z_shift_range: [-0.05, -0.05] # [-0.05, -0.05, -0.05, -0.05]
+# MiDaS
+# x_shift_range: [0.00, 0.00, -0.015, -0.015]
+# y_shift_range: [0.00, 0.00, -0.015, -0.00]
+# z_shift_range: [-0.05, -0.05, -0.05, -0.05]
+traj_types: ['double-straight-line', 'circle'] # ['double-straight-line', 'double-straight-line', 'circle', 'circle'] # ['double-straight-line', 'double-straight-line', 'circle', 'circle']
+video_postfix: ['zoom-in', 'circle'] # ['dolly-zoom-in', 'zoom-in', 'circle', 'swing']
+specific: ''
+longer_side_len: 1080 # 448 # 960
+src_folder: ./input
+depth_folder: ./depth
+mesh_folder: ./mesh
+video_folder: ./video
+ldi_folder: ./ldi
+load_ply: False
+save_ply: True
+inference_video: True
+gpu_ids: 1
+offscreen_rendering: False
+img_format: '.jpg'
+depth_format: '.pfm'
+require_midas: False
+depth_threshold: 0.04
+ext_edge_threshold: 0.002
+sparse_iter: 5
+filter_size: [7, 7, 5, 5, 5] # [5, 5, 3, 3, 3] # [7, 7, 5, 5, 5]
+sigma_s: 4 # 2 # 4.0
+sigma_r: 0.5
+redundant_number: 12
+background_thickness: 70 # 32 # 70
+context_thickness: 140 # 64 # 140
+background_thickness_2: 70 # 32 # 70
+context_thickness_2: 70 # 32 # 70
+discount_factor: 1.00
+log_depth: True
+largest_size: 512 # 256 # 512
+depth_edge_dilate: 10 # 4 # 10
+depth_edge_dilate_2: 5 # 2 # 5
+extrapolate_border: True
+extrapolation_thickness: 60 # 32 # 60
+repeat_inpaint_edge: True
+crop_border: [0.03, 0.03, 0.05, 0.03]
+anti_flickering: True
