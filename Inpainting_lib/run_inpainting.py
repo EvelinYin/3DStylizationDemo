@@ -1,6 +1,7 @@
 import yaml
 import os
-from utils import get_MiDaS_samples, read_MiDaS_depth
+os.environ['MKL_THREADING_LAYER'] = 'GNU'
+from .utils import get_MiDaS_samples, read_MiDaS_depth
 from tqdm import tqdm
 import imageio
 import time
