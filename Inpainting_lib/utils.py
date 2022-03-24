@@ -25,7 +25,7 @@ from mpl_toolkits.mplot3d import Axes3D
 import time
 from scipy.interpolate import interp1d
 from collections import namedtuple
-from dpt_utils import read_pfm
+from .dpt_utils import read_pfm
 
 def path_planning(num_frames, x, y, z, path_type=''):
     if path_type == 'straight-line':
