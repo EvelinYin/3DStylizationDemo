@@ -8,6 +8,10 @@ from dpt_utils import read_pfm
 import numpy as np
 import cv2
 from bilateral_filtering import sparse_bilateral_filtering
+import torch
+from networks import Inpaint_Color_Net, Inpaint_Depth_Net, Inpaint_Edge_Net
+from mesh import write_ply, read_ply, output_3d_photo
+import copy
 
 def paint_run(args):
     # inpainting config
@@ -58,3 +62,65 @@ def paint_run(args):
             depth = vis_depths[-1]
             model = None
             torch.cuda.empty_cache()
+            print("Start Running 3D_Photo ...")
+            print(f"Loading edge model at {time.time()}")
+            depth_edge_model = Inpaint_Edge_Net(init_weights=True)
+            depth_edge_weight = torch.load(config['depth_edge_model_ckpt'],
+                                        map_location=torch.device(device))
+            depth_edge_model.load_state_dict(depth_edge_weight)
+            depth_edge_model = depth_edge_model.to(device)
+            depth_edge_model.eval()
+
+            print(f"Loading depth model at {time.time()}")
+            depth_feat_model = Inpaint_Depth_Net()
+            depth_feat_weight = torch.load(config['depth_feat_model_ckpt'],
+                                        map_location=torch.device(device))
+            depth_feat_model.load_state_dict(depth_feat_weight, strict=True)
+            depth_feat_model = depth_feat_model.to(device)
+            depth_feat_model.eval()
+            depth_feat_model = depth_feat_model.to(device)
+            print(f"Loading rgb model at {time.time()}")
+            rgb_model = Inpaint_Color_Net()
+            rgb_feat_weight = torch.load(config['rgb_feat_model_ckpt'],
+                                        map_location=torch.device(device))
+            rgb_model.load_state_dict(rgb_feat_weight)
+            rgb_model.eval()
+            rgb_model = rgb_model.to(device)
+            graph = None
+
+
+            print(f"Writing depth ply (and basically doing everything) at {time.time()}")
+            rt_info = write_ply(image,
+                              depth,
+                              sample['int_mtx'],
+                              mesh_fi,
+                              config,
+                              rgb_model,
+                              depth_edge_model,
+                              depth_edge_model,
+                              depth_feat_model)
+            
+            
+            if rt_info is False:
+                continue
+            rgb_model = None
+            color_feat_model = None
+            depth_edge_model = None
+            depth_feat_model = None
+            torch.cuda.empty_cache()
+        
+        # if config['save_ply'] is True or config['load_ply'] is True:
+        verts, colors, faces, Height, Width, hFov, vFov = read_ply(mesh_fi)
+
+
+        print(f"Making video at {time.time()}")
+        videos_poses, video_basename = copy.deepcopy(sample['tgts_poses']), sample['tgt_name']
+        top = (config.get('original_h') // 2 - sample['int_mtx'][1, 2] * config['output_h'])
+        left = (config.get('original_w') // 2 - sample['int_mtx'][0, 2] * config['output_w'])
+        down, right = top + config['output_h'], left + config['output_w']
+        border = [int(xx) for xx in [top, down, left, right]]
+        normal_canvas, all_canvas = output_3d_photo(verts.copy(), colors.copy(), faces.copy(), copy.deepcopy(Height), copy.deepcopy(Width), copy.deepcopy(hFov), copy.deepcopy(vFov),
+                            copy.deepcopy(sample['tgt_pose']), sample['video_postfix'], copy.deepcopy(sample['ref_pose']), copy.deepcopy(config['video_folder']),
+                            image.copy(), copy.deepcopy(sample['int_mtx']), config, image,
+                            videos_poses, video_basename, config.get('original_h'), config.get('original_w'), border=border, depth=depth, normal_canvas=normal_canvas, all_canvas=all_canvas,
+                            mean_loc_depth=mean_loc_depth)

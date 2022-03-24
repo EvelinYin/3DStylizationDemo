@@ -1,6 +1,7 @@
 import argparse
 from LST_libs.run_LST import LST_run
 from Midas_lib.run_depth import depth_run
+from Inpainting_lib.run_inpainting import paint_run
 import torch
 
 
@@ -72,8 +73,9 @@ if __name__ == "__main__":
     depth_run(args.contentPath, args.depth_out, args.model_weights, args.model_type, args.optimize)
 
     # compute LST
-    LST_run(parser)
+    LST_run(args)
 
     # compute inpainting
+    paint_run(args)
 
 
