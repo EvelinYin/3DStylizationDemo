@@ -5,13 +5,13 @@ from .utils import get_MiDaS_samples, read_MiDaS_depth
 from tqdm import tqdm
 import imageio
 import time
-from dpt_utils import read_pfm
+from .dpt_utils import read_pfm
 import numpy as np
 import cv2
-from bilateral_filtering import sparse_bilateral_filtering
+from .bilateral_filtering import sparse_bilateral_filtering
 import torch
-from networks import Inpaint_Color_Net, Inpaint_Depth_Net, Inpaint_Edge_Net
-from mesh import write_ply, read_ply, output_3d_photo
+from .networks import Inpaint_Color_Net, Inpaint_Depth_Net, Inpaint_Edge_Net
+from .mesh import write_ply, read_ply, output_3d_photo
 import copy
 
 def paint_run(args):
