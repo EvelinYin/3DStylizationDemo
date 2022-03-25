@@ -17,7 +17,7 @@ traj_types: ['double-straight-line', 'circle'] # ['double-straight-line', 'doubl
 video_postfix: ['zoom-in', 'circle'] # ['dolly-zoom-in', 'zoom-in', 'circle', 'swing']
 specific: ''
 longer_side_len: 1080 # 448 # 960
-src_folder: ../LST_out
+src_folder: ./data/content
 depth_folder: ../depth_out
 mesh_folder: ../mesh_out
 video_folder: ./video
