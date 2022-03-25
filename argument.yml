@@ -18,10 +18,10 @@ video_postfix: ['zoom-in', 'circle'] # ['dolly-zoom-in', 'zoom-in', 'circle', 's
 specific: ''
 longer_side_len: 1080 # 448 # 960
 src_folder: ./data/content
-depth_folder: ../depth_out
-mesh_folder: ../mesh_out
+depth_folder: ./depth_out
+mesh_folder: ./mesh_out
 video_folder: ./video
-ldi_folder: ../ldi
+ldi_folder: ./ldi
 load_ply: False
 save_ply: True
 inference_video: True

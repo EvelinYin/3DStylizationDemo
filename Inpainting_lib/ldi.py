@@ -42,7 +42,8 @@ print(f"running on device {device}")
 
 print(f"Loading edge model at {time.time()}")
 depth_edge_model = Inpaint_Edge_Net(init_weights=True)
-depth_edge_weight = torch.load(config['depth_edge_model_ckpt'],
+depth_edge_weight = torch.load(config['depth_edge_model_ckpt']
+,
                                map_location=torch.device(device))
 depth_edge_model.load_state_dict(depth_edge_weight)
 depth_edge_model.eval()

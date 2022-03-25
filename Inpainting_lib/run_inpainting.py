@@ -13,6 +13,8 @@ import torch
 from .networks import Inpaint_Color_Net, Inpaint_Depth_Net, Inpaint_Edge_Net
 from .mesh import write_ply, read_ply, output_3d_photo
 import copy
+from mesh import write_ldi
+import scipy.io as sio
 
 def paint_run(args):
     # inpainting config
@@ -22,8 +24,14 @@ def paint_run(args):
     os.makedirs(config['video_folder'], exist_ok=True)
     os.makedirs(config['depth_folder'], exist_ok=True)
 
+    os.makedirs(config['depth_folder'], exist_ok=True)
+    os.makedirs(config['ldi_folder'], exist_ok=True)
+    os.makedirs(os.path.join(config['ldi_folder'], 'image'), exist_ok=True)
+    os.makedirs(os.path.join(config['ldi_folder'], 'ldi'), exist_ok=True)
+
     # input folder list
     sample_list = get_MiDaS_samples(config['src_folder'], config['depth_folder'], config, config['specific'])
+    normal_canvas, all_canvas = None, None
 
     # check gpu or cpu
     if isinstance(config["gpu_ids"], int) and (config["gpu_ids"] >= 0):
@@ -111,17 +119,50 @@ def paint_run(args):
             torch.cuda.empty_cache()
         
         # if config['save_ply'] is True or config['load_ply'] is True:
-        verts, colors, faces, Height, Width, hFov, vFov = read_ply(mesh_fi)
+            verts, colors, faces, Height, Width, hFov, vFov = read_ply(mesh_fi)
+
+            exist_pcd = os.listdir(os.path.join(config['ldi_folder'], 'ldi'))
+
+            print(f"Writing LDI (and basically doing everything) at {time.time()}")
+            xyz, rgb, image = write_ldi(image,
+                                    depth,
+                                    sample['int_mtx'],
+                                    config,
+                                    rgb_model,
+                                    depth_edge_model,
+                                    depth_edge_model,
+                                    depth_feat_model)
+
+            h, w = config['original_h'], config['original_w']
+            print('original height {:d}, width {:d}'.format(h, w))
+            ph, pw = image.shape[:2]
+            print('outpainted height {:d}, width {:d}'.format(ph, pw))
+            y = xyz[:, 0] - (ph - h) // 2
+            x = xyz[:, 1] - (pw - w) // 2
+            xyz[:, 0], xyz[:, 1] = x, y
+            xyz[:, -1] *= -1
+            out = {'uv': xyz[..., :2].astype(np.int16), 
+                'z': xyz[..., 2:].astype(np.float32), 
+                'rgb': rgb, 
+                'h': h, 
+                'w': w, 
+                'full_h': image.shape[0], 
+                'full_w': image.shape[1], 
+                'fov': 60}
+            sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(sample['src_pair_name'])), out, do_compression=True)
+            cv2.imwrite(os.path.join(config['ldi_folder'], 'image', '{:s}.png'.format(sample['src_pair_name'])), image[..., ::-1])
+            torch.cuda.empty_cache()
 
 
-        print(f"Making video at {time.time()}")
-        videos_poses, video_basename = copy.deepcopy(sample['tgts_poses']), sample['tgt_name']
-        top = (config.get('original_h') // 2 - sample['int_mtx'][1, 2] * config['output_h'])
-        left = (config.get('original_w') // 2 - sample['int_mtx'][0, 2] * config['output_w'])
-        down, right = top + config['output_h'], left + config['output_w']
-        border = [int(xx) for xx in [top, down, left, right]]
-        normal_canvas, all_canvas = output_3d_photo(verts.copy(), colors.copy(), faces.copy(), copy.deepcopy(Height), copy.deepcopy(Width), copy.deepcopy(hFov), copy.deepcopy(vFov),
-                            copy.deepcopy(sample['tgt_pose']), sample['video_postfix'], copy.deepcopy(sample['ref_pose']), copy.deepcopy(config['video_folder']),
-                            image.copy(), copy.deepcopy(sample['int_mtx']), config, image,
-                            videos_poses, video_basename, config.get('original_h'), config.get('original_w'), border=border, depth=depth, normal_canvas=normal_canvas, all_canvas=all_canvas,
-                            mean_loc_depth=mean_loc_depth)
+
+        # print(f"Making video at {time.time()}")
+        # videos_poses, video_basename = copy.deepcopy(sample['tgts_poses']), sample['tgt_name']
+        # top = (config.get('original_h') // 2 - sample['int_mtx'][1, 2] * config['output_h'])
+        # left = (config.get('original_w') // 2 - sample['int_mtx'][0, 2] * config['output_w'])
+        # down, right = top + config['output_h'], left + config['output_w']
+        # border = [int(xx) for xx in [top, down, left, right]]
+        # normal_canvas, all_canvas = output_3d_photo(verts.copy(), colors.copy(), faces.copy(), copy.deepcopy(Height), copy.deepcopy(Width), copy.deepcopy(hFov), copy.deepcopy(vFov),
+        #                     copy.deepcopy(sample['tgt_pose']), sample['video_postfix'], copy.deepcopy(sample['ref_pose']), copy.deepcopy(config['video_folder']),
+        #                     image.copy(), copy.deepcopy(sample['int_mtx']), config, image,
+        #                     videos_poses, video_basename, config.get('original_h'), config.get('original_w'), border=border, depth=depth, normal_canvas=normal_canvas, all_canvas=all_canvas,
+        #                     mean_loc_depth=mean_loc_depth)
