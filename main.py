@@ -15,7 +15,7 @@ if __name__ == "__main__":
     # )
 
     parser.add_argument('-o', '--depth_out', 
-        default='depth',
+        default='depth_out',
         help='folder for output images'
     )
 
