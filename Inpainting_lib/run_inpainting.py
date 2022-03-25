@@ -13,7 +13,7 @@ import torch
 from .networks import Inpaint_Color_Net, Inpaint_Depth_Net, Inpaint_Edge_Net
 from .mesh import write_ply, read_ply, output_3d_photo
 import copy
-from mesh import write_ldi
+from .mesh import write_ldi
 import scipy.io as sio
 
 def paint_run(args):
