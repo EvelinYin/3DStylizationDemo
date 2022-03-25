@@ -54,6 +54,7 @@ def paint_run(args):
 
         data, _ = read_pfm(sample['depth_fi'])
         config['output_h'], config['output_w'] = data.shape[:2]
+        config['original_h'], config['original_w'] = config['output_h'], config['output_w']
 
         if image.ndim == 2:
             image = image[..., None].repeat(3, -1)
