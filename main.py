@@ -76,7 +76,7 @@ if __name__ == "__main__":
     LST_run(parser)
 
     # compute inpainting
-    paint_run(parser)
-    
+    paint_run(args)
+
 
 
