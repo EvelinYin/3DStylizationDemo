@@ -36,12 +36,12 @@ def LST_run(parser):
     content_loader = torch.utils.data.DataLoader(dataset=content_dataset,
                                                 batch_size = opt.batchSize,
                                                 shuffle = False,
-                                                num_workers = 1)
+                                                num_workers = 0)
     style_dataset = Dataset(opt.stylePath,opt.loadSize,opt.fineSize,test=True)
     style_loader = torch.utils.data.DataLoader(dataset=style_dataset,
                                             batch_size = opt.batchSize,
                                             shuffle = False,
-                                            num_workers = 1)
+                                            num_workers = 0)
 
     ################# MODEL #################
     if(opt.layer == 'r31'):

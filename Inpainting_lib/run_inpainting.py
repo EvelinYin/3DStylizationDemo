@@ -40,12 +40,13 @@ def paint_run(args):
         device = "cpu"
 
     print(f"running on device {device}")
-
+    print(len(sample_list))
 
     #  inpainting
     for idx in tqdm(range(len(sample_list))):
         depth = None
         sample = sample_list[idx]
+        
         print("Current Source ==> ", sample['src_pair_name'])
         mesh_fi = os.path.join(config['mesh_folder'], sample['src_pair_name'] +'.ply')
         image = imageio.imread(sample['ref_img_fi'])
@@ -99,30 +100,30 @@ def paint_run(args):
             graph = None
 
 
-            # print(f"Writing depth ply (and basically doing everything) at {time.time()}")
-            # rt_info = write_ply(image,
-            #                   depth,
-            #                   sample['int_mtx'],
-            #                   mesh_fi,
-            #                   config,
-            #                   rgb_model,
-            #                   depth_edge_model,
-            #                   depth_edge_model,
-            #                   depth_feat_model)
+            print(f"Writing depth ply (and basically doing everything) at {time.time()}")
+            rt_info = write_ply(image,
+                              depth,
+                              sample['int_mtx'],
+                              mesh_fi,
+                              config,
+                              rgb_model,
+                              depth_edge_model,
+                              depth_edge_model,
+                              depth_feat_model)
             
             
-            # if rt_info is False:
-            #     continue
-            # rgb_model = None
-            # color_feat_model = None
-            # depth_edge_model = None
-            # depth_feat_model = None
-            # torch.cuda.empty_cache()
+            if rt_info is False:
+                continue
+            rgb_model = None
+            color_feat_model = None
+            depth_edge_model = None
+            depth_feat_model = None
+            torch.cuda.empty_cache()
         
         # if config['save_ply'] is True or config['load_ply'] is True:
-            verts, colors, faces, Height, Width, hFov, vFov = read_ply(mesh_fi)
+            # verts, colors, faces, Height, Width, hFov, vFov = read_ply(mesh_fi)
 
-            exist_pcd = os.listdir(os.path.join(config['ldi_folder'], 'ldi'))
+            # exist_pcd = os.listdir(os.path.join(config['ldi_folder'], 'ldi'))
 
             print(f"Writing LDI (and basically doing everything) at {time.time()}")
             xyz, rgb, image = write_ldi(image,
