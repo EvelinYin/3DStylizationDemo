@@ -100,25 +100,25 @@ def paint_run(args):
             graph = None
 
 
-            print(f"Writing depth ply (and basically doing everything) at {time.time()}")
-            rt_info = write_ply(image,
-                              depth,
-                              sample['int_mtx'],
-                              mesh_fi,
-                              config,
-                              rgb_model,
-                              depth_edge_model,
-                              depth_edge_model,
-                              depth_feat_model)
+            # print(f"Writing depth ply (and basically doing everything) at {time.time()}")
+            # rt_info = write_ply(image,
+            #                   depth,
+            #                   sample['int_mtx'],
+            #                   mesh_fi,
+            #                   config,
+            #                   rgb_model,
+            #                   depth_edge_model,
+            #                   depth_edge_model,
+            #                   depth_feat_model)
             
             
-            if rt_info is False:
-                continue
-            rgb_model = None
-            color_feat_model = None
-            depth_edge_model = None
-            depth_feat_model = None
-            torch.cuda.empty_cache()
+            # if rt_info is False:
+            #     continue
+            # rgb_model = None
+            # color_feat_model = None
+            # depth_edge_model = None
+            # depth_feat_model = None
+            # torch.cuda.empty_cache()
         
         # if config['save_ply'] is True or config['load_ply'] is True:
             # verts, colors, faces, Height, Width, hFov, vFov = read_ply(mesh_fi)
