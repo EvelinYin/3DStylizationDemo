@@ -18,7 +18,7 @@ import scipy.io as sio
 
 def paint_run(args):
     # inpainting config
-    config = yaml.load(open(args.config, 'r'))
+    config = yaml.load(open(args.config, 'r'), Loader=yaml.FullLoader)
 
     os.makedirs(config['mesh_folder'], exist_ok=True)
     os.makedirs(config['video_folder'], exist_ok=True)
