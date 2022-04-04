@@ -43,7 +43,7 @@ def paint_run(args):
     print(len(sample_list))
 
     #  inpainting
-    for idx in tqdm(range(len(sample_list))):
+    for idx in tqdm(range(len(sample_list)-14)):
         depth = None
         sample = sample_list[idx]
         
