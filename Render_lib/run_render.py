@@ -29,7 +29,7 @@ def render_run(args):
     # load LDI
     try:
         check_file(args.ldi_path)
-
+        print("here!!!!!!!!!!!!");
         # set up save folder
         root = 'test/out/ldi_render'
         os.makedirs(root, exist_ok=True)
@@ -41,7 +41,6 @@ def render_run(args):
         # config = yaml.load(open(args.config, 'r'), Loader=yaml.FullLoader)
 
         ldi = sio.loadmat(args.ldi_path)
-        print("here!!!!!!!!!!!!");
         # ldi = sio.loadmat(config['ldi_folder'])
         
         fov, h, w = float(ldi['fov']), int(ldi['h']), int(ldi['w'])
