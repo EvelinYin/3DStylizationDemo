@@ -5,7 +5,7 @@ from setuptools import setup
 from torch.utils.cpp_extension import BuildExtension, CUDAExtension
 
 
-_ext_src_root = os.path.abspath('lib/render')
+_ext_src_root = os.path.abspath('Render_lib/render')
 _ext_sources = glob.glob('{}/src/*.cpp'.format(_ext_src_root)) \
              + glob.glob('{}/src/*.cu'.format(_ext_src_root))
 _ext_headers = "{}/include".format(_ext_src_root)
