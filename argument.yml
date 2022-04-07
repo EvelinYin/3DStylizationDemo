@@ -19,6 +19,7 @@ specific: ''
 longer_side_len: 1080 # 448 # 960
 src_folder: ./data/content
 depth_folder: ./depth_out
+LST_folder: ./LST_out
 mesh_folder: ./mesh_out
 video_folder: ./video
 ldi_folder: ./ldi

@@ -29,7 +29,6 @@ def render_run(args):
     # load LDI
     try:
         check_file(args.ldi_path)
-        print("here!!!!!!!!!!!!");
         # set up save folder
         root = 'test/out/ldi_render'
         os.makedirs(root, exist_ok=True)

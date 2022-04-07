@@ -102,7 +102,7 @@ if __name__ == "__main__":
     # LST_run(parser)
 
     # compute inpainting
-    # paint_run(args)
+    paint_run(args)
 
     # run render
     render_run(args) 
