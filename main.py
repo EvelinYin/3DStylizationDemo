@@ -61,7 +61,7 @@ if __name__ == "__main__":
     parser.add_argument('-g', '--gpu', type=str, default='0', 
                         help='GPU device ID')
 
-    parser.add_argument('-ldi', '--ldi_path', type=str, default = './ldi/ldi',
+    parser.add_argument('-ldi', '--ldi_path', type=str, default = './ldi/ldi/',
                         help='LDI path')
 
     parser.add_argument('-fov', '--fov', type=float, default=None,
