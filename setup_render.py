@@ -14,7 +14,7 @@ setup(
     name='point_cloud_render',
     ext_modules=[
         CUDAExtension(
-            name='lib.render.ops',
+            name='Render_lib.render.ops',
             sources=_ext_sources,
             extra_compile_args={
                 "cxx": ["-O2", "-I{}".format(_ext_headers)],
