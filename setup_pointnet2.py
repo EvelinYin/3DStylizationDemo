@@ -14,7 +14,7 @@ setup(
     name='pointnet2',
     ext_modules=[
         CUDAExtension(
-            name='lib.pointnet2.ops', 
+            name='Render_lib.pointnet2.ops', 
             sources=_ext_sources,
             extra_compile_args={
                 "cxx": ["-O2", "-I{}".format(_ext_headers)],
