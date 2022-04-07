@@ -60,26 +60,7 @@ if __name__ == "__main__":
     parser.add_argument('--no-optimize', dest='optimize', action='store_false')
     parser.set_defaults(optimize=True)
 
-    args = parser.parse_args()
-
-    # depth model
-    if args.model_weights is None:
-        args.model_weights = "models/dpt_large-midas-2f21e586.pt"
-
-    # set torch options
-    torch.backends.cudnn.enabled = True
-    torch.backends.cudnn.benchmark = True
-
-    # compute depth maps
-    # depth_run(args.contentPath, args.depth_out, args.model_weights, args.model_type, args.optimize)
-
-    # compute LST
-    # LST_run(parser)
-
-    # compute inpainting
-    # paint_run(args)
-
-    # render set up
+     # render set up
     parser = argparse.ArgumentParser()
     parser.add_argument('-n', '--name', type=str, default='ldi_render', 
                         help='job name')
@@ -108,6 +89,26 @@ if __name__ == "__main__":
                         default=90, help='number of frames')
     parser.add_argument('-aa', '--anti_aliasing', action='store_true',
                         help='if True, apply anti-aliasing')
+
+
+    args = parser.parse_args()
+
+    # depth model
+    if args.model_weights is None:
+        args.model_weights = "models/dpt_large-midas-2f21e586.pt"
+
+    # set torch options
+    torch.backends.cudnn.enabled = True
+    torch.backends.cudnn.benchmark = True
+
+    # compute depth maps
+    # depth_run(args.contentPath, args.depth_out, args.model_weights, args.model_type, args.optimize)
+
+    # compute LST
+    # LST_run(parser)
+
+    # compute inpainting
+    # paint_run(args)
 
     # run render
     render_run(args) 
