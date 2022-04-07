@@ -2,6 +2,7 @@ import argparse
 from LST_libs.run_LST import LST_run
 from Midas_lib.run_depth import depth_run
 from Inpainting_lib.run_inpainting import paint_run
+from Render_lib.run_render import render_run
 import torch
 
 
@@ -76,7 +77,40 @@ if __name__ == "__main__":
     # LST_run(parser)
 
     # compute inpainting
-    paint_run(args)
+    # paint_run(args)
+
+    # render set up
+    parser = argparse.ArgumentParser()
+    parser.add_argument('-n', '--name', type=str, default='ldi_render', 
+                        help='job name')
+    parser.add_argument('-g', '--gpu', type=str, default='0', 
+                        help='GPU device ID')
+
+    parser.add_argument('-ldi', '--ldi_path', type=str, default = './ldi',
+                        help='LDI path')
+
+    parser.add_argument('-fov', '--fov', type=float, default=None,
+                        help='output (vertical) field of view')
+    
+    parser.add_argument('-cam', '--motion', type=str, default='zoom', 
+                        choices=('zoom', 'dolly_zoom', 'ken_burns', 
+                                 'swing', 'circle', 'static'),
+                        help='camera motion')
+    
+    parser.add_argument('-x', '--x_lim', type=float, nargs='+', 
+                        default=[-0.02, 0.02], help='left / right bounds')
+    parser.add_argument('-y', '--y_lim', type=float, nargs='+',
+                        default=[-0.02, 0.02], help='top / bottom bounds')
+    parser.add_argument('-z', '--z_lim', type=float, nargs='+',
+                        default=[0, 0.05], help='near / far bounds')
+    
+    parser.add_argument('-f', '--n_frames', type=int, 
+                        default=90, help='number of frames')
+    parser.add_argument('-aa', '--anti_aliasing', action='store_true',
+                        help='if True, apply anti-aliasing')
+
+    # run render
+    render_run(args) 
 
 
 

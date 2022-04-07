@@ -13,9 +13,10 @@ from PIL import Image
 from .module import Unprojector, ViewTransformer, Renderer
 from .camera import *
 from .util import *
+import yaml
 
 
-def main(args):
+def render_run(args):
     random.seed(0)
     np.random.seed(0)
     torch.manual_seed(0)
@@ -27,7 +28,21 @@ def main(args):
     
     # load LDI
     try:
+        check_file(args.ldi_path)
+
+        # set up save folder
+        root = 'test/out/ldi_render'
+        os.makedirs(root, exist_ok=True)
+        save_name = args.name + '_' + args.motion
+        save_path = os.path.join(root, save_name)
+        ensure_path(save_path)
+
+        set_gpu(args.gpu)
+        # config = yaml.load(open(args.config, 'r'), Loader=yaml.FullLoader)
+
         ldi = sio.loadmat(args.ldi_path)
+        # ldi = sio.loadmat(config['ldi_folder'])
+        
         fov, h, w = float(ldi['fov']), int(ldi['h']), int(ldi['w'])
         rgb = ldi['rgb'].astype(np.float32) / 255
         uv = ldi['uv'].astype(np.float32) + 0.5
@@ -37,6 +52,7 @@ def main(args):
     except:
         raise IOError(
             '[ERROR] LDI loading failed: {:s}'.format(args.ldi_path)
+            # '[ERROR] LDI loading failed: {:s}'.format(config['ldi_folder'])
         )
 
     rgb = torch.from_numpy(rgb).transpose(1, 0)     # (3, p)
@@ -126,47 +142,45 @@ def main(args):
 
     ###########################################################################
 
-if __name__ == '__main__':
-    parser = argparse.ArgumentParser()
-    parser.add_argument('-n', '--name', type=str, default='ldi_render', 
-                        help='job name')
-    parser.add_argument('-g', '--gpu', type=str, default='0', 
-                        help='GPU device ID')
+# if __name__ == '__main__':
+#     parser = argparse.ArgumentParser()
+#     parser.add_argument('-n', '--name', type=str, default='ldi_render', 
+#                         help='job name')
+#     parser.add_argument('-g', '--gpu', type=str, default='0', 
+#                         help='GPU device ID')
 
-    parser.add_argument('-ldi', '--ldi_path', type=str, 
-                        help='LDI path')
+#     parser.add_argument('-ldi', '--ldi_path', type=str, 
+#                         help='LDI path')
 
-    parser.add_argument('-fov', '--fov', type=float, default=None,
-                        help='output (vertical) field of view')
+#     parser.add_argument('-fov', '--fov', type=float, default=None,
+#                         help='output (vertical) field of view')
     
-    parser.add_argument('-cam', '--motion', type=str, default='zoom', 
-                        choices=('zoom', 'dolly_zoom', 'ken_burns', 
-                                 'swing', 'circle', 'static'),
-                        help='camera motion')
+#     parser.add_argument('-cam', '--motion', type=str, default='zoom', 
+#                         choices=('zoom', 'dolly_zoom', 'ken_burns', 
+#                                  'swing', 'circle', 'static'),
+#                         help='camera motion')
     
-    parser.add_argument('-x', '--x_lim', type=float, nargs='+', 
-                        default=[-0.02, 0.02], help='left / right bounds')
-    parser.add_argument('-y', '--y_lim', type=float, nargs='+',
-                        default=[-0.02, 0.02], help='top / bottom bounds')
-    parser.add_argument('-z', '--z_lim', type=float, nargs='+',
-                        default=[0, 0.05], help='near / far bounds')
+#     parser.add_argument('-x', '--x_lim', type=float, nargs='+', 
+#                         default=[-0.02, 0.02], help='left / right bounds')
+#     parser.add_argument('-y', '--y_lim', type=float, nargs='+',
+#                         default=[-0.02, 0.02], help='top / bottom bounds')
+#     parser.add_argument('-z', '--z_lim', type=float, nargs='+',
+#                         default=[0, 0.05], help='near / far bounds')
     
-    parser.add_argument('-f', '--n_frames', type=int, 
-                        default=90, help='number of frames')
-    parser.add_argument('-aa', '--anti_aliasing', action='store_true',
-                        help='if True, apply anti-aliasing')
+#     parser.add_argument('-f', '--n_frames', type=int, 
+#                         default=90, help='number of frames')
+#     parser.add_argument('-aa', '--anti_aliasing', action='store_true',
+#                         help='if True, apply anti-aliasing')
     
-    args = parser.parse_args()
+#     args = parser.parse_args()
 
-    check_file(args.ldi_path)
+#     check_file(args.ldi_path)
 
-    # set up save folder
-    root = 'test/out/ldi_render'
-    os.makedirs(root, exist_ok=True)
-    save_name = args.name + '_' + args.motion
-    save_path = os.path.join(root, save_name)
-    ensure_path(save_path)
+#     # set up save folder
+#     root = 'test/out/ldi_render'
+#     os.makedirs(root, exist_ok=True)
+#     save_name = args.name + '_' + args.motion
+#     save_path = os.path.join(root, save_name)
+#     ensure_path(save_path)
 
-    set_gpu(args.gpu)
-
-    main(args)
+#     set_gpu(args.gpu)
