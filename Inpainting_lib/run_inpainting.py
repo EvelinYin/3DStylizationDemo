@@ -30,8 +30,8 @@ def paint_run(args):
     os.makedirs(os.path.join(config['ldi_folder'], 'ldi'), exist_ok=True)
 
     # input folder list
-    sample_list = get_MiDaS_samples(config['src_folder'], config['depth_folder'], config, config['specific'])
-    normal_canvas, all_canvas = None, None
+    sample_list = get_MiDaS_samples(config['LST_folder'], config['depth_folder'], config, config['specific'])
+    # normal_canvas, all_canvas = None, None
 
     # check gpu or cpu
     if isinstance(config["gpu_ids"], int) and (config["gpu_ids"] >= 0):
@@ -40,7 +40,7 @@ def paint_run(args):
         device = "cpu"
 
     print(f"running on device {device}")
-    print(len(sample_list))
+    print(len(sample_list)+"??????????????????????????")
 
     #  inpainting
     for idx in tqdm(range(len(sample_list)-14)):
