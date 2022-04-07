@@ -10,11 +10,6 @@ import torch
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
 
-    # parser.add_argument('-i', '--input_path', 
-    #     default='input',
-    #     help='folder with input images'
-    # )
-
     parser.add_argument('-o', '--depth_out', 
         default='depth_out',
         help='folder for output images'
@@ -61,7 +56,6 @@ if __name__ == "__main__":
     parser.set_defaults(optimize=True)
 
      # render set up
-    parser = argparse.ArgumentParser()
     parser.add_argument('-n', '--name', type=str, default='ldi_render', 
                         help='job name')
     parser.add_argument('-g', '--gpu', type=str, default='0', 
