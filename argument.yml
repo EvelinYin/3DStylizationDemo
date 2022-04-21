@@ -23,6 +23,8 @@ LST_folder: ./LST_out
 mesh_folder: ./mesh_out
 video_folder: ./video
 ldi_folder: ./ldi
+# render using all files in ldi
+render_ldi: ./ldi/ldi
 load_ply: False
 save_ply: True
 inference_video: True
@@ -30,6 +32,7 @@ gpu_ids: 1
 offscreen_rendering: False
 img_format: '.png'
 depth_format: '.pfm'
+render_format: '.mat'
 require_midas: False
 depth_threshold: 0.04
 ext_edge_threshold: 0.002
