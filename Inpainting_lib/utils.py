@@ -1,5 +1,6 @@
 import os
 import glob
+from charset_normalizer import CharsetMatch
 import cv2
 import scipy.misc as misc
 from skimage.transform import resize
@@ -871,8 +872,18 @@ def get_MiDaS_samples(image_folder, depth_folder, config, specific=None, aft_cer
             if aft_flag is False:
                 continue
         samples.append({})
-        sdict = samples[-1]            
-        sdict['depth_fi'] = os.path.join(depth_folder, seq_dir + config['depth_format'])
+        sdict = samples[-1]    
+        #??????????????????????????????????????????????????????? 
+        # sdict['depth_fi'] = os.path.join(depth_folder, seq_dir + config['depth_format'])
+
+        new_seq_dir = ""
+        for char in seq_dir:
+            if char != '_':
+                new_seq_dir.join(char)
+        
+        print("new seq dir: " + new_seq_dir + "\n")
+        sdict['depth_fi'] = os.path.join(depth_folder, new_seq_dir + config['depth_format'])
+
         sdict['ref_img_fi'] = os.path.join(image_folder, seq_dir + config['img_format'])
         H, W = imageio.imread(sdict['ref_img_fi']).shape[:2]
         sdict['int_mtx'] = np.array([[max(H, W), 0, W//2], [0, max(H, W), H//2], [0, 0, 1]]).astype(np.float32)

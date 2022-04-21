@@ -96,10 +96,10 @@ if __name__ == "__main__":
     torch.backends.cudnn.benchmark = True
 
     # compute depth maps
-    depth_run(args.contentPath, args.depth_out, args.model_weights, args.model_type, args.optimize)
+    # depth_run(args.contentPath, args.depth_out, args.model_weights, args.model_type, args.optimize)
 
     # compute LST
-    LST_run(parser)
+    # LST_run(parser)
 
     # compute inpainting
     paint_run(args)

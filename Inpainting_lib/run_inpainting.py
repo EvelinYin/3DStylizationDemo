@@ -40,11 +40,11 @@ def paint_run(args):
         device = "cpu"
 
     print(f"running on device {device}")
-    print(sample_list)
+    # print(sample_list)
     print("????????????????????????????")
 
     #  inpainting
-    for idx in tqdm(range(len(sample_list)-14)):
+    for idx in tqdm(range(len(sample_list))):
         depth = None
         sample = sample_list[idx]
         
