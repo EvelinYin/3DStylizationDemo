@@ -878,6 +878,7 @@ def get_MiDaS_samples(image_folder, depth_folder, config, specific=None, aft_cer
 
         new_seq_dir = ""
         for char in seq_dir:
+            print("char:" + char + "\n")
             if char != '_':
                 new_seq_dir.join(char)
         
