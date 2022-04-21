@@ -33,6 +33,7 @@ def render_run(args):
     lines = [os.path.splitext(os.path.basename(xx))[0] for xx in glob.glob(os.path.join(config['render_ldi'], '*' + config['render_format']))]
     
     for dir in lines:
+        print("dir name: "+dir+"\n")
     
         # load LDI
         # try:
