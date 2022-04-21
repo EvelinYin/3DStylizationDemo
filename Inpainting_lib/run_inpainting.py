@@ -115,10 +115,10 @@ def paint_run(args):
             
             if rt_info is False:
                 continue
-            rgb_model = None
-            color_feat_model = None
-            depth_edge_model = None
-            depth_feat_model = None
+            # rgb_model = None
+            # color_feat_model = None
+            # depth_edge_model = None
+            # depth_feat_model = None
             torch.cuda.empty_cache()
         
         # if config['save_ply'] is True or config['load_ply'] is True:
