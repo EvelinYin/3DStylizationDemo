@@ -30,7 +30,7 @@ def render_run(args):
     #add config 
     config = yaml.load(open(args.config, 'r'), Loader=yaml.FullLoader)
 
-    lines = [os.path.splitext(os.path.basename(xx))[0] for xx in glob.glob(os.path.join(config['render_ldi'], '*' + config['render_format']))]
+    lines = glob.glob(os.path.join(config['render_ldi'], '*' + config['render_format']))
     
     for dir in lines:
         print("dir name: "+dir+"\n")
