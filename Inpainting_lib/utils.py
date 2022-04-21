@@ -879,8 +879,8 @@ def get_MiDaS_samples(image_folder, depth_folder, config, specific=None, aft_cer
         new_seq_dir = ""
         for char in seq_dir:
             print("char:" + char + "\n")
-            if char != '_':
-                new_seq_dir.join(char)
+            if char == '_': break
+            new_seq_dir = new_seq_dir+char
         
         print("new seq dir: " + new_seq_dir + "\n")
         sdict['depth_fi'] = os.path.join(depth_folder, new_seq_dir + config['depth_format'])
