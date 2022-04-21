@@ -86,6 +86,6 @@ def LST_run(parser):
                 transfer = dec(feature)
 
             transfer = transfer.clamp(0,1)
-            # vutils.save_image(transfer,'%s/%s_%s.png'%(opt.outf,contentName,styleName),normalize=True,scale_each=True,nrow=opt.batchSize)
-            vutils.save_image(transfer,'%s/%s.png'%(opt.outf,contentName),normalize=True,scale_each=True,nrow=opt.batchSize)
+            vutils.save_image(transfer,'%s/%s_%s.png'%(opt.outf,contentName,styleName),normalize=True,scale_each=True,nrow=opt.batchSize)
+            # vutils.save_image(transfer,'%s/%s.png'%(opt.outf,contentName),normalize=True,scale_each=True,nrow=opt.batchSize)
             print('Transferred image saved at %s%s_%s.png'%(opt.outf,contentName,styleName))
