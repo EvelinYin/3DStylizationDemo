@@ -142,6 +142,7 @@ def render_run(args):
         rgbs = (rgbs * 255).astype(np.uint8)
 
         tmp = "video_raw".join("_").join(file_name[count].join(".mp4"))
+        print(tmp+"???????????\n")
         # save
         if len(rgbs) > 1:
             imageio.mimwrite(
