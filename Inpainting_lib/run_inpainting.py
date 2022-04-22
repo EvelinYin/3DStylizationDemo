@@ -16,7 +16,7 @@ import copy
 from .mesh import write_ldi
 import scipy.io as sio
 
-def paint_run(args):
+def paint_run(args, name_dir):
     # inpainting config
     config = yaml.load(open(args.config, 'r'), Loader=yaml.FullLoader)
 
@@ -30,7 +30,7 @@ def paint_run(args):
     os.makedirs(os.path.join(config['ldi_folder'], 'ldi'), exist_ok=True)
 
     # input folder list
-    sample_list = get_MiDaS_samples(config['LST_folder'], config['depth_folder'], config, config['specific'])
+    sample_list = get_MiDaS_samples(config['LST_folder'], config['depth_folder'], config, config['specific'], name_dir=name_dir)
     # normal_canvas, all_canvas = None, None
 
     # check gpu or cpu

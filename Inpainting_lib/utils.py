@@ -1,5 +1,6 @@
 import os
 import glob
+from unicodedata import name
 from charset_normalizer import CharsetMatch
 import cv2
 import scipy.misc as misc
@@ -839,7 +840,7 @@ def clean_far_edge(mask_edge, mask_edge_with_id, context_edge, mask, info_on_pix
 
     return far_edge, uncleaned_far_edge, far_edge_with_id, near_edge_with_id
 
-def get_MiDaS_samples(image_folder, depth_folder, config, specific=None, aft_certain=None):
+def get_MiDaS_samples(image_folder, depth_folder, config, specific=None, aft_certain=None, name_dir=None):
     lines = [os.path.splitext(os.path.basename(xx))[0] for xx in glob.glob(os.path.join(image_folder, '*' + config['img_format']))]
     samples = []
     generic_pose = np.eye(4)
@@ -862,6 +863,9 @@ def get_MiDaS_samples(image_folder, depth_folder, config, specific=None, aft_cer
     aft_flag = True
     if aft_certain is not None and len(aft_certain) > 0:
         aft_flag = False
+    
+    depth_dirlist = list(name_dir)
+    count = 0
     for seq_dir in lines:
         if specific is not None and len(specific) > 0:
             if specific != seq_dir:
@@ -876,16 +880,20 @@ def get_MiDaS_samples(image_folder, depth_folder, config, specific=None, aft_cer
         #??????????????????????????????????????????????????????? 
         # sdict['depth_fi'] = os.path.join(depth_folder, seq_dir + config['depth_format'])
 
-        new_seq_dir = ""
-        for char in seq_dir:
-            # print("char:" + char + "\n")
-            if char == '_': break
-            new_seq_dir = new_seq_dir+char
+        # new_seq_dir = ""
+        # for char in seq_dir:
+        #     # print("char:" + char + "\n")
+        #     if char == '_': break
+        #     new_seq_dir = new_seq_dir+char
         
         # print("new seq dir: " + new_seq_dir + "\n")
-        sdict['depth_fi'] = os.path.join(depth_folder, new_seq_dir + config['depth_format'])
 
-        sdict['ref_img_fi'] = os.path.join(image_folder, seq_dir + config['img_format'])
+        # sdict['depth_fi'] = os.path.join(depth_folder, new_seq_dir + config['depth_format'])
+        sdict['depth_fi'] = os.path.join(depth_folder, depth_dirlist[count] + config['depth_format'])
+
+        # sdict['ref_img_fi'] = os.path.join(image_folder, seq_dir + config['img_format'])
+        sdict['ref_img_fi'] = os.path.join(image_folder, name_dir.get(depth_dirlist[count]) + config['img_format'])
+
         H, W = imageio.imread(sdict['ref_img_fi']).shape[:2]
         sdict['int_mtx'] = np.array([[max(H, W), 0, W//2], [0, max(H, W), H//2], [0, 0, 1]]).astype(np.float32)
         if sdict['int_mtx'].max() > 1:

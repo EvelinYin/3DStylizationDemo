@@ -41,9 +41,9 @@ if __name__ == "__main__":
                         help='path to transferred images')
     parser.add_argument("--batchSize", type=int,default=1,
                         help='batch size')
-    parser.add_argument('--loadSize', type=int, default=256,
+    parser.add_argument('--loadSize', type=int, default=512,
                         help='scale image size')
-    parser.add_argument('--fineSize', type=int, default=256,
+    parser.add_argument('--fineSize', type=int, default=512,
                         help='crop image size')
     parser.add_argument("--layer", default="r41",
                         help='which features to transfer, either r31 or r41')
@@ -99,12 +99,12 @@ if __name__ == "__main__":
     # depth_run(args.contentPath, args.depth_out, args.model_weights, args.model_type, args.optimize)
 
     # compute LST
-    # LST_run(parser)
+    name_dir = LST_run(parser)
 
     # compute inpainting
-    # paint_run(args)
+    paint_run(args)
 
-    print("Inpainting finished");
+    print("Inpainting finished")
 
     # run render
     render_run(args) 

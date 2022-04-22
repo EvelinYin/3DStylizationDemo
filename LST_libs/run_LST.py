@@ -66,7 +66,8 @@ def LST_run(parser):
         matrix.cuda()
         contentV = contentV.cuda()
         styleV = styleV.cuda()
-
+    
+    name_dir = {}
     for ci,(content,contentName) in enumerate(content_loader):
         contentName = contentName[0]
         contentV.resize_(content.size()).copy_(content)
@@ -86,6 +87,8 @@ def LST_run(parser):
                 transfer = dec(feature)
 
             transfer = transfer.clamp(0,1)
+            name_dir[contentName] = opt.outf+contentName+"_"+styleName
             vutils.save_image(transfer,'%s/%s_%s.png'%(opt.outf,contentName,styleName),normalize=True,scale_each=True,nrow=opt.batchSize)
             # vutils.save_image(transfer,'%s/%s.png'%(opt.outf,contentName),normalize=True,scale_each=True,nrow=opt.batchSize)
             print('Transferred image saved at %s%s_%s.png'%(opt.outf,contentName,styleName))
+    return name_dir
