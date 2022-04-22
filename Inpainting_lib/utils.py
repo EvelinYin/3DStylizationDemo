@@ -889,10 +889,10 @@ def get_MiDaS_samples(image_folder, depth_folder, config, specific=None, aft_cer
         # print("new seq dir: " + new_seq_dir + "\n")
 
         # sdict['depth_fi'] = os.path.join(depth_folder, new_seq_dir + config['depth_format'])
-        sdict['depth_fi'] = os.path.join(depth_folder, depth_dirlist[count] + config['depth_format'])
+        sdict['depth_fi'] = os.path.join(depth_folder,  name_dir.get(depth_dirlist[count]) + config['depth_format'])
 
         # sdict['ref_img_fi'] = os.path.join(image_folder, seq_dir + config['img_format'])
-        sdict['ref_img_fi'] = os.path.join(name_dir.get(depth_dirlist[count]) + config['img_format'])
+        sdict['ref_img_fi'] = os.path.join(depth_dirlist[count] + config['img_format'])
 
         count+=1
         H, W = imageio.imread(sdict['ref_img_fi']).shape[:2]
