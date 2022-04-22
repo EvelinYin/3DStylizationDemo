@@ -102,7 +102,7 @@ if __name__ == "__main__":
     name_dir = LST_run(parser)
 
     # compute inpainting
-    paint_run(args)
+    paint_run(args, name_dir)
 
     print("Inpainting finished")
 
