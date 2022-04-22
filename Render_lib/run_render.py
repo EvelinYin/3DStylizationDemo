@@ -141,10 +141,11 @@ def render_run(args):
         rgbs = np.clip(rgbs.cpu().numpy(), 0, 1)
         rgbs = (rgbs * 255).astype(np.uint8)
 
+        tmp = 'video_raw'.join("_").join(file_name[count].join('.mp4'))
         # save
         if len(rgbs) > 1:
             imageio.mimwrite(
-                os.path.join(save_path, 'video_raw', file_name[count], '.mp4'), rgbs, fps=30, quality=8
+                os.path.join(save_path, tmp), rgbs, fps=30, quality=8
             )
             count+=1
             # for i in range(len(rgbs)):
