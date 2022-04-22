@@ -894,6 +894,7 @@ def get_MiDaS_samples(image_folder, depth_folder, config, specific=None, aft_cer
         # sdict['ref_img_fi'] = os.path.join(image_folder, seq_dir + config['img_format'])
         sdict['ref_img_fi'] = os.path.join(name_dir.get(depth_dirlist[count]) + config['img_format'])
 
+        count+=1
         H, W = imageio.imread(sdict['ref_img_fi']).shape[:2]
         sdict['int_mtx'] = np.array([[max(H, W), 0, W//2], [0, max(H, W), H//2], [0, 0, 1]]).astype(np.float32)
         if sdict['int_mtx'].max() > 1:

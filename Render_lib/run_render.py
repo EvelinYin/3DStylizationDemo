@@ -30,8 +30,11 @@ def render_run(args):
     #add config 
     config = yaml.load(open(args.config, 'r'), Loader=yaml.FullLoader)
 
+    file_name = [os.path.splitext(os.path.basename(xx))[0] for xx in glob.glob(os.path.join(config['render_ldi'], '*' + config['render_format']))]
+
     lines = glob.glob(os.path.join(config['render_ldi'], '*' + config['render_format']))
     
+    count = 0
     for dir in lines:
         print("dir name: "+dir+"\n")
     
@@ -141,8 +144,9 @@ def render_run(args):
         # save
         if len(rgbs) > 1:
             imageio.mimwrite(
-                os.path.join(save_path, 'video_raw.mp4'), rgbs, fps=30, quality=8
+                os.path.join(save_path, 'video_raw', file_name[count], '.mp4'), rgbs, fps=30, quality=8
             )
+            count+=1
             # for i in range(len(rgbs)):
             #     rgb = Image.fromarray(rgbs[i])
             #     rgb.save(os.path.join(save_path, 'raw_{:03d}.png'.format(i + 1)))
