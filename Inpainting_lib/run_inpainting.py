@@ -69,9 +69,10 @@ def paint_run(args, name_dir):
     rgb_model.eval()
     rgb_model = rgb_model.to(device)
     graph = None
+    
 
     #  inpainting
-    for idx in tqdm(range(len(sample_list)-14)):
+    for idx in tqdm(range(len(sample_list))):
         depth = None
         sample = sample_list[idx]
         
