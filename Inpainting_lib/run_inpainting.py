@@ -1,4 +1,4 @@
-from asyncio.windows_events import NULL
+# from asyncio.windows_events import NULL
 import yaml
 import os
 os.environ['MKL_THREADING_LAYER'] = 'GNU'
@@ -71,8 +71,8 @@ def paint_run(args, name_dir):
     rgb_model = rgb_model.to(device)
     graph = None
     
-    # type_check = "" 
-    # count_type = 0
+    type_check = "" 
+    count_type = 0
     #  inpainting
     for idx in tqdm(range(len(sample_list))):
         depth = None
@@ -185,17 +185,16 @@ def paint_run(args, name_dir):
                 'full_w': image.shape[1], 
                 'fov': 60}
             
-            # print("i donnnnnnnnt fucking understand!!!!!!!!!!!!")
-            # print(type_check)
-            # if(type_check != NULL and type_check == sample['src_pair_name']):
-            #     count_type += 1
-            #     type_check+= str(count_type)
-            # else:
-            #     count_type = 0
-                
+            print("i donnnnnnnnt fucking understand!!!!!!!!!!!!")
+            print(type_check)
+            if(type_check != NULL and type_check == sample['src_pair_name']):
+                count_type += 1
+                type_check+= str(count_type)
+            else:
+                count_type = 0
             sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(sample['src_pair_name'])), out, do_compression=True)
             cv2.imwrite(os.path.join(config['wldi_folder'], 'image', '{:s}.png'.format(sample['src_pair_name'])), image[..., ::-1])
-            # type_check = sample['src_pair_name']
+            type_check = sample['src_pair_name']
             torch.cuda.empty_cache()
 
 
