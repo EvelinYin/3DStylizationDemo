@@ -129,17 +129,18 @@ def paint_run(args, name_dir):
             # rgb_model = rgb_model.to(device)
             # graph = None
 
-
-            print(f"Writing depth ply (and basically doing everything) at {time.time()}")
-            rt_info = write_ply(image,
-                              depth,
-                              sample['int_mtx'],
-                              mesh_fi,
-                              config,
-                              rgb_model,
-                              depth_edge_model,
-                              depth_edge_model,
-                              depth_feat_model)
+            # write ply
+            
+            # print(f"Writing depth ply (and basically doing everything) at {time.time()}")
+            # rt_info = write_ply(image,
+            #                   depth,
+            #                   sample['int_mtx'],
+            #                   mesh_fi,
+            #                   config,
+            #                   rgb_model,
+            #                   depth_edge_model,
+            #                   depth_edge_model,
+            #                   depth_feat_model)
             
             
             if rt_info is False:
