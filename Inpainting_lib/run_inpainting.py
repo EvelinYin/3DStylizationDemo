@@ -143,8 +143,9 @@ def paint_run(args, name_dir):
             #                   depth_feat_model)
             
             
-            if rt_info is False:
-                continue
+            # if rt_info is False:
+            #     continue
+            
             # rgb_model = None
             # color_feat_model = None
             # depth_edge_model = None
