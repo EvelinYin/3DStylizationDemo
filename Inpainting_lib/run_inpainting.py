@@ -185,17 +185,17 @@ def paint_run(args, name_dir):
                 'full_w': image.shape[1], 
                 'fov': 60}
             
-            print("i donnnnnnnnt fucking understand!!!!!!!!!!!!")
-            print(type_check)
-            if(type_check != NULL and type_check == sample['src_pair_name']):
-                count_type += 1
-                type_check+= str(count_type)
-            else:
-                count_type = 0
+            # print("i donnnnnnnnt fucking understand!!!!!!!!!!!!")
+            # print(type_check)
+            # if(type_check != NULL and type_check == sample['src_pair_name']):
+            #     count_type += 1
+            #     type_check+= str(count_type)
+            # else:
+            #     count_type = 0
                 
             sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(sample['src_pair_name'])), out, do_compression=True)
             cv2.imwrite(os.path.join(config['wldi_folder'], 'image', '{:s}.png'.format(sample['src_pair_name'])), image[..., ::-1])
-            type_check = sample['src_pair_name']
+            # type_check = sample['src_pair_name']
             torch.cuda.empty_cache()
 
 
