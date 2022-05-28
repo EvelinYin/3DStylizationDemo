@@ -69,7 +69,8 @@ def paint_run(args, name_dir):
     rgb_model.eval()
     rgb_model = rgb_model.to(device)
     graph = None
-    
+    print("??????????")
+    print(len(sample_list))
 
     #  inpainting
     for idx in tqdm(range(len(sample_list))):

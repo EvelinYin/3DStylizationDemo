@@ -107,7 +107,7 @@ if __name__ == "__main__":
     print("Inpainting finished")
 
     # run render
-    render_run(args) 
+    # render_run(args) 
 
 
 
