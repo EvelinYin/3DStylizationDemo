@@ -43,7 +43,7 @@ def render_run(args):
         # check_file(args.ldi_path)
         check_file(dir)
         # set up save folder
-        root = 'test/out/ldi_render'
+        root = 'video/ldi_render'
         os.makedirs(root, exist_ok=True)
         save_name = args.name + '_' + args.motion
         save_path = os.path.join(root, save_name)
