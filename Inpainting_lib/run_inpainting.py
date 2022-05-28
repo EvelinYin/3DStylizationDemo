@@ -71,8 +71,8 @@ def paint_run(args, name_dir):
     rgb_model = rgb_model.to(device)
     graph = None
     
-    type_check = "" 
-    count_type = 0
+    # type_check = "" 
+    # count_type = 0
     #  inpainting
     for idx in tqdm(range(len(sample_list))):
         depth = None
