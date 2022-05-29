@@ -193,7 +193,7 @@ def paint_run(args, name_dir):
             else:
                 count_type = 0
             sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(sample['src_pair_name'])), out, do_compression=True)
-            cv2.imwrite(os.path.join(config['wldi_folder'], 'image', '{:s}.png'.format(sample['src_pair_name'])), image[..., ::-1])
+            cv2.imwrite(os.path.join(config['ldi_folder'], 'image', '{:s}.png'.format(sample['src_pair_name'])), image[..., ::-1])
             type_check = sample['src_pair_name']
             torch.cuda.empty_cache()
 
