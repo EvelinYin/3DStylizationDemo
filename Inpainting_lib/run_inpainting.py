@@ -186,19 +186,19 @@ def paint_run(args, name_dir):
                 'fov': 60}
             
             print("i donnnnnnnnt fucking understand!!!!!!!!!!!!")
-            if(type_check != "" and type_check == sample['ref_img_fi']):
+            if(type_check != "" and type_check == sample['src_pair_name']):
                 count_type += 1
                 type_check+="_"
                 type_check+= str(count_type)
             else:
                 count_type = 0
             if(type_check == ""):
-                type_check = sample['ref_img_fi']
+                type_check = sample['src_pair_name']
             # sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(sample['src_pair_name'])), out, do_compression=True)
             # cv2.imwrite(os.path.join(config['ldi_folder'], 'image', '{:s}.png'.format(sample['src_pair_name'])), image[..., ::-1])
             sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(type_check)), out, do_compression=True)
             cv2.imwrite(os.path.join(config['ldi_folder'], 'image', '{:s}.png'.format(type_check)), image[..., ::-1])
-            type_check = sample['ref_img_fi']
+            type_check = sample['src_pair_name']
             torch.cuda.empty_cache()
 
 

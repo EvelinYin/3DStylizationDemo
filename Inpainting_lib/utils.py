@@ -906,7 +906,8 @@ def get_MiDaS_samples(image_folder, depth_folder, config, specific=None, aft_cer
         sdict['tgts_poses'] = tgts_poses
         sdict['video_postfix'] = config['video_postfix']
         sdict['tgt_name'] = [os.path.splitext(os.path.basename(sdict['depth_fi']))[0]]
-        sdict['src_pair_name'] = sdict['tgt_name'][0]
+        # sdict['src_pair_name'] = sdict['tgt_name'][0]
+        sdict['src_pair_name'] = [os.path.splitext(os.path.basename(sdict['ref_img_fi']))[0]]
         
        
 
