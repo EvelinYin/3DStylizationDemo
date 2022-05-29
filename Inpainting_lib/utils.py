@@ -865,6 +865,9 @@ def get_MiDaS_samples(image_folder, depth_folder, config, specific=None, aft_cer
         aft_flag = False
     
     depth_dirlist = list(name_dir)
+    print()
+    print(depth_dirlist)
+    print("%%%%%%%%%%%%")
     count = 0
     for seq_dir in lines:
         if specific is not None and len(specific) > 0:
