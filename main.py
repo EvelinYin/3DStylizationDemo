@@ -104,10 +104,10 @@ if __name__ == "__main__":
     # compute inpainting
     # paint_run(args, name_dir)
 
-    print("Inpainting finished")
+    # print("Inpainting finished")
 
     # run render
-    # render_run(args) 
+    render_run(args) 
 
 
 
