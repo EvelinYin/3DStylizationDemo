@@ -187,7 +187,7 @@ def paint_run(args, name_dir):
             
             print("i donnnnnnnnt fucking understand!!!!!!!!!!!!")
             print(type_check)
-            if(type_check != NULL and type_check == sample['src_pair_name']):
+            if(type_check != "" and type_check == sample['src_pair_name']):
                 count_type += 1
                 type_check+= str(count_type)
             else:
