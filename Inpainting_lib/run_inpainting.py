@@ -194,6 +194,8 @@ def paint_run(args, name_dir):
                 count_type = 0
             if(type_check == ""):
                 type_check = sample['src_pair_name']
+            print("&&&&&&&&&&&&&&&")
+            print(type_check)
             # sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(sample['src_pair_name'])), out, do_compression=True)
             # cv2.imwrite(os.path.join(config['ldi_folder'], 'image', '{:s}.png'.format(sample['src_pair_name'])), image[..., ::-1])
             sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(type_check)), out, do_compression=True)
