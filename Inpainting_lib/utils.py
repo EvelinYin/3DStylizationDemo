@@ -865,9 +865,7 @@ def get_MiDaS_samples(image_folder, depth_folder, config, specific=None, aft_cer
         aft_flag = False
     
     depth_dirlist = list(name_dir)
-    print()
-    print(depth_dirlist)
-    print("%%%%%%%%%%%%")
+
     count = 0
     for seq_dir in lines:
         if specific is not None and len(specific) > 0:
@@ -896,6 +894,10 @@ def get_MiDaS_samples(image_folder, depth_folder, config, specific=None, aft_cer
 
         # sdict['ref_img_fi'] = os.path.join(image_folder, seq_dir + config['img_format'])
         sdict['ref_img_fi'] = os.path.join(depth_dirlist[count] + config['img_format'])
+        
+        print("%%%%%%%%%%%%%")
+        print(sdict['ref_img_fi'])
+        print(sdict['depth_fi'])
 
         count+=1
         H, W = imageio.imread(sdict['ref_img_fi']).shape[:2]
