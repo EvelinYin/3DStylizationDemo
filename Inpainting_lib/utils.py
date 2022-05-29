@@ -894,10 +894,6 @@ def get_MiDaS_samples(image_folder, depth_folder, config, specific=None, aft_cer
 
         # sdict['ref_img_fi'] = os.path.join(image_folder, seq_dir + config['img_format'])
         sdict['ref_img_fi'] = os.path.join(depth_dirlist[count] + config['img_format'])
-        
-        print("%%%%%%%%%%%%%")
-        print(sdict['ref_img_fi'])
-        print(sdict['depth_fi'])
 
         count+=1
         H, W = imageio.imread(sdict['ref_img_fi']).shape[:2]
@@ -911,6 +907,9 @@ def get_MiDaS_samples(image_folder, depth_folder, config, specific=None, aft_cer
         sdict['video_postfix'] = config['video_postfix']
         sdict['tgt_name'] = [os.path.splitext(os.path.basename(sdict['depth_fi']))[0]]
         sdict['src_pair_name'] = sdict['tgt_name'][0]
+        
+        print("%%%%%%%%%%%%%")
+        print(sdict['tgt_name'])
 
     return samples
 
