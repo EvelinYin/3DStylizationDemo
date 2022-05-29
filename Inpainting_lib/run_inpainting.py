@@ -189,6 +189,7 @@ def paint_run(args, name_dir):
             print(type_check)
             if(type_check != "" and type_check == sample['src_pair_name']):
                 count_type += 1
+                type_check+="_"
                 type_check+= str(count_type)
             else:
                 count_type = 0
