@@ -41,8 +41,7 @@ def paint_run(args, name_dir):
         device = "cpu"
 
     print(f"running on device {device}")
-    # print(sample_list)
-    print("????????????????????????????")
+
 
 
     # load model outside the loop
@@ -76,7 +75,7 @@ def paint_run(args, name_dir):
     # TODO: change length
     #  inpainting
     # for idx in tqdm(range(len(sample_list))):
-    for idx in tqdm(range(3)):
+    for idx in tqdm(range(6)):
         depth = None
         sample = sample_list[idx]
         
