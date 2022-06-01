@@ -75,7 +75,7 @@ def paint_run(args, name_dir):
     # TODO: change length
     #  inpainting
     # for idx in tqdm(range(len(sample_list))):
-    for idx in tqdm(range(6)):
+    for idx in tqdm(range(2)):
         depth = None
         sample = sample_list[idx]
         
