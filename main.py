@@ -21,7 +21,8 @@ if __name__ == "__main__":
     )
 
     parser.add_argument('-t', '--model_type', 
-        default='dpt_large',
+        # default='dpt_large',
+        default='midas_v21_small',
         help='model type: dpt_large, dpt_hybrid, midas_v21_large or midas_v21_small'
     )
 
@@ -99,10 +100,10 @@ if __name__ == "__main__":
     # depth_run(args.contentPath, args.depth_out, args.model_weights, args.model_type, args.optimize)
 
     # compute LST
-    name_dir = LST_run(parser)
+    # name_dir = LST_run(parser)
 
     # compute inpainting
-    paint_run(args, name_dir)
+    # paint_run(args, name_dir)
 
     # print("Inpainting finished")
 
