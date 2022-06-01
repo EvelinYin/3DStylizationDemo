@@ -73,8 +73,10 @@ def paint_run(args, name_dir):
     
     type_check = "" 
     count_type = 0
+    # TODO: change length
     #  inpainting
-    for idx in tqdm(range(len(sample_list))):
+    # for idx in tqdm(range(len(sample_list))):
+    for idx in tqdm(3):
         depth = None
         sample = sample_list[idx]
         
