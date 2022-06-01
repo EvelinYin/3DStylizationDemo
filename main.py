@@ -21,8 +21,8 @@ if __name__ == "__main__":
     )
 
     parser.add_argument('-t', '--model_type', 
-        default='dpt_large',
-        # default='midas_v21_small',
+        # default='dpt_large',
+        default='midas_v21_small',
         help='model type: dpt_large, dpt_hybrid, midas_v21_large or midas_v21_small'
     )
 
