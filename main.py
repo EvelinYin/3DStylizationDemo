@@ -90,8 +90,8 @@ if __name__ == "__main__":
 
     # depth model
     if args.model_weights is None:
-        # args.model_weights = "models/dpt_large-midas-2f21e586.pt"
-        args.model_weights = "models/midas_v21_small-70d6b9c8.pt"
+        args.model_weights = "models/dpt_large-midas-2f21e586.pt"
+        # args.model_weights = "models/midas_v21_small-70d6b9c8.pt"
 
     # set torch options
     torch.backends.cudnn.enabled = True
