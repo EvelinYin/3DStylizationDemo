@@ -17,7 +17,9 @@ import copy
 from .mesh import write_ldi, create_mesh
 import scipy.io as sio
 from sklearn.cluster import AgglomerativeClustering
-from ..Midas_lib.utils import write_depth
+import sys
+sys.path.append("..")
+from Midas_lib.utils import write_depth
 
 def paint_run(args, name_dir):
     # inpainting config
