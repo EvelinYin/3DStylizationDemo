@@ -14,8 +14,9 @@ import torch
 from .networks import Inpaint_Color_Net, Inpaint_Depth_Net, Inpaint_Edge_Net
 from .mesh import write_ply, read_ply, output_3d_photo
 import copy
-from .mesh import write_ldi
+from .mesh import write_ldi, create_mesh
 import scipy.io as sio
+from sklearn.cluster import AgglomerativeClustering
 
 def paint_run(args, name_dir):
     # inpainting config
@@ -158,6 +159,13 @@ def paint_run(args, name_dir):
             # verts, colors, faces, Height, Width, hFov, vFov = read_ply(mesh_fi)
 
             # exist_pcd = os.listdir(os.path.join(config['ldi_folder'], 'ldi'))
+            int_mtx = sample['int_mtx']
+            depth = depth.astype(np.float64)
+            input_mesh, xy2depth, image, depth = create_mesh(depth, image, int_mtx, config)
+            print(type(input_mesh))
+            clustering = AgglomerativeClustering().fit(input_mesh)
+            
+            return 0
 
             print(f"Writing LDI (and basically doing everything) at {time.time()}")
             xyz, rgb, image = write_ldi(image,
