@@ -159,15 +159,17 @@ def paint_run(args, name_dir):
             # verts, colors, faces, Height, Width, hFov, vFov = read_ply(mesh_fi)
 
             # exist_pcd = os.listdir(os.path.join(config['ldi_folder'], 'ldi'))
-            # int_mtx = sample['int_mtx']
-            # depth = depth.astype(np.float64)
-            # disp = 1. / (-depth)
-            # clustering = AgglomerativeClustering().fit(disp)
-            # # input_mesh, xy2depth, image, depth = create_mesh(depth, image, int_mtx, config)
-            # print(clustering)
+            
+            int_mtx = sample['int_mtx']
+            depth = depth.astype(np.float64)
+            disp = 1. / (-depth)
+            clustering = AgglomerativeClustering().fit(disp)
+            # input_mesh, xy2depth, image, depth = create_mesh(depth, image, int_mtx, config)
+            print(clustering)
+            print("////////////////..............")
             
             
-            # return 0
+            return 0
 
             print(f"Writing LDI (and basically doing everything) at {time.time()}")
             xyz, rgb, image = write_ldi(image,
