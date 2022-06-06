@@ -169,10 +169,10 @@ def paint_run(args, name_dir):
             clustering = AgglomerativeClustering(n_clusters = 3).fit(disp)
             filename = os.path.join("./cluster",os.path.splitext(os.path.basename(sample['src_pair_name']))[0])
             filter = (clustering == 2)
-            prediction = disp[filter]
+            prediction = depth[filter]
             os.makedirs("./cluster", exist_ok=True)
             print(prediction.shape)
-            print(disp.shape)
+            print(depth.shape)
             write_depth(filename, prediction, bits=2)
             # input_mesh, xy2depth, image, depth = create_mesh(depth, image, int_mtx, config)
             
