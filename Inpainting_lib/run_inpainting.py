@@ -17,6 +17,7 @@ import copy
 from .mesh import write_ldi, create_mesh
 import scipy.io as sio
 from sklearn.cluster import AgglomerativeClustering
+from ..Midas_lib.utils import write_depth
 
 def paint_run(args, name_dir):
     # inpainting config
@@ -164,8 +165,12 @@ def paint_run(args, name_dir):
             depth = depth.astype(np.float64)
             disp = 1. / (-depth)
             clustering = AgglomerativeClustering(n_clusters = 3).fit(disp)
+            filename = os.path.join("./cluster", sample['src_pair_name'])
+            filter = (clustering == 2)
+            prediction = disp[filter]
+            write_depth(filename, prediction, bits=2)
             # input_mesh, xy2depth, image, depth = create_mesh(depth, image, int_mtx, config)
-            print(clustering.labels_[0])
+            
             print("////////////////..............")
             
             
@@ -208,7 +213,6 @@ def paint_run(args, name_dir):
             # if(type_check == ""):
                 # type_check = sample['src_pair_name']
             type_check = sample['src_pair_name']
-            print("&&&&&&&&&&&&&&&")
             print(type_check)
             # sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(sample['src_pair_name'])), out, do_compression=True)
             # cv2.imwrite(os.path.join(config['ldi_folder'], 'image', '{:s}.png'.format(sample['src_pair_name'])), image[..., ::-1])
