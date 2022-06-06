@@ -163,9 +163,9 @@ def paint_run(args, name_dir):
             int_mtx = sample['int_mtx']
             depth = depth.astype(np.float64)
             disp = 1. / (-depth)
-            clustering = AgglomerativeClustering().fit(disp)
+            clustering = AgglomerativeClustering(n_clusters = 3).fit(disp)
             # input_mesh, xy2depth, image, depth = create_mesh(depth, image, int_mtx, config)
-            print(clustering.labels_)
+            print(clustering.labels_[0])
             print("////////////////..............")
             
             
