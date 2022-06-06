@@ -136,7 +136,7 @@ def depth_run(input_path, output_path, model_path, model_type="large", optimize=
         filename = os.path.join(
             output_path, os.path.splitext(os.path.basename(img_name))[0]
         )
-        print(filename)
+
         write_depth(filename, prediction, bits=2)
 
     print("finished")
