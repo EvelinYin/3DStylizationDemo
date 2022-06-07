@@ -171,7 +171,7 @@ def paint_run(args, name_dir):
             # filter = (clustering.labels_ == 0)
             # print(filter)
             prediction = np.ones(depth.shape)
-            for idx in range(clustering.labels_):
+            for idx in range(len(clustering.labels_)):
                 if clustering.labels_[idx] == 0:
                     prediction[idx] = depth[idx]
                     
