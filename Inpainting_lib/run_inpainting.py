@@ -174,7 +174,7 @@ def paint_run(args, name_dir):
             prediction = np.ones(depth.shape)
             for idx in range(len(clustering.labels_)):
                 if clustering.labels_[idx] == 1:
-                    prediction[idx] = depth[idx]
+                    prediction[idx] = disp[idx]
                     
             
             os.makedirs("./cluster", exist_ok=True)
