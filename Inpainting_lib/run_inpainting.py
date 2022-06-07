@@ -168,10 +168,14 @@ def paint_run(args, name_dir):
             disp = 1. / (-depth)
             clustering = AgglomerativeClustering(n_clusters = 3).fit(disp)
             filename = os.path.join("./cluster",os.path.splitext(os.path.basename(sample['src_pair_name']))[0])
-            filter = (clustering.labels_ == 0)
-            print(filter)
-            # prediction = depth[filter]
-            prediction = np.logical_and(depth, filter)
+            # filter = (clustering.labels_ == 0)
+            # print(filter)
+            prediction = np.ones(depth.shape)
+            for idx in range(clustering.labels_):
+                if clustering.labels_[idx] == 0:
+                    prediction[idx] = depth[idx]
+                    
+            
             os.makedirs("./cluster", exist_ok=True)
             print(prediction.shape)
             print(depth.shape)
