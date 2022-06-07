@@ -169,7 +169,7 @@ def paint_run(args, name_dir):
             rows = disp.shape[0]
             col = disp.shape[1]
             num_pixels = rows*col
-            dispall = np.reshape(disp, (1, num_pixels))
+            dispall = np.reshape(disp, (num_pixels, 1))
             clustering = AgglomerativeClustering(n_clusters = 3).fit(dispall)
             fname = os.path.splitext(os.path.basename(sample['src_pair_name']))[0]
             filename = os.path.join("./cluster", fname+"disp")
@@ -178,7 +178,7 @@ def paint_run(args, name_dir):
             prediction = np.ones(num_pixels)
             for idx in range(len(clustering.labels_)):
                 if clustering.labels_[idx] == 1:
-                    prediction[idx] = dispall[idx]
+                    prediction[idx] = dispall[idx][0]
                     
             prediction = np.reshape(prediction, (rows, col))
             os.makedirs("./cluster", exist_ok=True)
