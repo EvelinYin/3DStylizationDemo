@@ -168,7 +168,7 @@ def paint_run(args, name_dir):
             disp = 1. / (-depth)
             clustering = AgglomerativeClustering(n_clusters = 3).fit(disp)
             filename = os.path.join("./cluster",os.path.splitext(os.path.basename(sample['src_pair_name']))[0])
-            filter = (clustering.labels_ == 2)
+            filter = (clustering.labels_ == 0)
             print(filter)
             prediction = depth[filter]
             os.makedirs("./cluster", exist_ok=True)
