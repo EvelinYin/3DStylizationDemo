@@ -171,7 +171,7 @@ def paint_run(args, name_dir):
             num_pixels = rows*col
             print(num_pixels)
             dispall = np.reshape(disp, (num_pixels, 1))
-            clustering = AgglomerativeClustering(n_clusters = 3).fit(dispall)
+            clustering = AgglomerativeClustering(n_clusters = 3, linkage="complete").fit(dispall)
             fname = os.path.splitext(os.path.basename(sample['src_pair_name']))[0]
             filename = os.path.join("./cluster", fname+"disp")
             # filter = (clustering.labels_ == 0)
