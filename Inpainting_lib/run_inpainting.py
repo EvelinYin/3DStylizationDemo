@@ -179,7 +179,7 @@ def paint_run(args, name_dir):
             # print(filter)
             prediction = np.ones(dispall.shape)
             for idx in range(len(clustering.labels_)):
-                if clustering.labels_[idx] == 2:
+                if clustering.labels_[idx] == 1:
                     prediction[idx] = dispall[idx]
                     
             prediction = np.reshape(prediction, (rows, col))
