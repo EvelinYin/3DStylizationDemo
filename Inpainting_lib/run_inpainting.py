@@ -177,7 +177,7 @@ def paint_run(args, name_dir):
             filename = os.path.join("./cluster", fname+"disp")
             # filter = (clustering.labels_ == 0)
             # print(filter)
-            prediction = np.ones(num_pixels)
+            prediction = np.ones(dispall.shape)
             for idx in range(len(clustering.labels_)):
                 if clustering.labels_[idx] == 1:
                     prediction[idx] = dispall[idx]
