@@ -170,7 +170,8 @@ def paint_run(args, name_dir):
             filename = os.path.join("./cluster",os.path.splitext(os.path.basename(sample['src_pair_name']))[0])
             filter = (clustering.labels_ == 0)
             print(filter)
-            prediction = depth[filter]
+            # prediction = depth[filter]
+            prediction = np.logical_and(depth, filter)
             os.makedirs("./cluster", exist_ok=True)
             print(prediction.shape)
             print(depth.shape)
