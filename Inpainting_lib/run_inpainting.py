@@ -166,7 +166,7 @@ def paint_run(args, name_dir):
             int_mtx = sample['int_mtx']
             depth = depth.astype(np.float64)
             disp = 1. / (-depth)
-            clustering = AgglomerativeClustering(n_clusters = 3).fit(disp)
+            clustering = AgglomerativeClustering(n_clusters = 3).fit(depth, disp)
             fname = os.path.splitext(os.path.basename(sample['src_pair_name']))[0]
             filename = os.path.join("./cluster", fname+"2")
             # filter = (clustering.labels_ == 0)
