@@ -181,6 +181,7 @@ def paint_run(args, name_dir):
             print(prediction.shape)
             print(depth.shape)
             print(disp)
+            print(len(clustering.labels_))
             write_depth(filename, prediction, bits=2)
             # input_mesh, xy2depth, image, depth = create_mesh(depth, image, int_mtx, config)
             
