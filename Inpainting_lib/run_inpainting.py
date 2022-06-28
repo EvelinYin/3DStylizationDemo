@@ -186,7 +186,7 @@ def paint_run(args, name_dir):
                     prediction[idx] = dispall[idx]
                     
             prediction = np.reshape(prediction, (rwr, clr))
-            prediction = cv2.resize(prediction, (rows, col))
+            # prediction = cv2.resize(prediction, (rows, col))
             os.makedirs("./cluster", exist_ok=True)
             print(prediction.shape)
             print(depth.shape)
