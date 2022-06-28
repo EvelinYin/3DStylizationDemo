@@ -170,7 +170,10 @@ def paint_run(args, name_dir):
             col = disp.shape[1]
             num_pixels = rows*col
             print(num_pixels)
-            dispall = np.reshape(disp, (num_pixels, 1))
+            resized_img = cv2.resize(disp, (rows/5, col/5), interpolation=cv2.INTER_NEAREST)
+            rwr = resized_img.shape[0]
+            clr = resized_img.shape[1]
+            dispall = np.reshape(resized_img, (rwr*clr, 1))
             agg = AgglomerativeClustering(n_clusters = 5, linkage="single")
             clustering = agg.fit(dispall)
             fname = os.path.splitext(os.path.basename(sample['src_pair_name']))[0]
@@ -182,7 +185,8 @@ def paint_run(args, name_dir):
                 if clustering.labels_[idx] == 4:
                     prediction[idx] = dispall[idx]
                     
-            prediction = np.reshape(prediction, (rows, col))
+            prediction = np.reshape(prediction, (rwr, clr))
+            prediction = cv2.resize(prediction, (rows, col), interpolation=cv2.INTER_NEAREST)
             os.makedirs("./cluster", exist_ok=True)
             print(prediction.shape)
             print(depth.shape)
