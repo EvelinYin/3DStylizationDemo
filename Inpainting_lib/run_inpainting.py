@@ -185,8 +185,8 @@ def paint_run(args, name_dir):
                 if clustering.labels_[idx] == 4:
                     prediction[idx] = dispall[idx]
                     
-            prediction = np.reshape(prediction, (rwr, clr))
-            prediction = cv2.resize(prediction, (rows, col), interpolation=cv2.INTER_NEAREST)
+            prediction = np.reshape(prediction, (rows, col))
+            # prediction = cv2.resize(prediction, (rows, col))
             os.makedirs("./cluster", exist_ok=True)
             print(prediction.shape)
             print(depth.shape)
