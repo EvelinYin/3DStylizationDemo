@@ -173,9 +173,9 @@ def paint_run(args, name_dir):
             resized_img = cv2.resize(disp, ((int)(rows/4), (int)(col/4)), interpolation=cv2.INTER_NEAREST)
             rwr = resized_img.shape[0]
             clr = resized_img.shape[1]
-            dispall = np.reshape(resized_img, (rwr*clr, 1))
+            # dispall = np.reshape(resized_img, (rwr*clr, 1))
             agg = AgglomerativeClustering(n_clusters = 10, linkage="single")
-            clustering = agg.fit(dispall)
+            clustering = agg.fit(disp)
             fname = os.path.splitext(os.path.basename(sample['src_pair_name']))[0]
             filename = os.path.join("./cluster", fname+"test42")
             # filter = (clustering.labels_ == 0)
