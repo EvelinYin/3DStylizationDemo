@@ -177,12 +177,12 @@ def paint_run(args, name_dir):
             agg = AgglomerativeClustering(n_clusters = 3, linkage="single")
             clustering = agg.fit(dispall)
             fname = os.path.splitext(os.path.basename(sample['src_pair_name']))[0]
-            filename = os.path.join("./cluster", fname+"test31")
+            filename = os.path.join("./cluster", fname+"test32")
             # filter = (clustering.labels_ == 0)
             # print(filter)
             prediction = np.ones(dispall.shape)
             for idx in range(len(clustering.labels_)):
-                if clustering.labels_[idx] == 1:
+                if clustering.labels_[idx] == 2:
                     prediction[idx] = dispall[idx]
                     
             prediction = np.reshape(prediction, (rwr, clr))
