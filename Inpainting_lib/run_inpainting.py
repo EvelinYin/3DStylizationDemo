@@ -172,11 +172,11 @@ def paint_run(args, name_dir):
             num_pixels = rows*col
             print(num_pixels)
             # resized_img = cv2.resize(disp, ((int)(rows/4), (int)(col/4)), interpolation=cv2.INTER_NEAREST)
-            resized_img = skimage.measure.block_reduce(disp, (4,4), np.min)
+            resized_img = skimage.measure.block_reduce(disp, (4,4), np.mean)
             rwr = resized_img.shape[0]
             clr = resized_img.shape[1]
             dispall = np.reshape(resized_img, (rwr*clr, 1))
-            agg = AgglomerativeClustering(n_clusters = 5, linkage="single")
+            agg = AgglomerativeClustering(n_clusters = 10)
             clustering = agg.fit(dispall)
             fname = os.path.splitext(os.path.basename(sample['src_pair_name']))[0]
             filename = os.path.join("./cluster", fname+"test42m")
