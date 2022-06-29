@@ -171,7 +171,7 @@ def paint_run(args, name_dir):
             col = disp.shape[1]
             num_pixels = rows*col
             print(num_pixels)
-            resized_img = cv2.resize(depth, ((int)(rows/4), (int)(col/4)), interpolation=cv2.INTER_NEAREST)
+            resized_img = cv2.resize(disp, ((int)(rows/4), (int)(col/4)), interpolation=cv2.INTER_NEAREST)
             # resized_img = skimage.measure.block_reduce(disp, (4,4), np.mean)
             rwr = resized_img.shape[0]
             clr = resized_img.shape[1]
