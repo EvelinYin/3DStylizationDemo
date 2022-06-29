@@ -170,19 +170,19 @@ def paint_run(args, name_dir):
             col = disp.shape[1]
             num_pixels = rows*col
             print(num_pixels)
-            resized_img = cv2.resize(disp, ((int)(rows/5), (int)(col/5)), interpolation=cv2.INTER_NEAREST)
+            resized_img = cv2.resize(disp, ((int)(rows/2), (int)(col/2)), interpolation=cv2.INTER_NEAREST)
             rwr = resized_img.shape[0]
             clr = resized_img.shape[1]
             dispall = np.reshape(resized_img, (rwr*clr, 1))
             agg = AgglomerativeClustering(n_clusters = 3, linkage="single")
             clustering = agg.fit(dispall)
             fname = os.path.splitext(os.path.basename(sample['src_pair_name']))[0]
-            filename = os.path.join("./cluster", fname+"test31")
+            filename = os.path.join("./cluster", fname+"test32")
             # filter = (clustering.labels_ == 0)
             # print(filter)
             prediction = np.ones(dispall.shape)
             for idx in range(len(clustering.labels_)):
-                if clustering.labels_[idx] == 1:
+                if clustering.labels_[idx] == 2:
                     prediction[idx] = dispall[idx]
                     
             prediction = np.reshape(prediction, (rwr, clr))
