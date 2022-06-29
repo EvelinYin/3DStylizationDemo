@@ -170,7 +170,7 @@ def paint_run(args, name_dir):
             col = disp.shape[1]
             num_pixels = rows*col
             print(num_pixels)
-            resized_img = cv2.resize(disp, ((int)(rows/2), (int)(col/2)), interpolation=cv2.INTER_NEAREST)
+            resized_img = cv2.resize(disp, ((int)(rows/3), (int)(col/3)), interpolation=cv2.INTER_NEAREST)
             rwr = resized_img.shape[0]
             clr = resized_img.shape[1]
             dispall = np.reshape(resized_img, (rwr*clr, 1))
