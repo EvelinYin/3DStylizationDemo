@@ -19,7 +19,7 @@ import torch
 import torch.nn.functional as F
 from kornia.filters import gaussian_blur2d, box_blur, median_blur
 from kornia.filters.kernels import get_binary_kernel2d
-from kornia.morphology import erosion
+from .morphology import erosion
 from scipy.interpolate import interp1d
 from scipy.ndimage import median_filter
 
