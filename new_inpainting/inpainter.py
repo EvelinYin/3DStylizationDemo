@@ -1,6 +1,6 @@
 import torch
-from kornia.morphology import opening, erosion
 from kornia.filters import gaussian_blur2d
+from kornia.morphology import opening, erosion
 from .inpainting_nets import Inpaint_Depth_Net, Inpaint_Color_Net
 from .utils import masked_median_blur
 from .depth_layering import get_depth_bins
