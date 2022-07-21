@@ -21,8 +21,7 @@ import sys
 sys.path.append("..")
 from Midas_lib.utils import write_depth
 import skimage.measure
-sys.path.append("..")
-from .new_inpainting import sequential_inpainting
+from new_inpainting.inpainter import sequential_inpainting
 
 def paint_run(args, name_dir):
     # inpainting config
