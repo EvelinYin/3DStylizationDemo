@@ -21,7 +21,7 @@ import sys
 sys.path.append("..")
 from Midas_lib.utils import write_depth
 import skimage.measure
-# from new_inpainting.inpainter import Inpainter
+from new_inpainting.inpainter import Inpainter
 
 def paint_run(args, name_dir):
     # inpainting config
@@ -165,11 +165,13 @@ def paint_run(args, name_dir):
             # verts, colors, faces, Height, Width, hFov, vFov = read_ply(mesh_fi)
 
             # exist_pcd = os.listdir(os.path.join(config['ldi_folder'], 'ldi'))
-            # inpainter = Inpainter(args)
-            # rgba_layers, depth_layers, mask_layers = inpainter.sequential_inpainting(image, depth)
-            # print(rgba_layers.shape)
-            # print(depth_layers.shape)
-            # print(mask_layers.shape)
+            
+            
+            inpainter = Inpainter(args)
+            rgba_layers, depth_layers, mask_layers = inpainter.sequential_inpainting(image, depth)
+            print(rgba_layers.shape)
+            print(depth_layers.shape)
+            print(mask_layers.shape)
             return 0
 
             print(f"Writing LDI (and basically doing everything) at {time.time()}")
