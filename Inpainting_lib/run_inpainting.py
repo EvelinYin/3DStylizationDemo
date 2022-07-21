@@ -21,6 +21,7 @@ import sys
 sys.path.append("..")
 from Midas_lib.utils import write_depth
 import skimage.measure
+from new_inpainting import sequential_inpainting
 
 def paint_run(args, name_dir):
     # inpainting config
@@ -111,6 +112,7 @@ def paint_run(args, name_dir):
             model = None
             torch.cuda.empty_cache()
             print("Start Running 3D_Photo ...")
+            
             # print(f"Loading edge model at {time.time()}")
             # depth_edge_model = Inpaint_Edge_Net(init_weights=True)
             # depth_edge_weight = torch.load(config['depth_edge_model_ckpt'],
@@ -164,46 +166,10 @@ def paint_run(args, name_dir):
 
             # exist_pcd = os.listdir(os.path.join(config['ldi_folder'], 'ldi'))
             
-            int_mtx = sample['int_mtx']
-            depth = depth.astype(np.float64)
-            disp = 1. / (-depth)
-            rows = disp.shape[0]
-            col = disp.shape[1]
-            num_pixels = rows*col
-            print(num_pixels)
-            # resized_img = cv2.resize(disp, ((int)(rows/4), (int)(col/4)), interpolation=cv2.INTER_NEAREST)
-            resized_img = skimage.measure.block_reduce(disp, (4,4), np.mean)
-            rwr = resized_img.shape[0]
-            clr = resized_img.shape[1]
-            print(rwr)
-            print(clr)
-            print("......................")
-            dispall = np.reshape(resized_img, (rwr*clr, 1))
-            agg = AgglomerativeClustering(n_clusters = 3, linkage='single')
-            clustering = agg.fit(dispall)
-            fname = os.path.splitext(os.path.basename(sample['src_pair_name']))[0]
-            filename = os.path.join("./cluster", fname+"test42")
-            # filter = (clustering.labels_ == 0)
-            # print(filter)
-            print(clustering.labels_)
-            prediction = np.ones(dispall.shape)
-            for idx in range(len(clustering.labels_)):
-                if clustering.labels_[idx] == 2:
-                    prediction[idx] = dispall[idx]
-                    
-            prediction = np.reshape(prediction, (rwr, clr))
-            prediction = cv2.resize(prediction, (col, rows), interpolation=cv2.INTER_NEAREST)
-            os.makedirs("./cluster", exist_ok=True)
-            print(prediction.shape)
-            print(depth.shape)
-            print(disp)
-            print(len(clustering.labels_))
-            write_depth(filename, prediction, bits=2)
-            # input_mesh, xy2depth, image, depth = create_mesh(depth, image, int_mtx, config)
-            
-            print("////////////////..............")
-            
-            
+            rgba_layers, depth_layers, mask_layers = sequential_inpainting(image, depth)
+            print(rgba_layers.shape)
+            print(depth_layers.shape)
+            print(mask_layers.shape)
             return 0
 
             print(f"Writing LDI (and basically doing everything) at {time.time()}")
@@ -233,7 +199,7 @@ def paint_run(args, name_dir):
                 'full_w': image.shape[1], 
                 'fov': 60}
             
-            print("i donnnnnnnnt fucking understand!!!!!!!!!!!!")
+            print("i donnnnnnnnt understand!!!!!!!!!!!!")
             # if(type_check != "" and type_check == sample['src_pair_name']):
             #     count_type += 1
             #     type_check+="_"
