@@ -169,10 +169,10 @@ def paint_run(args, name_dir):
             
             
             
-            img = image / 255.
+            img = image
             rs_img = resize_img(img, 1)
             
-            dpt = depth / 65535.
+            dpt = depth
             dpt = median_filter(dpt, size=5)
             dpt = 1. / np.maximum(dpt, 1e-2)
             rs_depth = resize_img(dpt,1)
