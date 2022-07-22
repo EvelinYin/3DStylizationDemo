@@ -177,6 +177,7 @@ def paint_run(args, name_dir):
             dpt = 1. / np.maximum(dpt, 1e-2)
             rs_depth = resize_img(dpt,1)
             rs_depth = torchvision.transforms.ToTensor()(rs_depth).float()[None]
+            rs_img = torchvision.transforms.ToTensor()(rs_img).float()[None]
             
             print(rs_depth)
             inpainter = Inpainter(args)
