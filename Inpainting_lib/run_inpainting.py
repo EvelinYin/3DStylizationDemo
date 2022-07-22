@@ -23,6 +23,7 @@ from Midas_lib.utils import write_depth
 import skimage.measure
 from new_inpainting.inpainter import Inpainter, resize_img
 from scipy.ndimage import median_filter
+import torchvision
 
 def paint_run(args, name_dir):
     # inpainting config
@@ -175,6 +176,7 @@ def paint_run(args, name_dir):
             dpt = median_filter(dpt, size=5)
             dpt = 1. / np.maximum(dpt, 1e-2)
             rs_depth = resize_img(dpt,1)
+            rs_depth = torchvision.transforms.ToTensor()(rs_depth).float()[None]
             
             print(rs_depth.shape)
             inpainter = Inpainter(args)
