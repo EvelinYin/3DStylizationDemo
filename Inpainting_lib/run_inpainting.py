@@ -173,6 +173,7 @@ def paint_run(args, name_dir):
             
             dpt = depth / 65535.
             dpt = median_filter(dpt, size=5)
+            dpt = 1. / np.maximum(dpt, 1e-2)
             rs_depth = resize_img(dpt,1)
             
             print(rs_depth.shape)
