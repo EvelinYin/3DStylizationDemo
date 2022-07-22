@@ -167,7 +167,7 @@ def paint_run(args, name_dir):
             # exist_pcd = os.listdir(os.path.join(config['ldi_folder'], 'ldi'))
             rs_depth = resize_img(depth,1)
             rs_img = resize_img(image, 1)
-            print(depth.shape)
+            print(rs_depth.shape)
             inpainter = Inpainter(args)
             rgba_layers, depth_layers, mask_layers = inpainter.sequential_inpainting(rs_img, rs_depth)
             print(rgba_layers.shape)
