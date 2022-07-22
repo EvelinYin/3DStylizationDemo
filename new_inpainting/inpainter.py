@@ -5,6 +5,24 @@ from .inpainting_nets import Inpaint_Depth_Net, Inpaint_Color_Net
 from .utils import masked_median_blur
 from .depth_layering import get_depth_bins
 
+# method from data_utils.py
+def resize_img(img, ds_factor, w_out=None, h_out=None):
+    h, w = img.shape[:2]
+    if w_out is None and h_out is None:
+        if ds_factor == 1:
+            return img
+        if ds_factor > 1:
+            interpolation_method = cv2.INTER_LINEAR
+        else:
+            interpolation_method = cv2.INTER_AREA
+        img = cv2.resize(img, (int(w*ds_factor), int(h*ds_factor)), interpolation=interpolation_method)
+    else:
+        if w_out > w:
+            interpolation_method = cv2.INTER_LINEAR
+        else:
+            interpolation_method = cv2.INTER_AREA
+        img = cv2.resize(img, (int(w_out), int(h_out)), interpolation=interpolation_method)
+    return img
 
 def refine_near_depth_discontinuity(depth, alpha, kernel_size=11):
     '''
