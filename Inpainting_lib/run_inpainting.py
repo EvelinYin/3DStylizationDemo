@@ -178,7 +178,7 @@ def paint_run(args, name_dir):
             rs_depth = resize_img(dpt,1)
             rs_depth = torchvision.transforms.ToTensor()(rs_depth).float()[None]
             
-            print(rs_depth.shape)
+            print(rs_depth)
             inpainter = Inpainter(args)
             rgba_layers, depth_layers, mask_layers = inpainter.sequential_inpainting(rs_img, rs_depth)
             print(rgba_layers.shape)
