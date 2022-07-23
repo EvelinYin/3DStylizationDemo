@@ -206,11 +206,7 @@ def paint_run(args, name_dir):
             x = xyz[:, 1] - (pw - w) // 2
             xyz[:, 0], xyz[:, 1] = x, y
             xyz[:, -1] *= -1
-            print(xyz.shape)
-            print(rgb.shape)
-            print(image.shape)
-            print(pw)
-            print(ph)
+            print(xyz.type)
             return 0
 
             print(f"Writing LDI (and basically doing everything) at {time.time()}")
