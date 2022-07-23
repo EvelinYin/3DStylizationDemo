@@ -222,6 +222,16 @@ def paint_run(args, name_dir):
             print(rgba_layers.shape[0])
             print(rgba_layers.shape)
             
+            print(f"Writing LDI (and basically doing everything) at {time.time()}")
+            xyz, rgb, image = write_ldi(image,
+                                    depth,
+                                    sample['int_mtx'],
+                                    config,
+                                    rgb_model,
+                                    depth_edge_model,
+                                    depth_edge_model,
+                                    depth_feat_model)
+            
             out = {'uv': all_pts[..., :2].astype(np.int16), 
                 'z': all_pts[..., 2:].astype(np.float32), 
                 'rgb': all_rgbas, 
