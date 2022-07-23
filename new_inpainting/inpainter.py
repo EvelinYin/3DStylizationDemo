@@ -168,6 +168,7 @@ class Inpainter():
                 edge = torch.zeros_like(holes)
                 context_rgb = rgb * context
                 # inpaint depth
+                context.cuda()
                 inpainted_depth_i = self.inpaint_depth(depth, holes, context, edge, (depth_bins[i], depth_bins[i+1]))
                 depth_near_mask = (inpainted_depth_i < depth_bins[i+1]).float()
                 # inpaint rgb
