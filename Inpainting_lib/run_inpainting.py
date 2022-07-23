@@ -200,6 +200,7 @@ def paint_run(args, name_dir):
             h, w = config['original_h'], config['original_w']
             print('original height {:d}, width {:d}'.format(h, w))
             ph, pw = image.shape[:2]
+            print(xyz.shape)
             print('outpainted height {:d}, width {:d}'.format(ph, pw))
             y = xyz[:, 0] - (ph - h) // 2
             x = xyz[:, 1] - (pw - w) // 2

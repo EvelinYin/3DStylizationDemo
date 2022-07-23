@@ -133,11 +133,11 @@ class Inpainter():
         '''
         
         
-        print("????????????????????????????")
-        depth = depth.cuda()
-        rgb=rgb.cuda()
-        print(depth)
-        print(rgb)
+        # print("????????????????????????????")
+        # depth = depth.cuda()
+        # rgb=rgb.cuda()
+        # print(depth)
+        # print(rgb)
         
         
         depth_bins = get_depth_bins(depth)
@@ -161,9 +161,6 @@ class Inpainter():
                 pre_alpha = alpha_i.bool()
                 pre_inpainted_depth = depth * alpha_i
             else:
-                # alpha_i.to('cuda:0')
-                # alpha_i.cuda()
-                print(alpha_i)
                 alpha_i_eroded = erosion(alpha_i, self.context_erosion_kernel)
                 if alpha_i_eroded.sum() < 10:
                     continue
