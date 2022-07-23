@@ -168,6 +168,8 @@ class Inpainter():
                 context_rgb = rgb * context
                 # inpaint depth
                 print("????????????????????????????")
+                context.cuda()
+                depth.cuda()
                 print(context)
                 print(depth)
                 inpainted_depth_i = self.inpaint_depth(depth, holes, context, edge, (depth_bins[i], depth_bins[i+1]))
