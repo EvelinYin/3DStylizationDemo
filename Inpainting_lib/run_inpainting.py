@@ -188,12 +188,32 @@ def paint_run(args, name_dir):
             print(depth_layers.shape)
             print(mask_layers.shape)
             
-            rgb = rgba_layers.cpu().numpy()
-            z = depth_layers.cpu().numpy()
-            xy = image
-            
-            print(rgb.shape)
-            print(rgb)
+            num_layers = len(rgba_layers)
+            all_pts = []
+            all_rgbas = []
+            all_feats = []
+            all_masks = []
+            for i in range(num_layers):
+                alpha_i = rgba_layers[i][:, -1] > 0.5
+                rgba_i = rgba_layers[i]
+                mask_i = mask_layers[i]
+                # featmap = featmaps[i][None]
+                # featmap = F.interpolate(featmap, size=(self.h, self.w), mode='bilinear', align_corners=True)
+                # pts1_i = unproject_pts_pt(self.intrinsic1, coord1.reshape(-1, 2), depth_layers[i].flatten())
+                # pts1_i = pts1_i.reshape(1, self.h, self.w, 3)
+                # all_pts.append(pts1_i[alpha_i])
+                all_rgbas.append(rgba_i.permute(0, 2, 3, 1)[alpha_i])
+                # all_feats.append(featmap.permute(0, 2, 3, 1)[alpha_i])
+                all_masks.append(mask_i.permute(0, 2, 3, 1)[alpha_i])
+
+            # all_pts = torch.cat(all_pts)
+            all_rgbas = torch.cat(all_rgbas)
+            # all_feats = torch.cat(all_feats)
+            all_masks = torch.cat(all_masks)
+            all_side_ids = torch.zeros_like(all_masks.squeeze(), dtype=torch.long)
+            print(all_rgbas.shape)
+            print(all_side_ids.shape)
+            print(all_masks.shape)
             
             return 0
 
