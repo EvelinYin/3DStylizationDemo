@@ -185,8 +185,31 @@ def paint_run(args, name_dir):
             inpainter = Inpainter(args)
             rgba_layers, depth_layers, mask_layers = inpainter.sequential_inpainting(rs_img, rs_depth)
             print(rgba_layers.shape)
+            print(rgba_layers)
             print(depth_layers.shape)
             print(mask_layers.shape)
+            
+            xyz, rgb, image = write_ldi(image,
+                                    depth,
+                                    sample['int_mtx'],
+                                    config,
+                                    rgb_model,
+                                    depth_edge_model,
+                                    depth_edge_model,
+                                    depth_feat_model)
+            h, w = config['original_h'], config['original_w']
+            print('original height {:d}, width {:d}'.format(h, w))
+            ph, pw = image.shape[:2]
+            print('outpainted height {:d}, width {:d}'.format(ph, pw))
+            y = xyz[:, 0] - (ph - h) // 2
+            x = xyz[:, 1] - (pw - w) // 2
+            xyz[:, 0], xyz[:, 1] = x, y
+            xyz[:, -1] *= -1
+            print(xyz.shape)
+            print(rgb.shape)
+            print(image.shape)
+            print(pw)
+            print(ph)
             return 0
 
             print(f"Writing LDI (and basically doing everything) at {time.time()}")
