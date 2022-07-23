@@ -159,17 +159,17 @@ class Inpainter():
                 if alpha_i_eroded.sum() < 10:
                     continue
                 context = erosion((depth >= depth_bins[i]).float(), self.context_erosion_kernel)
+                print("????????????????????????????")
+                context = context.cuda()
+                depth = depth.cuda()
+                print(context)
+                print(depth)
                 holes = 1. - context
                 bbox = define_inpainting_bbox(context, border=40)
                 holes *= bbox
                 edge = torch.zeros_like(holes)
                 context_rgb = rgb * context
                 # inpaint depth
-                print("????????????????????????????")
-                context = context.cuda()
-                depth = depth.cuda()
-                print(context)
-                print(depth)
                 inpainted_depth_i = self.inpaint_depth(depth, holes, context, edge, (depth_bins[i], depth_bins[i+1]))
                 depth_near_mask = (inpainted_depth_i < depth_bins[i+1]).float()
                 # inpaint rgb
