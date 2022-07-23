@@ -85,9 +85,6 @@ def unproject_pts_pt(intrinsics, coords, depth):
     if coords.shape[-1] == 2:
         coords = homogenize_pt(coords)
     intrinsics = intrinsics.squeeze()[:3, :3]
-    print(intrinsics)
-    print(coords)
-    print(depth)
     coords = torch.inverse(intrinsics).mm(coords.T) * depth.reshape(1, -1)
     return coords.T   # [n, 3]
 
