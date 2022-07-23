@@ -179,6 +179,7 @@ def paint_run(args, name_dir):
             rs_depth = torchvision.transforms.ToTensor()(rs_depth).float()[None]
             rs_img = torchvision.transforms.ToTensor()(rs_img).float()[None]
             
+            device = "cuda:{}".format(args.local_rank)
             print(rs_depth)
             inpainter = Inpainter(args)
             rgba_layers, depth_layers, mask_layers = inpainter.sequential_inpainting(rs_img, rs_depth)

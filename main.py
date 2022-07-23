@@ -104,6 +104,7 @@ if __name__ == "__main__":
     name_dir = LST_run(parser)
 
     # compute inpainting
+    parser.add_argument("--local_rank", type=int, default=0, help='rank for distributed training')
     paint_run(args, name_dir)
 
     
