@@ -24,6 +24,7 @@ import skimage.measure
 from new_inpainting.inpainter import Inpainter, resize_img
 from scipy.ndimage import median_filter
 import torchvision
+from new_inpainting.utils import unproject_pts_pt, get_coord_grids_pt
 
 def paint_run(args, name_dir):
     # inpainting config
@@ -179,14 +180,17 @@ def paint_run(args, name_dir):
             rs_depth = torchvision.transforms.ToTensor()(rs_depth).float()[None]
             rs_img = torchvision.transforms.ToTensor()(rs_img).float()[None]
             
-            # device = "cuda:{}".format(args.local_rank)
-            kernel = torch.ones(5, 5, device="cuda:{}".format(args.local_rank))
+            device = "cuda:{}".format(args.local_rank)
+            # kernel = torch.ones(5, 5, device="cuda:{}".format(args.local_rank))
             print(rs_depth)
             inpainter = Inpainter(args)
             rgba_layers, depth_layers, mask_layers = inpainter.sequential_inpainting(rs_img, rs_depth)
             print(rgba_layers.shape)
             print(depth_layers.shape)
             print(mask_layers.shape)
+            
+            h, w = config['original_h'], config['original_w']
+            coord1 = get_coord_grids_pt(h, w, device=device).float()
             
             num_layers = len(rgba_layers)
             all_pts = []
@@ -199,20 +203,20 @@ def paint_run(args, name_dir):
                 mask_i = mask_layers[i]
                 # featmap = featmaps[i][None]
                 # featmap = F.interpolate(featmap, size=(self.h, self.w), mode='bilinear', align_corners=True)
-                # pts1_i = unproject_pts_pt(self.intrinsic1, coord1.reshape(-1, 2), depth_layers[i].flatten())
-                # pts1_i = pts1_i.reshape(1, self.h, self.w, 3)
-                # all_pts.append(pts1_i[alpha_i])
+                pts1_i = unproject_pts_pt(sample['int_mtx'], coord1.reshape(-1, 2), depth_layers[i].flatten())
+                pts1_i = pts1_i.reshape(1, h, w, 3)
+                all_pts.append(pts1_i[alpha_i])
                 all_rgbas.append(rgba_i.permute(0, 2, 3, 1)[alpha_i])
                 # all_feats.append(featmap.permute(0, 2, 3, 1)[alpha_i])
                 all_masks.append(mask_i.permute(0, 2, 3, 1)[alpha_i])
 
-            # all_pts = torch.cat(all_pts)
+            all_pts = torch.cat(all_pts)
             all_rgbas = torch.cat(all_rgbas)
             # all_feats = torch.cat(all_feats)
             all_masks = torch.cat(all_masks)
             all_side_ids = torch.zeros_like(all_masks.squeeze(), dtype=torch.long)
             print(all_rgbas.shape)
-            print(sample['int_mtx'])
+            print(all_pts.shape)
             
             return 0
 
