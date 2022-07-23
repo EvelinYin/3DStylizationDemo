@@ -152,9 +152,6 @@ class Inpainter():
                 pre_alpha = alpha_i.bool()
                 pre_inpainted_depth = depth * alpha_i
             else:
-                dve = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-                print("????????????????????????????")
-                print(self.context_erosion_kernel)
                 # alpha_i.to('cuda:0')
                 # alpha_i.cuda()
                 print(alpha_i)
@@ -168,7 +165,8 @@ class Inpainter():
                 edge = torch.zeros_like(holes)
                 context_rgb = rgb * context
                 # inpaint depth
-                context.cuda()
+                print("????????????????????????????")
+                print(context)
                 inpainted_depth_i = self.inpaint_depth(depth, holes, context, edge, (depth_bins[i], depth_bins[i+1]))
                 depth_near_mask = (inpainted_depth_i < depth_bins[i+1]).float()
                 # inpaint rgb
