@@ -112,11 +112,6 @@ class Inpainter():
             inpainted_depth = self.depth_feat_model.forward_3P(holes, context, zero_mean_depth, edge,
                                                                unit_length=128, cuda=self.device)
         inpainted_depth = self.deprocess_depth(inpainted_depth.detach(), mean_depth)
-        print("????????????????????????????")
-        context.cuda()
-        depth.cuda()
-        print(context)
-        print(depth)
         inpainted_depth[context > 0.5] = depth[context > 0.5]
         inpainted_depth = gaussian_blur2d(inpainted_depth, (3, 3), (1.5, 1.5))
         inpainted_depth[context > 0.5] = depth[context > 0.5]
@@ -170,11 +165,15 @@ class Inpainter():
                 edge = torch.zeros_like(holes)
                 context_rgb = rgb * context
                 # inpaint depth
+                print("????????????????????????????")
+                context = context.cuda()
+                depth = depth.cuda()
+                print(context)
+                print(depth)
                 inpainted_depth_i = self.inpaint_depth(depth, holes, context, edge, (depth_bins[i], depth_bins[i+1]))
                 depth_near_mask = (inpainted_depth_i < depth_bins[i+1]).float()
                 # inpaint rgb
                 inpainted_rgba_i = self.inpaint_rgb(holes, context, context_rgb, edge)
-
                 if i < num_bins - 1:
                     # only keep the content whose depth is smaller than the upper limit of the current layer
                     # otherwise the inpainted content on the far-depth edge will falsely occlude the next layer.
