@@ -185,6 +185,9 @@ def erosion(
 
     if engine == 'unfold':
         output = output.unfold(2, se_h, 1).unfold(3, se_w, 1)
+        dve = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        print("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^")
+        print(dve)
         output, _ = torch.min(output - neighborhood, 4)
         output, _ = torch.min(output, 4)
     elif engine == 'convolution':
