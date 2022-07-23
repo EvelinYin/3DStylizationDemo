@@ -156,6 +156,7 @@ class Inpainter():
                 print("????????????????????????????")
                 print(self.context_erosion_kernel)
                 alpha_i.to('cuda:0')
+                print(alpha_i)
                 alpha_i_eroded = erosion(alpha_i, self.context_erosion_kernel)
                 if alpha_i_eroded.sum() < 10:
                     continue
