@@ -188,8 +188,8 @@ def paint_run(args, name_dir):
             print(depth_layers.shape)
             print(mask_layers.shape)
             
-            rgb = rgba_layers.numpy()
-            z = depth_layers.numpy()
+            rgb = rgba_layers.cpu().numpy()
+            z = depth_layers.cpu().numpy()
             xy = image
             
             print(rgb.shape)
