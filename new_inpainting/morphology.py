@@ -185,8 +185,8 @@ def erosion(
 
     if engine == 'unfold':
         output = output.unfold(2, se_h, 1).unfold(3, se_w, 1)
-        output=output.cuda()
-        neighborhood=neighborhood.cuda()
+        # output=output.cuda()
+        # neighborhood=neighborhood.cuda()
         print("xxxxxxxxxx")
         print(output)
         print(neighborhood)
