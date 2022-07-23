@@ -212,7 +212,7 @@ def paint_run(args, name_dir):
             all_pts = torch.cat(all_pts)
             all_rgbas = torch.cat(all_rgbas)
             # all_masks = torch.cat(all_masks)
-            all_side_ids = torch.zeros_like(all_masks.squeeze(), dtype=torch.long)
+            # all_side_ids = torch.zeros_like(all_masks.squeeze(), dtype=torch.long)
             print(all_rgbas.shape)
             print(all_pts.shape)
             all_pts = all_pts.numpy()
