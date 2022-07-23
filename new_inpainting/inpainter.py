@@ -112,6 +112,8 @@ class Inpainter():
             inpainted_depth = self.depth_feat_model.forward_3P(holes, context, zero_mean_depth, edge,
                                                                unit_length=128, cuda=self.device)
         inpainted_depth = self.deprocess_depth(inpainted_depth.detach(), mean_depth)
+        print("////////////////////////////")
+        print(inpainted_depth)
         inpainted_depth[context > 0.5] = depth[context > 0.5]
         inpainted_depth = gaussian_blur2d(inpainted_depth, (3, 3), (1.5, 1.5))
         inpainted_depth[context > 0.5] = depth[context > 0.5]
