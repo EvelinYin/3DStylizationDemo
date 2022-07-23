@@ -131,6 +131,13 @@ class Inpainter():
                  depth_layers: [N, 1, 1, H, W]: the inpainted depth layers
                  mask_layers:  [N, 1, 1, H, W]: the original alpha layers (before inpainting)
         '''
+        
+        
+        print("????????????????????????????")
+        depth = depth.cuda()
+        print(depth)
+        
+        
         depth_bins = get_depth_bins(depth)
 
         num_bins = len(depth_bins) - 1
@@ -159,11 +166,6 @@ class Inpainter():
                 if alpha_i_eroded.sum() < 10:
                     continue
                 context = erosion((depth >= depth_bins[i]).float(), self.context_erosion_kernel)
-                print("????????????????????????????")
-                context = context.cuda()
-                depth = depth.cuda()
-                print(context)
-                print(depth)
                 holes = 1. - context
                 bbox = define_inpainting_bbox(context, border=40)
                 holes *= bbox
