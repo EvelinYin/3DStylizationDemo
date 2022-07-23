@@ -191,6 +191,7 @@ def paint_run(args, name_dir):
             
             h, w = config['original_h'], config['original_w']
             coord1 = get_coord_grids_pt(h, w, device=device).float()
+            intrinsics = torch.from_numpy(sample['int_mtx'])
             
             num_layers = len(rgba_layers)
             all_pts = []
@@ -203,7 +204,7 @@ def paint_run(args, name_dir):
                 mask_i = mask_layers[i]
                 # featmap = featmaps[i][None]
                 # featmap = F.interpolate(featmap, size=(self.h, self.w), mode='bilinear', align_corners=True)
-                pts1_i = unproject_pts_pt(sample['int_mtx'], coord1.reshape(-1, 2), depth_layers[i].flatten())
+                pts1_i = unproject_pts_pt(intrinsics, coord1.reshape(-1, 2), depth_layers[i].flatten())
                 pts1_i = pts1_i.reshape(1, h, w, 3)
                 all_pts.append(pts1_i[alpha_i])
                 all_rgbas.append(rgba_i.permute(0, 2, 3, 1)[alpha_i])
