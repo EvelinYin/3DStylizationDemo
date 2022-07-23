@@ -212,8 +212,7 @@ def paint_run(args, name_dir):
             all_masks = torch.cat(all_masks)
             all_side_ids = torch.zeros_like(all_masks.squeeze(), dtype=torch.long)
             print(all_rgbas.shape)
-            print(all_side_ids.shape)
-            print(all_masks.shape)
+            print(sample['int_mtx'])
             
             return 0
 
