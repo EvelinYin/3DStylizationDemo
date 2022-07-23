@@ -203,22 +203,33 @@ def paint_run(args, name_dir):
                 alpha_i = rgba_layers[i][:, -1] > 0.5
                 rgba_i = rgba_layers[i]
                 mask_i = mask_layers[i]
-                # featmap = featmaps[i][None]
-                # featmap = F.interpolate(featmap, size=(self.h, self.w), mode='bilinear', align_corners=True)
                 pts1_i = unproject_pts_pt(intrinsics, coord1.reshape(-1, 2), depth_layers[i].flatten())
                 pts1_i = pts1_i.reshape(1, h, w, 3)
                 all_pts.append(pts1_i[alpha_i])
                 all_rgbas.append(rgba_i.permute(0, 2, 3, 1)[alpha_i])
-                # all_feats.append(featmap.permute(0, 2, 3, 1)[alpha_i])
                 all_masks.append(mask_i.permute(0, 2, 3, 1)[alpha_i])
 
             all_pts = torch.cat(all_pts)
             all_rgbas = torch.cat(all_rgbas)
-            # all_feats = torch.cat(all_feats)
-            all_masks = torch.cat(all_masks)
+            # all_masks = torch.cat(all_masks)
             all_side_ids = torch.zeros_like(all_masks.squeeze(), dtype=torch.long)
             print(all_rgbas.shape)
             print(all_pts.shape)
+            all_pts = all_pts.numpy()
+            all_rgbas = all_rgbas.numpy()
+            
+            print("?????????!!!!!!!!")
+            print(rgba_layers.shape[0])
+            print(rgba_layers.shape)
+            
+            out = {'uv': all_pts[..., :2].astype(np.int16), 
+                'z': all_pts[..., 2:].astype(np.float32), 
+                'rgb': all_rgbas, 
+                'h': h, 
+                'w': w, 
+                'full_h': image.shape[0], 
+                'full_w': image.shape[1], 
+                'fov': 60}
             
             return 0
 
