@@ -215,8 +215,8 @@ def paint_run(args, name_dir):
             # all_side_ids = torch.zeros_like(all_masks.squeeze(), dtype=torch.long)
             print(all_rgbas.shape)
             print(all_pts.shape)
-            all_pts = all_pts.numpy()
-            all_rgbas = all_rgbas.numpy()
+            all_pts = all_pts.cpu().numpy()
+            all_rgbas = all_rgbas.cpu().numpy()
             
             print("?????????!!!!!!!!")
             print(rgba_layers.shape[0])
