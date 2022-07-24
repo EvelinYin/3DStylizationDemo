@@ -104,10 +104,10 @@ if __name__ == "__main__":
     # depth_run(args.contentPath, args.depth_out, args.model_weights, args.model_type, args.optimize)
 
     # compute LST
-    name_dir = LST_run(parser)
+    # name_dir = LST_run(parser)
 
     # compute inpainting
-    paint_run(args, name_dir)
+    # paint_run(args, name_dir)
 
     
 

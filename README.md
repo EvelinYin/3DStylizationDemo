@@ -18,7 +18,7 @@ rm models.zip
 ```shell
 conda create -n 3dp python=3.7
 conda activate 3d_photo_stylization
-conda install -c pytorch pytorch==1.7.1 torchvision==0.8.2 cudatoolkit=11.0
+conda install -c pytorch pytorch==1.7.1 torchvision==0.8.2 cudatoolkit=10.1.243
 conda install -c conda-forge tensorboard tensorboardx
 conda install -c anaconda scipy pyyaml
 conda install -c conda-forge ffmpeg imageio imageio-ffmpeg
