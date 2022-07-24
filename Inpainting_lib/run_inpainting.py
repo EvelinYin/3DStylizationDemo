@@ -222,17 +222,6 @@ def paint_run(args, name_dir):
             print(rgba_layers.shape[0])
             print(rgba_layers.shape)
             
-            print(f"Writing LDI (and basically doing everything) at {time.time()}")
-            print(image.shape)
-            xyz, rgb, image = write_ldi(image,
-                                    depth,
-                                    sample['int_mtx'],
-                                    config,
-                                    rgb_model,
-                                    depth_edge_model,
-                                    depth_edge_model,
-                                    depth_feat_model)
-            
             out = {'uv': all_pts[..., :2].astype(np.int16), 
                 'z': all_pts[..., 2:].astype(np.float32), 
                 'rgb': all_rgbas, 
@@ -241,6 +230,15 @@ def paint_run(args, name_dir):
                 'full_h': image.shape[0], 
                 'full_w': image.shape[1], 
                 'fov': 60}
+            
+            type_check = sample['src_pair_name']
+            print(type_check)
+            # sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(sample['src_pair_name'])), out, do_compression=True)
+            # cv2.imwrite(os.path.join(config['ldi_folder'], 'image', '{:s}.png'.format(sample['src_pair_name'])), image[..., ::-1])
+            sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(type_check)), out, do_compression=True)
+            cv2.imwrite(os.path.join(config['ldi_folder'], 'image', '{:s}.png'.format(type_check)), image[..., ::-1])
+            
+            torch.cuda.empty_cache()
             
             return 0
 
