@@ -26,6 +26,7 @@ pip install timm
 pip install -r requirements.txt
 pip install Cython==3.0a5
 pip install cynetworkx 
+pip install kornia==0.2.0
 ```
 
 - Compile C++ and CUDA extension
