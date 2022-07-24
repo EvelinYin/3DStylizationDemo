@@ -218,7 +218,11 @@ def paint_run(args, name_dir):
             print(all_pts.shape)
             all_pts = all_pts.cpu().numpy()
             print(all_rgbas.shape)
-            all_rgbas = all_rgbas.cpu().numpy()[:,:,3]
+            all_rgbas = all_rgbas.cpu().numpy()
+            print("?????????!!!!!!!!")
+            print(all_rgbas.shape)
+            all_rgbas = all_rgbas[:,3]
+             print(all_rgbas.shape)
             
             print("?????????!!!!!!!!")
             print(rgba_layers.shape[0])
