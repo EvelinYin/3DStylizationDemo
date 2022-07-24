@@ -169,78 +169,79 @@ def paint_run(args, name_dir):
             # exist_pcd = os.listdir(os.path.join(config['ldi_folder'], 'ldi'))
             
             
+            # new inpainting
             
-            img = image
-            rs_img = resize_img(img, 1)
+            # img = image
+            # rs_img = resize_img(img, 1)
             
-            dpt = depth
-            dpt = median_filter(dpt, size=5)
-            dpt = 1. / np.maximum(dpt, 1e-2)
-            rs_depth = resize_img(dpt,1)
-            rs_depth = torchvision.transforms.ToTensor()(rs_depth).float()[None]
-            rs_img = torchvision.transforms.ToTensor()(rs_img).float()[None]
+            # dpt = depth
+            # dpt = median_filter(dpt, size=5)
+            # dpt = 1. / np.maximum(dpt, 1e-2)
+            # rs_depth = resize_img(dpt,1)
+            # rs_depth = torchvision.transforms.ToTensor()(rs_depth).float()[None]
+            # rs_img = torchvision.transforms.ToTensor()(rs_img).float()[None]
             
-            device = "cuda:{}".format(args.local_rank)
-            # kernel = torch.ones(5, 5, device="cuda:{}".format(args.local_rank))
-            print(rs_depth)
-            inpainter = Inpainter(args)
-            rgba_layers, depth_layers, mask_layers = inpainter.sequential_inpainting(rs_img, rs_depth)
-            print(rgba_layers.shape)
-            print(depth_layers.shape)
-            print(mask_layers.shape)
+            # device = "cuda:{}".format(args.local_rank)
+            # # kernel = torch.ones(5, 5, device="cuda:{}".format(args.local_rank))
+            # print(rs_depth)
+            # inpainter = Inpainter(args)
+            # rgba_layers, depth_layers, mask_layers = inpainter.sequential_inpainting(rs_img, rs_depth)
+            # print(rgba_layers.shape)
+            # print(depth_layers.shape)
+            # print(mask_layers.shape)
             
-            h, w = config['original_h'], config['original_w']
-            coord1 = get_coord_grids_pt(h, w, device=device).float()
-            intrinsics = torch.from_numpy(sample['int_mtx'])
-            intrinsics = intrinsics.cuda()
+            # h, w = config['original_h'], config['original_w']
+            # coord1 = get_coord_grids_pt(h, w, device=device).float()
+            # intrinsics = torch.from_numpy(sample['int_mtx'])
+            # intrinsics = intrinsics.cuda()
             
-            num_layers = len(rgba_layers)
-            all_pts = []
-            all_rgbas = []
-            all_feats = []
-            all_masks = []
-            for i in range(num_layers):
-                alpha_i = rgba_layers[i][:, -1] > 0.5
-                rgba_i = rgba_layers[i]
-                mask_i = mask_layers[i]
-                pts1_i = unproject_pts_pt(intrinsics, coord1.reshape(-1, 2), depth_layers[i].flatten())
-                pts1_i = pts1_i.reshape(1, h, w, 3)
-                all_pts.append(pts1_i[alpha_i])
-                all_rgbas.append(rgba_i.permute(0, 2, 3, 1)[alpha_i])
-                all_masks.append(mask_i.permute(0, 2, 3, 1)[alpha_i])
+            # num_layers = len(rgba_layers)
+            # all_pts = []
+            # all_rgbas = []
+            # all_feats = []
+            # all_masks = []
+            # for i in range(num_layers):
+            #     alpha_i = rgba_layers[i][:, -1] > 0.5
+            #     rgba_i = rgba_layers[i]
+            #     mask_i = mask_layers[i]
+            #     pts1_i = unproject_pts_pt(intrinsics, coord1.reshape(-1, 2), depth_layers[i].flatten())
+            #     pts1_i = pts1_i.reshape(1, h, w, 3)
+            #     all_pts.append(pts1_i[alpha_i])
+            #     all_rgbas.append(rgba_i.permute(0, 2, 3, 1)[alpha_i])
+            #     all_masks.append(mask_i.permute(0, 2, 3, 1)[alpha_i])
 
-            all_pts = torch.cat(all_pts)
-            all_rgbas = torch.cat(all_rgbas)
-            # all_masks = torch.cat(all_masks)
-            # all_side_ids = torch.zeros_like(all_masks.squeeze(), dtype=torch.long)
-            print(all_rgbas.shape)
-            print(all_pts.shape)
-            all_pts = all_pts.cpu().numpy()
-            all_rgbas = all_rgbas.cpu().numpy()
+            # all_pts = torch.cat(all_pts)
+            # all_rgbas = torch.cat(all_rgbas)
+            # # all_masks = torch.cat(all_masks)
+            # # all_side_ids = torch.zeros_like(all_masks.squeeze(), dtype=torch.long)
+            # print(all_rgbas.shape)
+            # print(all_pts.shape)
+            # all_pts = all_pts.cpu().numpy()
+            # all_rgbas = all_rgbas.cpu().numpy()
             
-            print("?????????!!!!!!!!")
-            print(rgba_layers.shape[0])
-            print(rgba_layers.shape)
+            # print("?????????!!!!!!!!")
+            # print(rgba_layers.shape[0])
+            # print(rgba_layers.shape)
             
-            out = {'uv': all_pts[..., :2].astype(np.int16), 
-                'z': all_pts[..., 2:].astype(np.float32), 
-                'rgb': all_rgbas, 
-                'h': h, 
-                'w': w, 
-                'full_h': image.shape[0], 
-                'full_w': image.shape[1], 
-                'fov': 60}
+            # out = {'uv': all_pts[..., :2].astype(np.int16), 
+            #     'z': all_pts[..., 2:].astype(np.float32), 
+            #     'rgb': all_rgbas, 
+            #     'h': h, 
+            #     'w': w, 
+            #     'full_h': image.shape[0], 
+            #     'full_w': image.shape[1], 
+            #     'fov': 60}
             
-            type_check = sample['src_pair_name']
-            print(type_check)
-            # sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(sample['src_pair_name'])), out, do_compression=True)
-            # cv2.imwrite(os.path.join(config['ldi_folder'], 'image', '{:s}.png'.format(sample['src_pair_name'])), image[..., ::-1])
-            sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(type_check)), out, do_compression=True)
-            cv2.imwrite(os.path.join(config['ldi_folder'], 'image', '{:s}.png'.format(type_check)), image[..., ::-1])
+            # type_check = sample['src_pair_name']
+            # print(type_check)
+            # # sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(sample['src_pair_name'])), out, do_compression=True)
+            # # cv2.imwrite(os.path.join(config['ldi_folder'], 'image', '{:s}.png'.format(sample['src_pair_name'])), image[..., ::-1])
+            # sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(type_check)), out, do_compression=True)
+            # cv2.imwrite(os.path.join(config['ldi_folder'], 'image', '{:s}.png'.format(type_check)), image[..., ::-1])
             
-            torch.cuda.empty_cache()
+            # torch.cuda.empty_cache()
             
-            return 0
+            # return 0
 
             print(f"Writing LDI (and basically doing everything) at {time.time()}")
             xyz, rgb, image = write_ldi(image,
