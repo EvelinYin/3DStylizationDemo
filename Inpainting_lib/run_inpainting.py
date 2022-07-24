@@ -21,10 +21,10 @@ import sys
 sys.path.append("..")
 from Midas_lib.utils import write_depth
 import skimage.measure
-from new_inpainting.inpainter import Inpainter, resize_img
-from scipy.ndimage import median_filter
-import torchvision
-from new_inpainting.utils import unproject_pts_pt, get_coord_grids_pt
+# from new_inpainting.inpainter import Inpainter, resize_img
+# from scipy.ndimage import median_filter
+# import torchvision
+# from new_inpainting.utils import unproject_pts_pt, get_coord_grids_pt
 
 def paint_run(args, name_dir):
     # inpainting config
