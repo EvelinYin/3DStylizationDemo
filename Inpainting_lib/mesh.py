@@ -1832,7 +1832,10 @@ def write_ldi(image,
               depth_edge_model_init,
               depth_feat_model):
     depth = depth.astype(np.float64)
+    print("%%%%%%%%%%%%%")
+    print(image.shape)
     input_mesh, xy2depth, image, depth = create_mesh(depth, image, int_mtx, config)
+    print(image.shape)
 
     H, W = input_mesh.graph['H'], input_mesh.graph['W']
     input_mesh = tear_edges(input_mesh, config['depth_threshold'], xy2depth)
@@ -1860,6 +1863,7 @@ def write_ldi(image,
         input_mesh, info_on_pix, depth, image = enlarge_border(input_mesh, info_on_pix, depth, image, config)
         noext_H, noext_W = H, W
         H, W = image.shape[:2]
+        print(image.shape)
         input_mesh, info_on_pix = fill_dummy_bord(input_mesh, info_on_pix, image, depth, config)
         edge_ccs, input_mesh, edge_mesh = \
             group_edges(input_mesh, config, image, remove_conflict_ordinal=True)
