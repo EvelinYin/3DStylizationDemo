@@ -25,6 +25,7 @@ from new_inpainting.inpainter import Inpainter, resize_img
 from scipy.ndimage import median_filter
 import torchvision
 from new_inpainting.utils import unproject_pts_pt, get_coord_grids_pt
+from mesh import create_mesh
 
 def paint_run(args, name_dir):
     # inpainting config
@@ -226,6 +227,8 @@ def paint_run(args, name_dir):
             print("?????????!!!!!!!!")
             print(rgba_layers.shape[0])
             print(rgba_layers.shape)
+            
+            input_mesh, xy2depth, image, depth = create_mesh(depth, image, sample['int_mtx'], config)
             
             out = {'uv': all_pts[..., :2].astype(np.int16), 
                 'z': all_pts[..., 2:].astype(np.float32), 
