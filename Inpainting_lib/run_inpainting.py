@@ -25,7 +25,7 @@ from new_inpainting.inpainter import Inpainter, resize_img
 from scipy.ndimage import median_filter
 import torchvision
 from new_inpainting.utils import unproject_pts_pt, get_coord_grids_pt
-from mesh import create_mesh
+from .mesh import create_mesh
 
 def paint_run(args, name_dir):
     # inpainting config
