@@ -330,10 +330,7 @@ def extrapolate(global_mesh,
     if config.get('gray_image') is True:
         rgb_output = rgb_output.mean(1, keepdim=True).repeat((1,3,1,1))
     rgb_output = ((rgb_output.squeeze().data.cpu().permute(1,2,0).numpy() * mask[..., None] + input_rgb) * 255).astype(np.uint8)
-    print("&&&&&&&&&&&&&&&&&&&&")
-    print(image.shape)
     image[all_anchor[0]:all_anchor[1], all_anchor[2]:all_anchor[3]][mask > 0] = rgb_output[mask > 0] # np.array([255,0,0]) # rgb_output[mask > 0]
-    print(image.shape)
     depth[all_anchor[0]:all_anchor[1], all_anchor[2]:all_anchor[3]][mask > 0] = depth_output[mask > 0]
     # nxs, nys = np.where(mask > -1)
     # for nx, ny in zip(nxs, nys):

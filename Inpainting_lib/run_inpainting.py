@@ -223,6 +223,7 @@ def paint_run(args, name_dir):
             print(rgba_layers.shape)
             
             print(f"Writing LDI (and basically doing everything) at {time.time()}")
+            print(image.shape)
             xyz, rgb, image = write_ldi(image,
                                     depth,
                                     sample['int_mtx'],
