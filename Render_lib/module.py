@@ -103,7 +103,8 @@ class Renderer(nn.Module):
         ## NOTE: assume that valid points have depth < 1e5.
         z = xyz[..., 2]
         print(z)
-        near = 0.99 * z.amin(1)
+        # near = 0.99 * z.amin(1)
+        near = 0.99 * torch.amin(z, 1)
         far = (z * (z < 1e5)).quantile(0.95, 1)
         far = torch.maximum(far, near * 2)
         xyz = view2ndc(xyz, near, far, fov, w / h)
