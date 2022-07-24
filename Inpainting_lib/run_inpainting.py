@@ -222,7 +222,7 @@ def paint_run(args, name_dir):
             print("?????????!!!!!!!!")
             print(all_rgbas.shape)
             all_rgbas = all_rgbas[:,3]
-             print(all_rgbas.shape)
+            print(all_rgbas.shape)
             
             print("?????????!!!!!!!!")
             print(rgba_layers.shape[0])
