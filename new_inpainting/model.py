@@ -199,6 +199,8 @@ class SpaceTimeModel(object):
         if len(ckpts) > 0 and not self.args.no_reload:
             print("2")
             fpath = ckpts[-1]
+            print(">>>>>>>>>>>")
+            print(load_opt)
             self.load_model(fpath, load_opt, load_scheduler)
             step = int(fpath[-10:-4])
             print('Reloading from {}, starting at step={}'.format(fpath, step))
