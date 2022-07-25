@@ -25,7 +25,7 @@ from scipy.ndimage import median_filter
 
 
 # from rederer.py
-def apply_scale_shift(self, depth, scale, shift):
+def apply_scale_shift(depth, scale, shift):
         disp = 1. / torch.clamp(depth, min=1e-3)
         disp = scale * disp + shift
         return 1 / torch.clamp(disp, min=1e-3*scale)
