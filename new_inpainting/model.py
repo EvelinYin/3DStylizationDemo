@@ -17,7 +17,9 @@ import os
 import torch
 from .networks.resunet import ResUNet
 from .networks.img_decoder import ImgDecoder
-from third_party.RAFT.core.raft import RAFT
+import sys
+sys.path.append("..")
+from .third_party.RAFT.core.raft import RAFT
 
 
 def de_parallel(model):
