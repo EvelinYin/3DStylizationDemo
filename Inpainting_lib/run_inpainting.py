@@ -172,6 +172,8 @@ def paint_run(args, name_dir):
             
             
             # new inpainting
+            video_out_folder = os.path.join(args.input_dir, 'out')
+            os.makedirs(video_out_folder, exist_ok=True)
             
             model = SpaceTimeModel(args)
             if model.start_step == 0:
