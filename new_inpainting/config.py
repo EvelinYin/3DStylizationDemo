@@ -14,6 +14,7 @@
 # limitations under the License.
 
 import argparse
+from email.policy import default
 
 
 def config_parser(parser):
@@ -26,9 +27,10 @@ def config_parser(parser):
     parser.add_argument('-j', '--workers', default=8, type=int, metavar='N',
                         help='number of data loading workers (default: 8)')
     # parser.add_argument('--distributed', action='store_true', help='if use distributed training')
-    parser.add_argument('--distributed', action='store_false', help='if use distributed training')
+    parser.add_argument('--distributed', default=False, help='if use distributed training')
     parser.add_argument("--local_rank", type=int, default=0, help='rank for distributed training')
-    parser.add_argument("--eval_mode", action='store_true', help='if in eval mode')
+    # parser.add_argument("--eval_mode", action='store_true', help='if in eval mode')
+    parser.add_argument("--eval_mode", default = True, help='if in eval mode')
 
     ########## dataset options ##########
     # train and eval dataset
@@ -49,23 +51,26 @@ def config_parser(parser):
     parser.add_argument("--use_inpainting_mask_for_feature", action='store_true')
     parser.add_argument("--inpainting", action='store_true', help='if do inpainting')
     # parser.add_argument("--train_raft", action='store_true', help='if train raft')
-    parser.add_argument("--train_raft", action='store_false', help='if train raft')
+    parser.add_argument("--train_raft", default=False, help='if train raft')
     parser.add_argument('--boundary_crop_ratio', type=float, default=0, help='crop the image before computing loss')
     parser.add_argument("--vary_pts_radius", action='store_true', help='if vary point radius as augmentation')
-    parser.add_argument("--adaptive_pts_radius", action='store_true', help='if use adaptive point radius')
+    # parser.add_argument("--adaptive_pts_radius", action='store_true', help='if use adaptive point radius')
+    parser.add_argument("--adaptive_pts_radius", default=True, help='if use adaptive point radius')
     parser.add_argument("--use_mask_for_decoding", action='store_true', help='if use mask for decoding')
 
     ########## rendering/evaluation ##########
     parser.add_argument("--use_depth_for_feature", action='store_true',
                         help='if use depth map when extracting features')
-    parser.add_argument("--use_depth_for_decoding", action='store_true',
+    # parser.add_argument("--use_depth_for_decoding", action='store_true',
+    #                     help='if use depth map when decoding')
+    parser.add_argument("--use_depth_for_decoding", default=True,
                         help='if use depth map when decoding')
     parser.add_argument("--point_radius", type=float, default=1.5,
                         help='point radius for rasterization')
     parser.add_argument("--input_dir", type=str, default='', help='input folder that contains a pair of images')
     # parser.add_argument("--visualize_rgbda_layers", action='store_true',
     #                     help="if visualize rgbda layers, save in out dir")
-    parser.add_argument("--visualize_rgbda_layers", action='store_false',
+    parser.add_argument("--visualize_rgbda_layers", default=False ,
                         help="if visualize rgbda layers, save in out dir")
 
     ########### iterations & learning rate options & loss ##########
@@ -86,9 +91,13 @@ def config_parser(parser):
                         help='specific weights npy file to reload for coarse network')
     parser.add_argument("--no_reload", action='store_true',
                         help='do not reload weights from saved ckpt')
-    parser.add_argument("--no_load_opt", action='store_true',
+    # parser.add_argument("--no_load_opt", action='store_true',
+    #                     help='do not load optimizer when reloading')
+    parser.add_argument("--no_load_opt", default=True,
                         help='do not load optimizer when reloading')
-    parser.add_argument("--no_load_scheduler", action='store_true',
+    # parser.add_argument("--no_load_scheduler", action='store_true',
+    #                     help='do not load scheduler when reloading')
+    parser.add_argument("--no_load_scheduler", default=True,
                         help='do not load scheduler when reloading')
 
     ########## logging/saving options ##########
