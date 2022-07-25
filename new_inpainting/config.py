@@ -44,7 +44,7 @@ def config_parser(parser):
     ########## training options ##########
     parser.add_argument("--use_inpainting_mask_for_feature", action='store_true')
     parser.add_argument("--inpainting", action='store_true', help='if do inpainting')
-    # parser.add_argument("--train_raft", action='store_true', help='if train raft')
+    parser.add_argument("--train_raft", action='store_true', help='if train raft')
     parser.add_argument('--boundary_crop_ratio', type=float, default=0, help='crop the image before computing loss')
     parser.add_argument("--vary_pts_radius", action='store_true', help='if vary point radius as augmentation')
     parser.add_argument("--adaptive_pts_radius", action='store_true', help='if use adaptive point radius')
