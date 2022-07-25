@@ -24,8 +24,9 @@ import skimage.measure
 from new_inpainting.inpainter import Inpainter, resize_img
 from scipy.ndimage import median_filter
 import torchvision
-from new_inpainting.utils import unproject_pts_pt, get_coord_grids_pt
-from .mesh import create_mesh
+from new_inpainting.utils import unproject_pts_pt, get_coord_grids_pt, apply_scale_shift, feature_extraction
+from new_inpainting.model import SpaceTimeModel
+
 
 def paint_run(args, name_dir):
     # inpainting config
@@ -172,29 +173,42 @@ def paint_run(args, name_dir):
             
             # new inpainting
             
+            model = SpaceTimeModel(args)
+            if model.start_step == 0:
+                raise Exception('no pretrained model found! please check the model path.')
+            
             img = image
             rs_img = resize_img(img, 1)
             
             dpt = depth
             dpt = median_filter(dpt, size=5)
             dpt = 1. / np.maximum(dpt, 1e-2)
+            
             rs_depth = resize_img(dpt,1)
             rs_depth = torchvision.transforms.ToTensor()(rs_depth).float()[None]
             rs_img = torchvision.transforms.ToTensor()(rs_img).float()[None]
             
             device = "cuda:{}".format(args.local_rank)
             # kernel = torch.ones(5, 5, device="cuda:{}".format(args.local_rank))
-            print(rs_depth)
             inpainter = Inpainter(args)
             rgba_layers, depth_layers, mask_layers = inpainter.sequential_inpainting(rs_img, rs_depth)
             print(rgba_layers.shape)
             print(depth_layers.shape)
             print(mask_layers.shape)
+            scale_shift = torch.tensor([1., 0.]).float()[None]
+            rs_depth = apply_scale_shift(rs_depth, scale_shift[0], scale_shift[1])
+            
             
             h, w = config['original_h'], config['original_w']
             coord1 = get_coord_grids_pt(h, w, device=device).float()
+            
             intrinsics = torch.from_numpy(sample['int_mtx'])
             intrinsics = intrinsics.cuda()
+            
+            pts1 = unproject_pts_pt(intrinsics, coord1.reshape(-1, 2), rs_depth.flatten())
+            featmaps = feature_extraction(args, rgba_layers, mask_layers, depth_layers, model)
+            depth_layers = apply_scale_shift(depth_layers, scale_shift[0], scale_shift[1])
+            return 0
             
             num_layers = len(rgba_layers)
             all_pts = []
@@ -215,38 +229,34 @@ def paint_run(args, name_dir):
             all_rgbas = torch.cat(all_rgbas)
             # all_masks = torch.cat(all_masks)
             # all_side_ids = torch.zeros_like(all_masks.squeeze(), dtype=torch.long)
-            print(all_rgbas.shape)
-            print(all_pts.shape)
             all_pts = all_pts.cpu().numpy()
             all_rgbas = all_rgbas.cpu().numpy()
-            print("?????????!!!!!!!!")
-            print(all_rgbas.shape)
             all_rgbas = all_rgbas[:,:3]
-            print(all_rgbas.shape)
+
             
             print("?????????!!!!!!!!")
             print(rgba_layers.shape[0])
             print(rgba_layers.shape)
             
-            input_mesh, xy2depth, image, depth = create_mesh(depth, image, sample['int_mtx'], config)
+            # input_mesh, xy2depth, image, depth = create_mesh(depth, image, sample['int_mtx'], config)
             
-            out = {'uv': all_pts[..., :2].astype(np.int16), 
-                'z': all_pts[..., 2:].astype(np.float32), 
-                'rgb': all_rgbas, 
-                'h': h, 
-                'w': w, 
-                'full_h': image.shape[0], 
-                'full_w': image.shape[1], 
-                'fov': 60}
+            # out = {'uv': all_pts[..., :2].astype(np.int16), 
+            #     'z': all_pts[..., 2:].astype(np.float32), 
+            #     'rgb': all_rgbas, 
+            #     'h': h, 
+            #     'w': w, 
+            #     'full_h': image.shape[0], 
+            #     'full_w': image.shape[1], 
+            #     'fov': 60}
             
-            type_check = sample['src_pair_name']
-            print(type_check)
-            # sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(sample['src_pair_name'])), out, do_compression=True)
-            # cv2.imwrite(os.path.join(config['ldi_folder'], 'image', '{:s}.png'.format(sample['src_pair_name'])), image[..., ::-1])
-            sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(type_check)), out, do_compression=True)
-            cv2.imwrite(os.path.join(config['ldi_folder'], 'image', '{:s}.png'.format(type_check)), image[..., ::-1])
+            # type_check = sample['src_pair_name']
+            # print(type_check)
+            # # sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(sample['src_pair_name'])), out, do_compression=True)
+            # # cv2.imwrite(os.path.join(config['ldi_folder'], 'image', '{:s}.png'.format(sample['src_pair_name'])), image[..., ::-1])
+            # sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(type_check)), out, do_compression=True)
+            # cv2.imwrite(os.path.join(config['ldi_folder'], 'image', '{:s}.png'.format(type_check)), image[..., ::-1])
             
-            torch.cuda.empty_cache()
+            # torch.cuda.empty_cache()
             
             return 0
 

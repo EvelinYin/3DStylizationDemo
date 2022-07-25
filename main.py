@@ -4,6 +4,7 @@ from Midas_lib.run_depth import depth_run
 from Inpainting_lib.run_inpainting import paint_run
 from Render_lib.run_render import render_run
 import torch
+from new_inpainting.config import config_parser
 
 
 
@@ -88,6 +89,8 @@ if __name__ == "__main__":
 
     # new inpainting
     parser.add_argument("--local_rank", type=int, default=0, help='rank for distributed training')
+    
+    parser = config_parser(parser)
     
     args = parser.parse_args()
 

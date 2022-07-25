@@ -24,6 +24,25 @@ from scipy.interpolate import interp1d
 from scipy.ndimage import median_filter
 
 
+# from rederer.py
+def apply_scale_shift(self, depth, scale, shift):
+        disp = 1. / torch.clamp(depth, min=1e-3)
+        disp = scale * disp + shift
+        return 1 / torch.clamp(disp, min=1e-3*scale)
+
+def feature_extraction(args, rgba_layers, mask_layers, depth_layers, model):
+    rgba_layers_in = rgba_layers.squeeze(1)
+
+    if args.use_inpainting_mask_for_feature:
+        rgba_layers_in = torch.cat([rgba_layers_in, mask_layers.squeeze(1)], dim=1)
+
+    if args.use_depth_for_feature:
+        rgba_layers_in = torch.cat([rgba_layers_in, 1. / torch.clamp(depth_layers.squeeze(1), min=1.)], dim=1)
+    featmaps = model.feature_net(rgba_layers_in)
+    return featmaps
+    
+
+# original script in the following
 def float2uint8(x):
     return (255. * x).astype(np.uint8)
 
