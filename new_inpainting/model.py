@@ -17,6 +17,7 @@ import os
 import torch
 from .networks.resunet import ResUNet
 from .networks.img_decoder import ImgDecoder
+import yaml
 # import sys
 # sys.path.append("..")
 # from third_party.RAFT.core.raft import RAFT
@@ -182,13 +183,17 @@ class SpaceTimeModel(object):
             ckpts = [os.path.join(out_folder, f)
                      for f in sorted(os.listdir(out_folder)) if f.endswith('.pth')]
 
-        print(">>>>>>>>>>>>>>>>>>>>")
-        print(self.args.visualize_rgbda_layers)
-        print("<<<<<<<<<<<<<<<<<<<<")
         if self.args.ckpt_path is not None and not force_latest_ckpt:
             if os.path.isfile(self.args.ckpt_path): 
                 print("1")# load the specified ckpt
                 ckpts = [self.args.ckpt_path]
+        
+        # add by me
+        # config = yaml.load(open(args.config, 'r'), Loader=yaml.FullLoader)
+        # if config['ckpt_path'] is not None and not force_latest_ckpt:
+        #     if os.path.isfile(self.args.ckpt_path): 
+        #         print("1")# load the specified ckpt
+        #         ckpts = [self.args.ckpt_path]
 
         print(len(ckpts))
         if len(ckpts) > 0 and not self.args.no_reload:

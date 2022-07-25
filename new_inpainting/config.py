@@ -26,6 +26,7 @@ def config_parser(parser):
     parser.add_argument('-j', '--workers', default=8, type=int, metavar='N',
                         help='number of data loading workers (default: 8)')
     # parser.add_argument('--distributed', action='store_true', help='if use distributed training')
+    parser.add_argument('--distributed', action='store_false', help='if use distributed training')
     parser.add_argument("--local_rank", type=int, default=0, help='rank for distributed training')
     parser.add_argument("--eval_mode", action='store_true', help='if in eval mode')
 
@@ -33,9 +34,12 @@ def config_parser(parser):
     # train and eval dataset
     # parser.add_argument("--train_dataset", type=str, default='vimeo',
     #                     help='the training dataset')
+    parser.add_argument("--train_dataset", type=str, default='tiktok',
+                        help='the training dataset')
     parser.add_argument("--dataset_weights", nargs='+', type=float, default=[],
                         help='the weights for training datasets, used when multiple datasets are used.')
     # parser.add_argument('--eval_dataset', type=str, default='vimeo', help='the dataset to evaluate')
+    parser.add_argument('--eval_dataset', type=str, default='jamie', help='the dataset to evaluate')
     parser.add_argument("--batch_size", type=int, default=1, help='batch size, currently only support 1')
 
     ########## network architecture ##########
@@ -45,6 +49,7 @@ def config_parser(parser):
     parser.add_argument("--use_inpainting_mask_for_feature", action='store_true')
     parser.add_argument("--inpainting", action='store_true', help='if do inpainting')
     # parser.add_argument("--train_raft", action='store_true', help='if train raft')
+    parser.add_argument("--train_raft", action='store_false', help='if train raft')
     parser.add_argument('--boundary_crop_ratio', type=float, default=0, help='crop the image before computing loss')
     parser.add_argument("--vary_pts_radius", action='store_true', help='if vary point radius as augmentation')
     parser.add_argument("--adaptive_pts_radius", action='store_true', help='if use adaptive point radius')
@@ -60,6 +65,8 @@ def config_parser(parser):
     parser.add_argument("--input_dir", type=str, default='', help='input folder that contains a pair of images')
     # parser.add_argument("--visualize_rgbda_layers", action='store_true',
     #                     help="if visualize rgbda layers, save in out dir")
+    parser.add_argument("--visualize_rgbda_layers", action='store_false',
+                        help="if visualize rgbda layers, save in out dir")
 
     ########### iterations & learning rate options & loss ##########
     parser.add_argument("--n_iters", type=int, default=250000, help='num of iterations')
@@ -71,10 +78,12 @@ def config_parser(parser):
                         help='decay learning rate by a factor every specified number of steps')
     # parser.add_argument('--loss_mode', type=str, default='lpips',
                         # help='the loss function to use')
+    parser.add_argument('--loss_mode', type=str, default='vgg19',
+                        help='the loss function to use')
 
     ########## checkpoints ##########
-    # parser.add_argument("--ckpt_path", type=str, default="pretrained/model_250000.pth",
-                        # help='specific weights npy file to reload for coarse network')
+    parser.add_argument("--ckpt_path", type=str, default="pretrained/model_250000.pth",
+                        help='specific weights npy file to reload for coarse network')
     parser.add_argument("--no_reload", action='store_true',
                         help='do not reload weights from saved ckpt')
     parser.add_argument("--no_load_opt", action='store_true',

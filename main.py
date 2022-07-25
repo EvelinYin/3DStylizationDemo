@@ -89,9 +89,7 @@ if __name__ == "__main__":
     
     # new inpainting
     args = config_parser(parser)
-    print("[][][][][][][][][][][]")
-    print(args.anti_flickering)
-    print(args.ckpt_path)
+
     
     # args = parser.parse_args()
 
