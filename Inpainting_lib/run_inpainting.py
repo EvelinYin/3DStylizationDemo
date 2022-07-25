@@ -197,7 +197,7 @@ def paint_run(args, name_dir):
             print(rgba_layers.shape)
             print(depth_layers.shape)
             print(mask_layers.shape)
-            scale_shift = torch.tensor([1., 0.]).float()[None]
+            scale_shift = torch.tensor([1., 0.]).float()[None][0]
             print("<<<<<<<<<<<<<<<")
             print(scale_shift)
             rs_depth = apply_scale_shift(rs_depth, scale_shift[0], scale_shift[1])
