@@ -17,7 +17,11 @@ import os
 import torch
 from .networks.resunet import ResUNet
 from .networks.img_decoder import ImgDecoder
-from .utils import de_parallel
+
+
+def de_parallel(model):
+    return model.module if hasattr(model, 'module') else model
+
 
 
 class Namespace:
