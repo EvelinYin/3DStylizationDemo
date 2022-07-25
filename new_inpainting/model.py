@@ -74,6 +74,9 @@ class SpaceTimeModel(object):
     def __init__(self, args):
         self.args = args
         load_opt = not args.no_load_opt
+        print("++++++++++++++++++++")
+        print( args.no_load_opt)
+        print(load_opt)
         load_scheduler = not args.no_load_scheduler
         device = torch.device('cuda:{}'.format(args.local_rank))
 
