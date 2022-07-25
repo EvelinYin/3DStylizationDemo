@@ -137,20 +137,20 @@ class SpaceTimeModel(object):
     def switch_to_eval(self):
         self.feature_net.eval()
         self.img_decoder.eval()
-        self.raft.eval()
+        # self.raft.eval()
 
     def switch_to_train(self):
         self.feature_net.train()
         self.img_decoder.train()
-        if self.args.train_raft:
-            self.raft.train()
+        # if self.args.train_raft:
+        #     self.raft.train()
 
     def save_model(self, filename):
         to_save = {'optimizer': self.optimizer.state_dict(),
                    'scheduler': self.scheduler.state_dict(),
                    'feature_net': de_parallel(self.feature_net).state_dict(),
                    'img_decoder': de_parallel(self.img_decoder).state_dict(),
-                   'raft': self.raft.state_dict()
+                #    'raft': self.raft.state_dict()
                    }
         torch.save(to_save, filename)
 
@@ -167,8 +167,8 @@ class SpaceTimeModel(object):
 
         self.feature_net.load_state_dict(to_load['feature_net'])
         self.img_decoder.load_state_dict(to_load['img_decoder'])
-        if 'raft' in to_load.keys():
-            self.raft.load_state_dict(to_load['raft'])
+        # if 'raft' in to_load.keys():
+        #     self.raft.load_state_dict(to_load['raft'])
 
     def load_from_ckpt(self, out_folder,
                        load_opt=True,
