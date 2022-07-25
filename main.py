@@ -85,8 +85,8 @@ if __name__ == "__main__":
                         default=90, help='number of frames')
     parser.add_argument('-aa', '--anti_aliasing', action='store_true',
                         help='if True, apply anti-aliasing')
-
-
+    parser.add_argument('--config', type=str, default='argument.yml',help='Configure of post processing')
+    
     # new inpainting
     args = config_parser(parser)
     
