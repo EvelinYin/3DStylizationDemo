@@ -18,7 +18,7 @@ import argparse
 
 def config_parser(parser):
     # parser = configargparse.ArgumentParser()
-    parser.add_argument('--config', is_config_file=True, help='config file path')
+    # parser.add_argument('--config', is_config_file=True, help='config file path')
     # general
     parser.add_argument('--rootdir', type=str, default='./',
                         help='the path to the project root directory.')
