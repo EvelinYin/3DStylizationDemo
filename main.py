@@ -51,7 +51,7 @@ if __name__ == "__main__":
                         help='which features to transfer, either r31 or r41')
 
     # inpainting argument
-    parser.add_argument('--config', type=str, default='argument.yml',help='Configure of post processing')
+    # parser.add_argument('--config', type=str, default='argument.yml',help='Configure of post processing')
 
     parser.add_argument('--optimize', dest='optimize', action='store_true')
     parser.add_argument('--no-optimize', dest='optimize', action='store_false')
