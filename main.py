@@ -88,8 +88,6 @@ if __name__ == "__main__":
 
 
     # new inpainting
-    parser.add_argument("--local_rank", type=int, default=0, help='rank for distributed training')
-    
     parser = config_parser(parser)
     
     args = parser.parse_args()
