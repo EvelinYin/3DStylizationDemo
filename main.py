@@ -51,7 +51,7 @@ if __name__ == "__main__":
                         help='which features to transfer, either r31 or r41')
 
     # inpainting argument
-    # parser.add_argument('--config', type=str, default='argument.yml',help='Configure of post processing')
+    parser.add_argument('--config', type=str, default='argument.yml',help='Configure of post processing')
 
     parser.add_argument('--optimize', dest='optimize', action='store_true')
     parser.add_argument('--no-optimize', dest='optimize', action='store_false')
@@ -85,7 +85,7 @@ if __name__ == "__main__":
                         default=90, help='number of frames')
     parser.add_argument('-aa', '--anti_aliasing', action='store_true',
                         help='if True, apply anti-aliasing')
-    parser.add_argument('--config', type=str, default='argument.yml',help='Configure of post processing')
+    # parser.add_argument('--config', type=str, default='argument.yml',help='Configure of post processing')
     
     # new inpainting
     args = config_parser(parser)
