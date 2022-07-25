@@ -183,7 +183,7 @@ class SpaceTimeModel(object):
                      for f in sorted(os.listdir(out_folder)) if f.endswith('.pth')]
 
         print(">>>>>>>>>>>>>>>>>>>>")
-        print(self.args.ckpt_path)
+        print(self.args.visualize_rgbda_layers)
         print("<<<<<<<<<<<<<<<<<<<<")
         if self.args.ckpt_path is not None and not force_latest_ckpt:
             if os.path.isfile(self.args.ckpt_path): 
