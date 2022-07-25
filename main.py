@@ -88,9 +88,9 @@ if __name__ == "__main__":
 
 
     # new inpainting
-    parser = config_parser(parser)
+    args = config_parser(parser)
     
-    args = parser.parse_args()
+    # args = parser.parse_args()
 
     # depth model
     if args.model_weights is None:
