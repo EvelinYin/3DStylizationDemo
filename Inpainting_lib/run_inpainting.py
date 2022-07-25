@@ -26,6 +26,7 @@ from scipy.ndimage import median_filter
 import torchvision
 from new_inpainting.utils import unproject_pts_pt, get_coord_grids_pt, apply_scale_shift, feature_extraction
 from new_inpainting.model import SpaceTimeModel
+import torch.nn.functional as F
 
 
 def paint_run(args, name_dir):
@@ -214,9 +215,13 @@ def paint_run(args, name_dir):
             pts1 = unproject_pts_pt(intrinsics, coord1.reshape(-1, 2), rs_depth.flatten())
             featmaps = feature_extraction(args, rgba_layers, mask_layers, depth_layers, model)
             depth_layers = apply_scale_shift(depth_layers, scale_shift[0], scale_shift[1])
-            return 0
+            
             
             num_layers = len(rgba_layers)
+            all_pts = []
+            all_rgbas = []
+            all_feats = []
+            all_masks = []
             all_pts = []
             all_rgbas = []
             all_feats = []
@@ -225,24 +230,30 @@ def paint_run(args, name_dir):
                 alpha_i = rgba_layers[i][:, -1] > 0.5
                 rgba_i = rgba_layers[i]
                 mask_i = mask_layers[i]
+                featmap = featmaps[i][None]
+                featmap = F.interpolate(featmap, size=(h, w), mode='bilinear', align_corners=True)
                 pts1_i = unproject_pts_pt(intrinsics, coord1.reshape(-1, 2), depth_layers[i].flatten())
                 pts1_i = pts1_i.reshape(1, h, w, 3)
                 all_pts.append(pts1_i[alpha_i])
                 all_rgbas.append(rgba_i.permute(0, 2, 3, 1)[alpha_i])
+                all_feats.append(featmap.permute(0, 2, 3, 1)[alpha_i])
                 all_masks.append(mask_i.permute(0, 2, 3, 1)[alpha_i])
 
             all_pts = torch.cat(all_pts)
             all_rgbas = torch.cat(all_rgbas)
-            # all_masks = torch.cat(all_masks)
-            # all_side_ids = torch.zeros_like(all_masks.squeeze(), dtype=torch.long)
-            all_pts = all_pts.cpu().numpy()
-            all_rgbas = all_rgbas.cpu().numpy()
-            all_rgbas = all_rgbas[:,:3]
+            all_feats = torch.cat(all_feats)
+            all_masks = torch.cat(all_masks)
+            all_side_ids = torch.zeros_like(all_masks.squeeze(), dtype=torch.long)
+
+            return 0
+            R = self.tgt_pose[0, :3, :3]
+            t = self.tgt_pose[0, :3, 3]
 
             
             print("?????????!!!!!!!!")
             print(rgba_layers.shape[0])
             print(rgba_layers.shape)
+            
             
             # input_mesh, xy2depth, image, depth = create_mesh(depth, image, sample['int_mtx'], config)
             
