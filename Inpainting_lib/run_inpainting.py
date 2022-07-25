@@ -208,6 +208,7 @@ def paint_run(args, name_dir):
             
             intrinsics = torch.from_numpy(sample['int_mtx'])
             intrinsics = intrinsics.cuda()
+            coord1 = coord1.cuda()
             
             pts1 = unproject_pts_pt(intrinsics, coord1.reshape(-1, 2), rs_depth.flatten())
             featmaps = feature_extraction(args, rgba_layers, mask_layers, depth_layers, model)
