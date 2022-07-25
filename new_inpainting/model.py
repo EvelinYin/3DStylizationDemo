@@ -17,7 +17,7 @@ import os
 import torch
 from .networks.resunet import ResUNet
 from .networks.img_decoder import ImgDecoder
-from utils import de_parallel
+from .utils import de_parallel
 
 
 class Namespace:
