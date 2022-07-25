@@ -182,9 +182,10 @@ class SpaceTimeModel(object):
             ckpts = [os.path.join(out_folder, f)
                      for f in sorted(os.listdir(out_folder)) if f.endswith('.pth')]
 
+        print(">>>>>>>>>>>>>>>>>>>>")
+        print(self.args.ckpt_path)
+        print("<<<<<<<<<<<<<<<<<<<<")
         if self.args.ckpt_path is not None and not force_latest_ckpt:
-            print(">>>>>>>>>>>>>>>>>>>>")
-            print(self.args.ckpt_path)
             if os.path.isfile(self.args.ckpt_path): 
                 print("1")# load the specified ckpt
                 ckpts = [self.args.ckpt_path]
