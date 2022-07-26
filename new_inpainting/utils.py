@@ -52,14 +52,12 @@ def compute_weight_for_two_frame_blending(time, disp1, disp2, alpha1, alpha2):
         out_weight2 = weight2 / sum_weight
         return out_weight1, out_weight2
     
-def render_pcd(self, pts1, pts2, rgbs1, rgbs2, feats1, feats2, mask, side_ids, R=None, t=None, 
+def render_pcd(pts1, pts2, rgbs1, rgbs2, feats1, feats2, mask, side_ids, R=None, t=None, 
                time=0, args=None, h=0, w=0, tgt_intrinsic=None, model=None):
     
         print("||||||||||||||||||||||")
         print(type(pts1))
         print(type(pts2))
-        time=0
-        print(type(time))
         pts = linear_interpolation(pts1, pts2, time)
         rgbs = linear_interpolation(rgbs1, rgbs2, time)
         feats = linear_interpolation(feats1, feats2, time)
