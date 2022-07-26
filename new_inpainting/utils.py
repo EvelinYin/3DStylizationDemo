@@ -117,7 +117,7 @@ def render_pcd(pts1, pts2, rgbs1, rgbs2, feats1, feats2, mask, side_ids, R=None,
 
         direct_rgb = direct_rgb_out[..., :3].permute(0, 3, 1, 2)
         print(">>>>>>>>>>>>>>>>")
-        print(global_out_list)
+        print(global_out_list[0][..., [3]])
         acc = 0.5 * (global_out_list[0][..., [3]] + global_out_list[1][..., [3]]).permute(0, 3, 1, 2)
         meta['acc'] = acc
         return pred_rgb, direct_rgb, meta
