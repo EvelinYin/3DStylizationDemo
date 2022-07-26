@@ -96,7 +96,7 @@ def render_pcd(pts1, pts2, rgbs1, rgbs2, feats1, feats2, mask, side_ids, R=None,
             mask_side = side_ids == j
             renderer = create_pcd_renderer(h, w, tgt_intrinsic.squeeze()[:3, :3],
                                            radius=radius[:, mask_side] if type(radius) == torch.Tensor else radius, args=args)
-            all_pcd_j = Pointclouds(points=[pts_[mask_side]], features=[rgb_feat[mask_side]], args)
+            all_pcd_j = Pointclouds(points=[pts_[mask_side]], features=[rgb_feat[mask_side]], args=args)
             global_out_j = renderer(all_pcd_j)
             all_colored_pcd_j = Pointclouds(points=[pts_[mask_side]], features=[rgbs[mask_side]])
             direct_rgb_out_j = renderer(all_colored_pcd_j)
