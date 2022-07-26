@@ -15,7 +15,7 @@
 
 import sys
 sys.path.append('../')
-import config
+# import config
 import numpy as np
 import torch
 import torch.nn as nn
@@ -26,7 +26,7 @@ from pytorch3d.renderer import (
     AlphaCompositor,
 )
 
-args = config.config_parser()
+# args = config.config_parser()
 
 
 class PointsRenderer(nn.Module):
@@ -36,10 +36,11 @@ class PointsRenderer(nn.Module):
     function.
     """
 
-    def __init__(self, rasterizer, compositor) -> None:
+    def __init__(self, rasterizer, compositor, args) -> None:
         super().__init__()
         self.rasterizer = rasterizer
         self.compositor = compositor
+        self.args = args
 
     def to(self, device):
         # Manually move to device rasterizer as the cameras
@@ -82,7 +83,7 @@ def linear_interpolation(data0, data1, time):
     return (1. - time) * data0 + time * data1
 
 
-def create_pcd_renderer(h, w, intrinsics, R=None, T=None, radius=None, device="cuda"):
+def create_pcd_renderer(args, h, w, intrinsics, R=None, T=None, radius=None, device="cuda"):
     # Initialize a camera.
     fx = intrinsics[0, 0]
     fy = intrinsics[1, 1]
