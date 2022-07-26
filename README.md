@@ -22,6 +22,8 @@ conda install -c pytorch pytorch==1.7.1 torchvision==0.8.2 cudatoolkit=10.1.243
 conda install -c conda-forge tensorboard tensorboardx
 conda install -c anaconda scipy pyyaml
 conda install -c conda-forge ffmpeg imageio imageio-ffmpeg
+conda install -c iopath fvcore iopath
+conda install -c pytorch3d pytorch3d
 pip install timm
 pip install -r requirements.txt
 pip install Cython==3.0a5

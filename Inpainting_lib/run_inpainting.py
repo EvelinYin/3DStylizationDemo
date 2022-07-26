@@ -248,7 +248,7 @@ def paint_run(args, name_dir):
         
             # R = self.tgt_pose[0, :3, :3]
             # t = self.tgt_pose[0, :3, 3]
-            tgt_intrinsic = torch.from_numpy(intrinsics).float()[None]
+            tgt_intrinsic = torch.from_numpy(sample['int_mtx']).float()[None]
             pred_img, direct_rgb_out, meta = render_pcd(all_pts, all_pts,
                                                          all_rgbas, all_rgbas,
                                                          all_feats, all_feats,
