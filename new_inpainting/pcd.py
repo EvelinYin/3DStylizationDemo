@@ -83,7 +83,7 @@ def linear_interpolation(data0, data1, time):
     return (1. - time) * data0 + time * data1
 
 
-def create_pcd_renderer(h, w, intrinsics, R=None, T=None, radius=None, device="cuda", args):
+def create_pcd_renderer(h, w, intrinsics, R=None, T=None, radius=None, device="cuda", args=None):
     # Initialize a camera.
     fx = intrinsics[0, 0]
     fy = intrinsics[1, 1]
