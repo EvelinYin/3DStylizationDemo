@@ -36,11 +36,10 @@ class PointsRenderer(nn.Module):
     function.
     """
 
-    def __init__(self, rasterizer, compositor, args) -> None:
+    def __init__(self, rasterizer, compositor) -> None:
         super().__init__()
         self.rasterizer = rasterizer
         self.compositor = compositor
-        self.args = args
 
     def to(self, device):
         # Manually move to device rasterizer as the cameras
