@@ -83,6 +83,8 @@ def linear_interpolation(data0, data1, time):
     a = (1.-time)
     b = a*data0
     c = time*data1
+    print(b.shape)
+    print(c.shape)
     d = b+c
     # (1. - time) * data0 + time * data1
     return d
