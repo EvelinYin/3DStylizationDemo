@@ -58,6 +58,7 @@ def render_pcd(self, pts1, pts2, rgbs1, rgbs2, feats1, feats2, mask, side_ids, R
         print("||||||||||||||||||||||")
         print(type(pts1))
         print(type(pts2))
+        time=0
         print(type(time))
         pts = linear_interpolation(pts1, pts2, time)
         rgbs = linear_interpolation(rgbs1, rgbs2, time)
