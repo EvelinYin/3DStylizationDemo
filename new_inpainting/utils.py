@@ -22,6 +22,8 @@ from kornia.filters.kernels import get_binary_kernel2d
 from .morphology import erosion
 from scipy.interpolate import interp1d
 from scipy.ndimage import median_filter
+from .pcd import linear_interpolation, create_pcd_renderer
+from pytorch3d.structures import Pointclouds
 
 
 # from rederer.py
@@ -40,6 +42,83 @@ def feature_extraction(args, rgba_layers, mask_layers, depth_layers, model):
         rgba_layers_in = torch.cat([rgba_layers_in, 1. / torch.clamp(depth_layers.squeeze(1), min=1.)], dim=1)
     featmaps = model.feature_net(rgba_layers_in)
     return featmaps
+
+def compute_weight_for_two_frame_blending(time, disp1, disp2, alpha1, alpha2):
+        alpha = 4
+        weight1 = (1 - time) * torch.exp(alpha*disp1) * alpha1
+        weight2 = time * torch.exp(alpha*disp2) * alpha2
+        sum_weight = torch.clamp(weight1 + weight2, min=1e-6)
+        out_weight1 = weight1 / sum_weight
+        out_weight2 = weight2 / sum_weight
+        return out_weight1, out_weight2
+    
+def render_pcd(self, pts1, pts2, rgbs1, rgbs2, feats1, feats2, mask, side_ids, R=None, t=None, 
+               time=0, args=None, h=0, w=0, tgt_intrinsic=None, model=None):
+    
+        pts = linear_interpolation(pts1, pts2, time)
+        rgbs = linear_interpolation(rgbs1, rgbs2, time)
+        feats = linear_interpolation(feats1, feats2, time)
+        rgb_feat = torch.cat([rgbs, feats], dim=-1)
+
+        num_sides = side_ids.max() + 1
+        assert num_sides == 1 or num_sides == 2
+
+        if R is None:
+            R = torch.eye(3, device=self.device)
+        if t is None:
+            t = torch.zeros(3, device=self.device)
+
+        pts_ = (R.mm(pts.T) + t.unsqueeze(-1)).T
+        if args.adaptive_pts_radius:
+            radius = args.point_radius / min(h, w) * 2.0 * pts[..., -1][None] / \
+                     torch.clamp(pts_[..., -1][None], min=1e-6)
+        else:
+            radius = args.point_radius / min(h, w) * 2.0
+
+        if args.vary_pts_radius and np.random.choice([0, 1], p=[0.6, 0.4]):
+            if type(radius) == torch.Tensor:
+                factor = 1 + (0.2 * (torch.rand_like(radius) - 0.5))
+            else:
+                factor = 1 + (0.2 * (np.random.rand() - 0.5))
+            radius *= factor
+
+        if args.use_mask_for_decoding:
+            rgb_feat = torch.cat([rgb_feat, mask], dim=-1)
+
+        if args.use_depth_for_decoding:
+            disp = normalize_0_1(1. / torch.clamp(pts_[..., [-1]], min=1e-6))
+            rgb_feat = torch.cat([rgb_feat, disp], dim=-1)
+
+        global_out_list = []
+        direct_color_out_list = []
+        meta = {}
+        for j in range(num_sides):
+            mask_side = side_ids == j
+            renderer = create_pcd_renderer(h, w, tgt_intrinsic.squeeze()[:3, :3],
+                                           radius=radius[:, mask_side] if type(radius) == torch.Tensor else radius)
+            all_pcd_j = Pointclouds(points=[pts_[mask_side]], features=[rgb_feat[mask_side]])
+            global_out_j = renderer(all_pcd_j)
+            all_colored_pcd_j = Pointclouds(points=[pts_[mask_side]], features=[rgbs[mask_side]])
+            direct_rgb_out_j = renderer(all_colored_pcd_j)
+
+            global_out_list.append(global_out_j)
+            direct_color_out_list.append(direct_rgb_out_j)
+
+        w1, w2 = compute_weight_for_two_frame_blending(time,
+                                                            global_out_list[0][..., [-1]],
+                                                            global_out_list[-1][..., [-1]],
+                                                            global_out_list[0][..., [3]],
+                                                            global_out_list[-1][..., [3]]
+                                                            )
+        direct_rgb_out = w1 * direct_color_out_list[0] + w2 * direct_color_out_list[-1]
+        pred_rgb = model.img_decoder(global_out_list[0].permute(0, 3, 1, 2),
+                                          global_out_list[-1].permute(0, 3, 1, 2),
+                                          time)
+
+        direct_rgb = direct_rgb_out[..., :3].permute(0, 3, 1, 2)
+        acc = 0.5 * (global_out_list[0][..., [3]] + global_out_list[1][..., [3]]).permute(0, 3, 1, 2)
+        meta['acc'] = acc
+        return pred_rgb, direct_rgb, meta
     
 
 # original script in the following

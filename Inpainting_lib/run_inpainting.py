@@ -24,7 +24,7 @@ import skimage.measure
 from new_inpainting.inpainter import Inpainter, resize_img
 from scipy.ndimage import median_filter
 import torchvision
-from new_inpainting.utils import unproject_pts_pt, get_coord_grids_pt, apply_scale_shift, feature_extraction
+from new_inpainting.utils import unproject_pts_pt, get_coord_grids_pt, apply_scale_shift, feature_extraction, render_pcd
 from new_inpainting.model import SpaceTimeModel
 import torch.nn.functional as F
 
@@ -245,14 +245,17 @@ def paint_run(args, name_dir):
             all_masks = torch.cat(all_masks)
             all_side_ids = torch.zeros_like(all_masks.squeeze(), dtype=torch.long)
 
-            return 0
-            R = self.tgt_pose[0, :3, :3]
-            t = self.tgt_pose[0, :3, 3]
+        
+            # R = self.tgt_pose[0, :3, :3]
+            # t = self.tgt_pose[0, :3, 3]
+            tgt_intrinsic = torch.from_numpy(intrinsics).float()[None]
+            pred_img, direct_rgb_out, meta = render_pcd(all_pts, all_pts,
+                                                         all_rgbas, all_rgbas,
+                                                         all_feats, all_feats,
+                                                         all_masks, all_side_ids,
+                                                         None, None, 0, args, h, w, tgt_intrinsic, model)
 
-            
-            print("?????????!!!!!!!!")
-            print(rgba_layers.shape[0])
-            print(rgba_layers.shape)
+            return 0
             
             
             # input_mesh, xy2depth, image, depth = create_mesh(depth, image, sample['int_mtx'], config)
