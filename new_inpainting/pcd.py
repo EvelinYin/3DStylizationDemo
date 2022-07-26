@@ -80,16 +80,7 @@ class PointsRenderer(nn.Module):
 
 
 def linear_interpolation(data0, data1, time):
-    a = (1.-time)
-    b = a*data0
-    c = time*data1
-    print(data0.shape)
-    print(data1.shape)
-    print(b.shape)
-    print(c.shape)
-    d = b+c
-    # (1. - time) * data0 + time * data1
-    return d
+    return (1. - time) * data0 + time * data1
 
 
 def create_pcd_renderer(args, h, w, intrinsics, R=None, T=None, radius=None, device="cuda"):
