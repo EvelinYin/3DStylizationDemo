@@ -253,7 +253,7 @@ def paint_run(args, name_dir):
                                                          all_rgbas, all_rgbas,
                                                          all_feats, all_feats,
                                                          all_masks, all_side_ids,
-                                                         None, None, 0, args, h, w, tgt_intrinsic, model)
+                                                         None, None, 0, args, h, w, tgt_intrinsic, model, device)
 
             return 0
             

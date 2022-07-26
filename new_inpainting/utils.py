@@ -53,7 +53,7 @@ def compute_weight_for_two_frame_blending(time, disp1, disp2, alpha1, alpha2):
         return out_weight1, out_weight2
     
 def render_pcd(pts1, pts2, rgbs1, rgbs2, feats1, feats2, mask, side_ids, R=None, t=None, 
-               time=0, args=None, h=0, w=0, tgt_intrinsic=None, model=None):
+               time=0, args=None, h=0, w=0, tgt_intrinsic=None, model=None, device=None):
     
         pts = linear_interpolation(pts1, pts2, time)
         rgbs = linear_interpolation(rgbs1, rgbs2, time)
@@ -64,9 +64,9 @@ def render_pcd(pts1, pts2, rgbs1, rgbs2, feats1, feats2, mask, side_ids, R=None,
         assert num_sides == 1 or num_sides == 2
 
         if R is None:
-            R = torch.eye(3, device=self.device)
+            R = torch.eye(3, device=device)
         if t is None:
-            t = torch.zeros(3, device=self.device)
+            t = torch.zeros(3, device=device)
 
         pts_ = (R.mm(pts.T) + t.unsqueeze(-1)).T
         if args.adaptive_pts_radius:
