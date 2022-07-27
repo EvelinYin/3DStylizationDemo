@@ -24,9 +24,16 @@ import skimage.measure
 from new_inpainting.inpainter import Inpainter, resize_img
 from scipy.ndimage import median_filter
 import torchvision
-from new_inpainting.utils import unproject_pts_pt, get_coord_grids_pt, apply_scale_shift, feature_extraction, render_pcd
+from new_inpainting.utils import (
+    unproject_pts_pt, 
+    get_coord_grids_pt, 
+    apply_scale_shift, 
+    feature_extraction, 
+    render_pcd,
+    get_reprojection_mask)
 from new_inpainting.model import SpaceTimeModel
 import torch.nn.functional as F
+from new_inpainting.depth_layering import get_depth_bins
 
 
 def paint_run(args, name_dir):
@@ -190,11 +197,12 @@ def paint_run(args, name_dir):
             rs_depth = resize_img(dpt,1)
             rs_depth = torchvision.transforms.ToTensor()(rs_depth).float()[None]
             rs_img = torchvision.transforms.ToTensor()(rs_img).float()[None]
+            depth_bins = get_depth_bins(depth=rs_depth)
             
             device = "cuda:{}".format(args.local_rank)
             # kernel = torch.ones(5, 5, device="cuda:{}".format(args.local_rank))
             inpainter = Inpainter(args)
-            rgba_layers, depth_layers, mask_layers = inpainter.sequential_inpainting(rs_img, rs_depth)
+            rgba_layers, depth_layers, mask_layers = inpainter.sequential_inpainting(rs_img, rs_depth, depth_bins)
             print(rgba_layers.shape)
             print(depth_layers.shape)
             print(mask_layers.shape)
@@ -247,11 +255,13 @@ def paint_run(args, name_dir):
             # R = self.tgt_pose[0, :3, :3]
             # t = self.tgt_pose[0, :3, 3]
             tgt_intrinsic = torch.from_numpy(sample['int_mtx']).float()[None]
-            pred_img, direct_rgb_out, meta = render_pcd(all_pts, all_pts,
+            pred_img, direct_rgb_out = render_pcd(all_pts, all_pts,
                                                          all_rgbas, all_rgbas,
                                                          all_feats, all_feats,
                                                          all_masks, all_side_ids,
                                                          None, None, 0, args, h, w, tgt_intrinsic, model, device)
+            
+            mask = get_reprojection_mask(pts1, None, None, rs_img, h, w, tgt_intrinsic)
 
             return 0
             
