@@ -60,6 +60,7 @@ def render_pcd(pts1, pts2, rgbs1, rgbs2, feats1, feats2, mask, side_ids, R=None,
         rgbs = linear_interpolation(rgbs1, rgbs2, time)
         feats = linear_interpolation(feats1, feats2, time)
         rgb_feat = torch.cat([rgbs, feats], dim=-1)
+        
 
         num_sides = side_ids.max() + 1
         assert num_sides == 1 or num_sides == 2
@@ -117,8 +118,7 @@ def render_pcd(pts1, pts2, rgbs1, rgbs2, feats1, feats2, mask, side_ids, R=None,
                                           time)
 
         direct_rgb = direct_rgb_out[..., :3].permute(0, 3, 1, 2)
-        print(">>>>>>>>>>>>>>>>")
-        print([len(a) for a in global_out_list])
+     
         acc = 0.5 * (global_out_list[0][..., [3]] + global_out_list[1][..., [3]]).permute(0, 3, 1, 2)
         # meta['acc'] = acc
         # return pred_rgb, direct_rgb, meta
