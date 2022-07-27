@@ -252,8 +252,10 @@ def paint_run(args, name_dir):
             all_side_ids = torch.zeros_like(all_masks.squeeze(), dtype=torch.long)
 
         
-            R = self.tgt_pose[0, :3, :3]
-            t = self.tgt_pose[0, :3, 3]
+            # R = self.tgt_pose[0, :3, :3]
+            # t = self.tgt_pose[0, :3, 3]
+            R = torch.eye(3, device=device)
+            t = torch.eye(3, device=device)
             tgt_intrinsic = torch.from_numpy(sample['int_mtx']).float()[None]
             pred_img, direct_rgb_out = render_pcd(all_pts, all_pts,
                                                          all_rgbas, all_rgbas,
