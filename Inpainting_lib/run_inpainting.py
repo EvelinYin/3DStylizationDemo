@@ -252,8 +252,8 @@ def paint_run(args, name_dir):
             all_side_ids = torch.zeros_like(all_masks.squeeze(), dtype=torch.long)
 
         
-            # R = self.tgt_pose[0, :3, :3]
-            # t = self.tgt_pose[0, :3, 3]
+            R = self.tgt_pose[0, :3, :3]
+            t = self.tgt_pose[0, :3, 3]
             tgt_intrinsic = torch.from_numpy(sample['int_mtx']).float()[None]
             pred_img, direct_rgb_out = render_pcd(all_pts, all_pts,
                                                          all_rgbas, all_rgbas,
@@ -261,7 +261,7 @@ def paint_run(args, name_dir):
                                                          all_masks, all_side_ids,
                                                          None, None, 0, args, h, w, tgt_intrinsic, model, device)
             
-            mask = get_reprojection_mask(pts1, None, None, rs_img, h, w, tgt_intrinsic)
+            mask = get_reprojection_mask(pts1, R, t, rs_img, h, w, tgt_intrinsic)
 
             return 0
             
