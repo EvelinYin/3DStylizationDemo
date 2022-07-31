@@ -242,6 +242,7 @@ def paint_run(args, name_dir):
             
             print(all_pts.max())
             print(all_rgbas.min())
+            print(all_rgbas.max())
             
             out = {'uv': all_pts[..., :2].astype(np.int16), 
                 'z': all_pts[..., 2:].astype(np.float32), 
