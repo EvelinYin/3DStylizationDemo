@@ -99,8 +99,7 @@ def render_pcd(pts1, pts2, rgbs1, rgbs2, feats1, feats2, mask, side_ids, R=None,
         global_out_list = []
         direct_color_out_list = []
         meta = {}
-        print("===================!")
-        print(num_sides)
+        
         for j in range(num_sides):
             mask_side = side_ids == j
             renderer = create_pcd_renderer(h, w, tgt_intrinsic.squeeze()[:3, :3],
@@ -125,8 +124,8 @@ def render_pcd(pts1, pts2, rgbs1, rgbs2, feats1, feats2, mask, side_ids, R=None,
                                           time)
 
         direct_rgb = direct_rgb_out[..., :3].permute(0, 3, 1, 2)
-        print("===================")
-        print([len(a) for a in global_out_list])
+        # print("===================")
+        # print([len(a) for a in global_out_list])
         acc = 0.5 * (global_out_list[0][..., [3]] + global_out_list[1][..., [3]]).permute(0, 3, 1, 2)
         meta['acc'] = acc
         return pred_rgb, direct_rgb, meta
