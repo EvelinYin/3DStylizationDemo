@@ -195,6 +195,7 @@ def paint_run(args, name_dir):
             intrinsics = np.array([[max(h, w), 0, w // 2],
                            [0, max(h, w), h // 2],
                            [0, 0, 1]])
+            intrinsics = torch.from_numpy(intrinsics).float()[None]
             intrinsics = intrinsics.cuda()
             coord1 = coord1.cuda()
             rs_depth = rs_depth.cuda()
