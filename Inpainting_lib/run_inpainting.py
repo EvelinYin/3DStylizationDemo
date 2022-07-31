@@ -232,29 +232,30 @@ def paint_run(args, name_dir):
             print("*******************")
             print(all_pts.shape)
             print(all_rgbas.shape)
-            print(image.shape)
             
-            xyz, rgb, image = write_ldi(image,
-                                    depth,
-                                    sample['int_mtx'],
-                                    config,
-                                    rgb_model,
-                                    depth_edge_model,
-                                    depth_edge_model,
-                                    depth_feat_model)
-            print("+++++++++++++++++++")
-            print(xyz.shape)
-            print(rgb.shape)
+            input_mesh, xy2depth, image, depth = create_mesh(depth, image, sample['int_mtx'], config)
             print(image.shape)
+            # xyz, rgb, image = write_ldi(image,
+            #                         depth,
+            #                         sample['int_mtx'],
+            #                         config,
+            #                         rgb_model,
+            #                         depth_edge_model,
+            #                         depth_edge_model,
+            #                         depth_feat_model)
+            # print("+++++++++++++++++++")
+            # print(xyz.shape)
+            # print(rgb.shape)
+            # print(image.shape)
             
-            out = {'uv': xyz[..., :2].astype(np.int16), 
-                'z': xyz[..., 2:].astype(np.float32), 
-                'rgb': rgb, 
-                'h': h, 
-                'w': w, 
-                'full_h': image.shape[0], 
-                'full_w': image.shape[1], 
-                'fov': 60}
+            # out = {'uv': xyz[..., :2].astype(np.int16), 
+            #     'z': xyz[..., 2:].astype(np.float32), 
+            #     'rgb': rgb, 
+            #     'h': h, 
+            #     'w': w, 
+            #     'full_h': image.shape[0], 
+            #     'full_w': image.shape[1], 
+            #     'fov': 60}
             
            
             sio.savemat(os.path.join(config['ldi_folder'], 'ldi_test', '{:s}.mat'.format(type_check)), out, do_compression=True)
