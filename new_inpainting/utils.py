@@ -25,6 +25,7 @@ from scipy.interpolate import interp1d
 from scipy.ndimage import median_filter
 from .pcd import linear_interpolation, create_pcd_renderer
 from pytorch3d.structures import Pointclouds
+import cv2
 
 
 # from rederer.py
@@ -124,9 +125,9 @@ def render_pcd(pts1, pts2, rgbs1, rgbs2, feats1, feats2, mask, side_ids, R=None,
         direct_rgb = direct_rgb_out[..., :3].permute(0, 3, 1, 2)
      
         acc = 0.5 * (global_out_list[0][..., [3]] + global_out_list[1][..., [3]]).permute(0, 3, 1, 2)
-        # meta['acc'] = acc
-        # return pred_rgb, direct_rgb, meta
-        return pred_rgb, direct_rgb
+        meta['acc'] = acc
+        return pred_rgb, direct_rgb, meta
+        # return pred_rgb, direct_rgb
  
 def get_reprojection_mask(pts, R, t, src_img1, h, w, tgt_intrinsic):
         pts1_ = (R.mm(pts.T) + t.unsqueeze(-1)).T
@@ -137,6 +138,14 @@ def get_reprojection_mask(pts, R, t, src_img1, h, w, tgt_intrinsic):
         mask = mask_renderer(mask_pcd).permute(0, 3, 1, 2)
         mask = F.max_pool2d(mask, kernel_size=7, stride=1, padding=3)
         return mask   
+
+# from demo.py
+def process_boundary_mask(mask):
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
+    closing = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel, iterations=5)
+    dilation = cv2.dilate(closing, kernel, iterations=1, borderType=cv2.BORDER_CONSTANT, borderValue=0.)
+    return dilation
+
 
 # original script in the following
 def float2uint8(x):

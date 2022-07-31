@@ -30,7 +30,9 @@ from new_inpainting.utils import (
     apply_scale_shift, 
     feature_extraction, 
     render_pcd,
-    get_reprojection_mask)
+    get_reprojection_mask,
+    define_camera_path,
+    process_boundary_mask)
 from new_inpainting.model import SpaceTimeModel
 import torch.nn.functional as F
 from new_inpainting.depth_layering import get_depth_bins
@@ -233,59 +235,52 @@ def paint_run(args, name_dir):
             print(all_pts)
             print(all_rgbas)
             
-            # input_mesh, xy2depth, image, depth = create_mesh(depth, image, sample['int_mtx'], config)
-            # print(image.shape)
-            # xyz, rgb, image = write_ldi(image,
-            #                         depth,
-            #                         sample['int_mtx'],
-            #                         config,
-            #                         rgb_model,
-            #                         depth_edge_model,
-            #                         depth_edge_model,
-            #                         depth_feat_model)
-            # print("+++++++++++++++++++")
-            # print(xyz.shape)
-            # print(rgb.shape)
-            # print(image.shape)
-            
-            # h, w = config['original_h'], config['original_w']
-            # print('original height {:d}, width {:d}'.format(h, w))
-            # ph, pw = image.shape[:2]
-            # print('outpainted height {:d}, width {:d}'.format(ph, pw))
-            # y = xyz[:, 0] - (ph - h) // 2
-            # x = xyz[:, 1] - (pw - w) // 2
-            # xyz[:, 0], xyz[:, 1] = x, y
-            # xyz[:, -1] *= -1
-            
-            # out = {'uv': xyz[..., :2].astype(np.int16), 
-            #     'z': xyz[..., 2:].astype(np.float32), 
-            #     'rgb': rgb, 
-            #     'h': h, 
-            #     'w': w, 
-            #     'full_h': image.shape[0], 
-            #     'full_w': image.shape[1], 
-            #     'fov': 60}
-            
-            ph, pw = image.shape[:2]
-            print('outpainted height {:d}, width {:d}'.format(ph, pw))
-            y = all_pts[:, 0] - (ph - h) // 2
-            x = all_pts[:, 1] - (pw - w) // 2
-            all_pts[:, 0], all_pts[:, 1] = x, y
-            all_pts[:, -1] *= -1
-            
-            out = {'uv': all_pts[..., :2].astype(np.int16), 
-                'z': all_pts[..., 2:].astype(np.float32), 
-                'rgb': all_rgbas, 
-                'h': h, 
-                'w': w, 
-                'full_h': image.shape[0], 
-                'full_w': image.shape[1], 
-                'fov': 60}
             
             
-            type_check = sample['src_pair_name']
-            sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(type_check)), out, do_compression=True)
-            return 0
+            num_frames = [60, 60, 60, 90]
+            video_paths = ['up-down', 'zoom-in', 'side', 'circle']
+            Ts = [
+                define_camera_path(num_frames[0], 0., -0.08, 0., path_type='double-straight-line', return_t_only=True),
+                define_camera_path(num_frames[1], 0., 0., -0.24, path_type='straight-line', return_t_only=True),
+                define_camera_path(num_frames[2], -0.09, 0, -0, path_type='double-straight-line', return_t_only=True),
+                define_camera_path(num_frames[3], -0.04, -0.04, -0.09, path_type='circle', return_t_only=True),
+            ]
+            crop = 32
+
+            for j, T in enumerate(Ts):
+                T = torch.from_numpy(T).float().to(device)
+                time_steps = np.linspace(0, 1, num_frames[j])
+                frames = []
+                for i, t_step in tqdm(enumerate(time_steps), total=len(time_steps),
+                                    desc='generating video of {} camera trajectory'.format(video_paths[j])):
+                    pred_img, _, meta = render_pcd(all_pts, all_pts,
+                                                         all_rgbas, all_rgbas,
+                                                         all_feats, all_feats,
+                                                         all_masks, all_side_ids,
+                                                         None, T[i], 0, args, h, w, tgt_intrinsic, model, device)
+                    frame = (255. * pred_img.detach().cpu().squeeze().permute(1, 2, 0).numpy()).astype(np.uint8)
+                    # mask out fuzzy image boundaries due to no outpainting
+                    img_boundary_mask = (meta['acc'] > 0.5).detach().cpu().squeeze().numpy().astype(np.uint8)
+                    img_boundary_mask_cleaned = process_boundary_mask(img_boundary_mask)
+                    frame = frame * img_boundary_mask_cleaned[..., None]
+                    frame = frame[crop:-crop, crop:-crop]
+                    frames.append(frame)
+
+                root = 'video_new'
+                os.makedirs(root, exist_ok=True)
+                save_name = args.name + '_' + args.motion
+                # save_path = os.path.join(root, save_name)
+                
+                # video_out_file = os.path.join(video_out_folder, '{}_{}-{}-{}.mp4'.format(
+                #     video_paths[j], scene_id, frame_id1, frame_id2))
+                video_out_file = os.path.join(root, '{}_{}-{}-{}.mp4'.format(
+                    video_paths[j], save_name))
+                imageio.mimwrite(video_out_file, frames, fps=25, quality=8)
+
+                print('space-time videos have been saved in {}.'.format(root))
+                
+                
+                return 0
 
             
             # R = self.tgt_pose[0, :3, :3]
