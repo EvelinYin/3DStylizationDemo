@@ -191,7 +191,10 @@ def paint_run(args, name_dir):
             h, w = config['original_h'], config['original_w']
             coord1 = get_coord_grids_pt(h, w, device=device).float()
             
-            intrinsics = torch.from_numpy(sample['int_mtx'])
+            # intrinsics = torch.from_numpy(sample['int_mtx'])
+            intrinsics = np.array([[max(h, w), 0, w1 // 2],
+                           [0, max(h, w), h // 2],
+                           [0, 0, 1]])
             intrinsics = intrinsics.cuda()
             coord1 = coord1.cuda()
             rs_depth = rs_depth.cuda()
@@ -247,18 +250,18 @@ def paint_run(args, name_dir):
             # pcd.points = o3d.utility.Vector3dVector(all_pts)
             # o3d.io.write_point_cloud("./picture_mesh.ply", pcd)
             
-            xyz, rgb, image = write_ldi(image,
-                                    depth,
-                                    sample['int_mtx'],
-                                    config,
-                                    rgb_model,
-                                    depth_edge_model,
-                                    depth_edge_model,
-                                    depth_feat_model)
+            # xyz, rgb, image = write_ldi(image,
+            #                         depth,
+            #                         sample['int_mtx'],
+            #                         config,
+            #                         rgb_model,
+            #                         depth_edge_model,
+            #                         depth_edge_model,
+            #                         depth_feat_model)
             
-            print("\\\\\\\\\\\\\\\\\\\\")
-            print(xyz.max())
-            print(xyz.min())
+            # print("\\\\\\\\\\\\\\\\\\\\")
+            # print(xyz.max())
+            # print(xyz.min())
             
             
             out = {'uv': all_pts[..., :2].astype(np.int16), 
