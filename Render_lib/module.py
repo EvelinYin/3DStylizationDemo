@@ -102,7 +102,6 @@ class Renderer(nn.Module):
         # view space -> NDC space
         ## NOTE: assume that valid points have depth < 1e5.
         z = xyz[..., 2]
-        print(z)
         near = 0.99 * z.amin(1)
         # near = 0.99 * torch.amin(z, 1)
         far = (z * (z < 1e5)).quantile(0.95, 1)
