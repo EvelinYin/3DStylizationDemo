@@ -238,11 +238,27 @@ def paint_run(args, name_dir):
             all_pts = all_pts.cpu().numpy()
             all_rgbas = all_rgbas[:, :3]
             all_rgbas = all_rgbas.cpu().numpy()
+            all_rgbas = cv2.normalize(all_rgbas, None, alpha = 0, beta = 255, norm_type = cv2.NORM_MINMAX, dtype = cv2.CV_32F)
             
             print(all_pts.max())
             print(all_rgbas.min())
             
+            out = {'uv': all_pts[..., :2].astype(np.int16), 
+                'z': all_pts[..., 2:].astype(np.float32), 
+                'rgb': all_rgbas, 
+                'h': h, 
+                'w': w, 
+                'full_h': image.shape[0], 
+                'full_w': image.shape[1], 
+                'fov': 60}
             
+            type_check = sample['src_pair_name']
+            print(type_check)
+            # sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(sample['src_pair_name'])), out, do_compression=True)
+            # cv2.imwrite(os.path.join(config['ldi_folder'], 'image', '{:s}.png'.format(sample['src_pair_name'])), image[..., ::-1])
+            sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(type_check)), out, do_compression=True)
+            
+            return 0
             # render to video
             
             # num_frames = [60, 60, 60, 90]
