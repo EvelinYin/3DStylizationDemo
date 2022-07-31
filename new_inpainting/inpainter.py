@@ -142,9 +142,7 @@ class Inpainter():
         
         depth_bins = get_depth_bins(depth)
         
-        print("[][][][][][][][][][][]")
-        print(depth.max())
-        print(depth.min())
+        
 
         num_bins = len(depth_bins) - 1
        
@@ -200,5 +198,7 @@ class Inpainter():
         rgba_layers = torch.stack(rgba_layers)
         depth_layers = torch.stack(depth_layers)
         mask_layers = torch.stack(mask_layers)
+        print("[][][][][][][][][][][]")
+        print(mask_layers)
 
         return rgba_layers, depth_layers, mask_layers
