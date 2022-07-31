@@ -35,7 +35,6 @@ from new_inpainting.utils import (
     process_boundary_mask)
 from new_inpainting.model import SpaceTimeModel
 import torch.nn.functional as F
-import open3d as o3d
 
 def paint_run(args, name_dir):
     # inpainting config
@@ -232,20 +231,35 @@ def paint_run(args, name_dir):
   
             
             all_side_ids = torch.zeros_like(all_masks.squeeze(), dtype=torch.long)
-            print("=================")
+            
             # print(all_side_ids.shape)
             all_pts = all_pts.cpu().numpy()
             all_rgbas = all_rgbas[:, :3]
             all_rgbas = all_rgbas.cpu().numpy()
             all_rgbas = cv2.normalize(all_rgbas, None, alpha = 0, beta = 255, norm_type = cv2.NORM_MINMAX, dtype = cv2.CV_32F)
             
+            print("=================")
             print(all_pts.shape)
-            print(all_rgbas.min())
-            print(all_rgbas.max())
+            print(all_pts.min())
+            print(all_pts.max())
             
-            pcd = o3d.geometry.PointCloud()
-            pcd.points = o3d.utility.Vector3dVector(all_pts)
-            o3d.io.write_point_cloud("./picture_mesh.ply", pcd)
+            # pcd = o3d.geometry.PointCloud()
+            # pcd.points = o3d.utility.Vector3dVector(all_pts)
+            # o3d.io.write_point_cloud("./picture_mesh.ply", pcd)
+            
+            xyz, rgb, image = write_ldi(image,
+                                    depth,
+                                    sample['int_mtx'],
+                                    config,
+                                    rgb_model,
+                                    depth_edge_model,
+                                    depth_edge_model,
+                                    depth_feat_model)
+            
+            print("\\\\\\\\\\\\\\\\\\\\")
+            print(xyz.max())
+            print(xyz.min())
+            
             
             out = {'uv': all_pts[..., :2].astype(np.int16), 
                 'z': all_pts[..., 2:].astype(np.float32), 
