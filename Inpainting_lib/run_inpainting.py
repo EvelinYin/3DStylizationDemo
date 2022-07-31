@@ -227,11 +227,11 @@ def paint_run(args, name_dir):
             all_feats = torch.cat(all_feats)
             all_masks = torch.cat(all_masks)
             
-            print("=================")
-            print(all_masks.shape)
-            print(num_layers)
+  
             
             all_side_ids = torch.zeros_like(all_masks.squeeze(), dtype=torch.long)
+            print("=================")
+            print(all_side_ids.shape)
             # all_pts = all_pts.cpu().numpy()
             # all_rgbas = all_rgbas[:, 1:]
             # all_rgbas = all_rgbas.cpu().numpy()
