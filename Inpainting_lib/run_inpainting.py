@@ -225,9 +225,10 @@ def paint_run(args, name_dir):
             all_feats = torch.cat(all_feats)
             all_masks = torch.cat(all_masks)
             all_side_ids = torch.zeros_like(all_masks.squeeze(), dtype=torch.long)
+            all_pts = all_pts.cpu().numpy()
+            all_rgbas = all_rgbas.cpu().numpy()
             print("*******************")
             print(all_pts.shape)
-            print(all_rgbas.type)
             print(all_rgbas.shape)
             
             xyz, rgb, image = write_ldi(image,
@@ -242,7 +243,7 @@ def paint_run(args, name_dir):
             print(xyz.shape)
             print(rgb.shape)
             
-            all_pts = all_pts.cpu().numpy()
+            
             out = {'uv': all_pts[..., :2].astype(np.int16), 
                 'z': all_pts[..., 2:].astype(np.float32), 
                 'rgb': all_rgbas, 
