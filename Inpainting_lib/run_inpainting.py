@@ -236,11 +236,11 @@ def paint_run(args, name_dir):
             print("=================")
             # print(all_side_ids.shape)
             all_pts = all_pts.cpu().numpy()
-            all_rgbas = all_rgbas[:, 1:]
+            all_rgbas = all_rgbas[:, :3]
             all_rgbas = all_rgbas.cpu().numpy()
             all_rgbas = cv2.normalize(all_rgbas, None, alpha = 0, beta = 255, norm_type = cv2.NORM_MINMAX, dtype = cv2.CV_32F)
             
-            print(all_pts.max())
+            print(all_pts.shape)
             print(all_rgbas.min())
             print(all_rgbas.max())
             
