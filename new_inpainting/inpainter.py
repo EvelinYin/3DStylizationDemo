@@ -143,6 +143,8 @@ class Inpainter():
         depth_bins = get_depth_bins(depth)
 
         num_bins = len(depth_bins) - 1
+        print("[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]")
+        print(num_bins)
 
         rgba_layers = []
         depth_layers = []
