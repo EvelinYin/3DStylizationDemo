@@ -239,9 +239,7 @@ def paint_run(args, name_dir):
                                     depth_edge_model,
                                     depth_feat_model)
             print("+++++++++++++++++++")
-            print(xyz.type)
             print(xyz.shape)
-            print(rgb.type)
             print(rgb.shape)
             
             all_pts = all_pts.cpu().numpy()
