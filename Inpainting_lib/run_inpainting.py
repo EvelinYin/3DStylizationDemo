@@ -231,10 +231,10 @@ def paint_run(args, name_dir):
             
             print("*******************")
             print(all_pts)
-            print(all_rgbas.shape)
+            print(all_rgbas)
             
-            input_mesh, xy2depth, image, depth = create_mesh(depth, image, sample['int_mtx'], config)
-            print(image.shape)
+            # input_mesh, xy2depth, image, depth = create_mesh(depth, image, sample['int_mtx'], config)
+            # print(image.shape)
             # xyz, rgb, image = write_ldi(image,
             #                         depth,
             #                         sample['int_mtx'],
