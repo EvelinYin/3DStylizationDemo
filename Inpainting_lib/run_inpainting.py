@@ -230,7 +230,7 @@ def paint_run(args, name_dir):
             all_rgbas = all_rgbas.cpu().numpy()
             
             print("*******************")
-            print(all_pts.shape)
+            print(all_pts)
             print(all_rgbas.shape)
             
             input_mesh, xy2depth, image, depth = create_mesh(depth, image, sample['int_mtx'], config)
