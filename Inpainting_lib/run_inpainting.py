@@ -248,14 +248,14 @@ def paint_run(args, name_dir):
             # print(rgb.shape)
             # print(image.shape)
             
-            # h, w = config['original_h'], config['original_w']
-            # print('original height {:d}, width {:d}'.format(h, w))
-            # ph, pw = image.shape[:2]
-            # print('outpainted height {:d}, width {:d}'.format(ph, pw))
-            # y = xyz[:, 0] - (ph - h) // 2
-            # x = xyz[:, 1] - (pw - w) // 2
-            # xyz[:, 0], xyz[:, 1] = x, y
-            # xyz[:, -1] *= -1
+            h, w = config['original_h'], config['original_w']
+            print('original height {:d}, width {:d}'.format(h, w))
+            ph, pw = image.shape[:2]
+            print('outpainted height {:d}, width {:d}'.format(ph, pw))
+            y = all_pts[:, 0] - (ph - h) // 2
+            x = all_pts[:, 1] - (pw - w) // 2
+            all_pts[:, 0], all_pts[:, 1] = x, y
+            all_pts[:, -1] *= -1
             
             # out = {'uv': xyz[..., :2].astype(np.int16), 
             #     'z': xyz[..., 2:].astype(np.float32), 
