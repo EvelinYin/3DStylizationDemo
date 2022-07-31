@@ -240,7 +240,7 @@ def paint_run(args, name_dir):
             all_rgbas = all_rgbas.cpu().numpy()
             
             print(all_pts.max())
-            print(all_rgbas.max())
+            print(all_rgbas.min())
             
             
             # render to video
@@ -296,14 +296,15 @@ def paint_run(args, name_dir):
             # t = self.tgt_pose[0, :3, 3]
             # R = torch.eye(3, device=device)
             # t = torch.eye(3, device=device)
-            tgt_intrinsic = torch.from_numpy(sample['int_mtx']).float()[None]
-            pred_img, direct_rgb_out = render_pcd(all_pts, all_pts,
-                                                         all_rgbas, all_rgbas,
-                                                         all_feats, all_feats,
-                                                         all_masks, all_side_ids,
-                                                         None, None, 0, args, h, w, tgt_intrinsic, model, device)
             
-            mask = get_reprojection_mask(pts1, R, t, rs_img, h, w, tgt_intrinsic)
+            # tgt_intrinsic = torch.from_numpy(sample['int_mtx']).float()[None]
+            # pred_img, direct_rgb_out = render_pcd(all_pts, all_pts,
+            #                                              all_rgbas, all_rgbas,
+            #                                              all_feats, all_feats,
+            #                                              all_masks, all_side_ids,
+            #                                              None, None, 0, args, h, w, tgt_intrinsic, model, device)
+            
+            # mask = get_reprojection_mask(pts1, R, t, rs_img, h, w, tgt_intrinsic)
 
             return 0
             
