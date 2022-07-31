@@ -166,8 +166,8 @@ def paint_run(args, name_dir):
             
             img = image
             rs_img = resize_img(img, 1)
-            
-            my_depth = imageio.imread(sample['depth_fi']) / 65535.
+            # sample['depth_fi']
+            my_depth = imageio.imread(os.path.join(config['depth_folder'], '1.png')) / 65535.
             
             dpt = my_depth
             dpt = median_filter(dpt, size=5)
