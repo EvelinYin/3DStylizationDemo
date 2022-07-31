@@ -171,7 +171,8 @@ def paint_run(args, name_dir):
             
             dpt = my_depth
             dpt = median_filter(dpt, size=5)
-            # dpt = 1. / np.maximum(dpt, 1e-2)
+            dpt = 1. / np.maximum(dpt, 1e-2)
+            
             
             rs_depth = resize_img(dpt,1)
             rs_depth = torchvision.transforms.ToTensor()(rs_depth).float()[None]
