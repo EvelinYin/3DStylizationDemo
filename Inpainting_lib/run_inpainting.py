@@ -164,14 +164,15 @@ def paint_run(args, name_dir):
             if model.start_step == 0:
                 raise Exception('no pretrained model found! please check the model path.')
             
-            img = imageio.imread(sample['ref_img_fi']) / 255.
+            # img = imageio.imread(sample['ref_img_fi']) / 255.
+            img = image
             rs_img = resize_img(img, 1)
             # sample['depth_fi']
             # my_depth = imageio.imread(os.path.join(config['depth_folder'], '1.png')) / 65535.
             
             dpt = depth
             dpt = median_filter(dpt, size=5)
-            dpt = 1. / np.maximum(dpt, 1e-2)
+            # dpt = 1. / np.maximum(dpt, 1e-2)
             
             
             rs_depth = resize_img(dpt,1)
@@ -232,60 +233,63 @@ def paint_run(args, name_dir):
   
             
             all_side_ids = torch.zeros_like(all_masks.squeeze(), dtype=torch.long)
-            # print("=================")
+            print("=================")
             # print(all_side_ids.shape)
-            # all_pts = all_pts.cpu().numpy()
-            # all_rgbas = all_rgbas[:, 1:]
-            # all_rgbas = all_rgbas.cpu().numpy()
+            all_pts = all_pts.cpu().numpy()
+            all_rgbas = all_rgbas[:, :3]
+            all_rgbas = all_rgbas.cpu().numpy()
+            
+            print(all_pts.max())
+            print(all_rgbas.max())
             
             
+            # render to video
             
-            
-            num_frames = [60, 60, 60, 90]
-            video_paths = ['up-down', 'zoom-in', 'side', 'circle']
-            Ts = [
-                define_camera_path(num_frames[0], 0., -0.08, 0., path_type='double-straight-line', return_t_only=True),
-                define_camera_path(num_frames[1], 0., 0., -0.24, path_type='straight-line', return_t_only=True),
-                define_camera_path(num_frames[2], -0.09, 0, -0, path_type='double-straight-line', return_t_only=True),
-                define_camera_path(num_frames[3], -0.04, -0.04, -0.09, path_type='circle', return_t_only=True),
-            ]
-            crop = 32
-            tgt_intrinsic = torch.from_numpy(sample['int_mtx']).float()[None]
+            # num_frames = [60, 60, 60, 90]
+            # video_paths = ['up-down', 'zoom-in', 'side', 'circle']
+            # Ts = [
+            #     define_camera_path(num_frames[0], 0., -0.08, 0., path_type='double-straight-line', return_t_only=True),
+            #     define_camera_path(num_frames[1], 0., 0., -0.24, path_type='straight-line', return_t_only=True),
+            #     define_camera_path(num_frames[2], -0.09, 0, -0, path_type='double-straight-line', return_t_only=True),
+            #     define_camera_path(num_frames[3], -0.04, -0.04, -0.09, path_type='circle', return_t_only=True),
+            # ]
+            # crop = 32
+            # tgt_intrinsic = torch.from_numpy(sample['int_mtx']).float()[None]
 
-            for j, T in enumerate(Ts):
-                T = torch.from_numpy(T).float().to(device)
-                time_steps = np.linspace(0, 1, num_frames[j])
-                frames = []
-                for i, t_step in tqdm(enumerate(time_steps), total=len(time_steps),
-                                    desc='generating video of {} camera trajectory'.format(video_paths[j])):
-                    pred_img, _, meta = render_pcd(all_pts, all_pts,
-                                                         all_rgbas, all_rgbas,
-                                                         all_feats, all_feats,
-                                                         all_masks, all_side_ids,
-                                                         None, T[i], 0, args, h, w, tgt_intrinsic, model, device)
-                    frame = (255. * pred_img.detach().cpu().squeeze().permute(1, 2, 0).numpy()).astype(np.uint8)
-                    # mask out fuzzy image boundaries due to no outpainting
-                    img_boundary_mask = (meta['acc'] > 0.5).detach().cpu().squeeze().numpy().astype(np.uint8)
-                    img_boundary_mask_cleaned = process_boundary_mask(img_boundary_mask)
-                    frame = frame * img_boundary_mask_cleaned[..., None]
-                    frame = frame[crop:-crop, crop:-crop]
-                    frames.append(frame)
+            # for j, T in enumerate(Ts):
+            #     T = torch.from_numpy(T).float().to(device)
+            #     time_steps = np.linspace(0, 1, num_frames[j])
+            #     frames = []
+            #     for i, t_step in tqdm(enumerate(time_steps), total=len(time_steps),
+            #                         desc='generating video of {} camera trajectory'.format(video_paths[j])):
+            #         pred_img, _, meta = render_pcd(all_pts, all_pts,
+            #                                              all_rgbas, all_rgbas,
+            #                                              all_feats, all_feats,
+            #                                              all_masks, all_side_ids,
+            #                                              None, T[i], 0, args, h, w, tgt_intrinsic, model, device)
+            #         frame = (255. * pred_img.detach().cpu().squeeze().permute(1, 2, 0).numpy()).astype(np.uint8)
+            #         # mask out fuzzy image boundaries due to no outpainting
+            #         img_boundary_mask = (meta['acc'] > 0.5).detach().cpu().squeeze().numpy().astype(np.uint8)
+            #         img_boundary_mask_cleaned = process_boundary_mask(img_boundary_mask)
+            #         frame = frame * img_boundary_mask_cleaned[..., None]
+            #         frame = frame[crop:-crop, crop:-crop]
+            #         frames.append(frame)
 
-                root = 'video_new'
-                os.makedirs(root, exist_ok=True)
-                save_name = args.name + '_' + args.motion
+            #     root = 'video_new'
+            #     os.makedirs(root, exist_ok=True)
+            #     save_name = args.name + '_' + args.motion
                 # save_path = os.path.join(root, save_name)
                 
                 # video_out_file = os.path.join(video_out_folder, '{}_{}-{}-{}.mp4'.format(
                 #     video_paths[j], scene_id, frame_id1, frame_id2))
-                video_out_file = os.path.join(root, '{}_{}-{}-{}.mp4'.format(
-                    video_paths[j], save_name))
-                imageio.mimwrite(video_out_file, frames, fps=25, quality=8)
+                # video_out_file = os.path.join(root, '{}_{}-{}-{}.mp4'.format(
+                #     video_paths[j], save_name))
+                # imageio.mimwrite(video_out_file, frames, fps=25, quality=8)
 
-                print('space-time videos have been saved in {}.'.format(root))
+                # print('space-time videos have been saved in {}.'.format(root))
                 
                 
-                return 0
+                # return 0
 
             
             # R = self.tgt_pose[0, :3, :3]
