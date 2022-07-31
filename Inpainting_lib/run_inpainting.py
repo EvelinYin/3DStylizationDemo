@@ -246,6 +246,7 @@ def paint_run(args, name_dir):
                 define_camera_path(num_frames[3], -0.04, -0.04, -0.09, path_type='circle', return_t_only=True),
             ]
             crop = 32
+            tgt_intrinsic = torch.from_numpy(sample['int_mtx']).float()[None]
 
             for j, T in enumerate(Ts):
                 T = torch.from_numpy(T).float().to(device)
