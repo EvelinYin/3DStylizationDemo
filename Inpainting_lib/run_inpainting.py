@@ -250,6 +250,16 @@ def paint_run(args, name_dir):
             all_feats = torch.cat(all_feats)
             all_masks = torch.cat(all_masks)
             all_side_ids = torch.zeros_like(all_masks.squeeze(), dtype=torch.long)
+            print("*******************")
+            print(all_pts.shape)
+            out = {'uv': all_pts[..., :2].astype(np.int16), 
+                'z': all_pts[..., 2:].astype(np.float32), 
+                'rgb': all_rgbas, 
+                'h': h, 
+                'w': w, 
+                'full_h': image.shape[0], 
+                'full_w': image.shape[1], 
+                'fov': 60}
             sio.savemat(os.path.join(config['ldi_folder'], 'ldi_test', '{:s}.mat'.format(type_check)), all_pts, do_compression=True)
             return 0
 
