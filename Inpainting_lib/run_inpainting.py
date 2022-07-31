@@ -232,6 +232,7 @@ def paint_run(args, name_dir):
             print("*******************")
             print(all_pts.shape)
             print(all_rgbas.shape)
+            print(image.shape)
             
             xyz, rgb, image = write_ldi(image,
                                     depth,
@@ -244,16 +245,18 @@ def paint_run(args, name_dir):
             print("+++++++++++++++++++")
             print(xyz.shape)
             print(rgb.shape)
+            print(image.shape)
             
-            
-            out = {'uv': all_pts[..., :2].astype(np.int16), 
-                'z': all_pts[..., 2:].astype(np.float32), 
-                'rgb': all_rgbas, 
+            out = {'uv': xyz[..., :2].astype(np.int16), 
+                'z': xyz[..., 2:].astype(np.float32), 
+                'rgb': rgb, 
                 'h': h, 
                 'w': w, 
                 'full_h': image.shape[0], 
                 'full_w': image.shape[1], 
                 'fov': 60}
+            
+           
             sio.savemat(os.path.join(config['ldi_folder'], 'ldi_test', '{:s}.mat'.format(type_check)), out, do_compression=True)
             return 0
 
