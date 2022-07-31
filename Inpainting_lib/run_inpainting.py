@@ -252,6 +252,7 @@ def paint_run(args, name_dir):
             all_side_ids = torch.zeros_like(all_masks.squeeze(), dtype=torch.long)
             print("*******************")
             print(all_pts.shape)
+            all_pts = all_pts.numpy()
             out = {'uv': all_pts[..., :2].astype(np.int16), 
                 'z': all_pts[..., 2:].astype(np.float32), 
                 'rgb': all_rgbas, 
