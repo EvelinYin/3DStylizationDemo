@@ -192,7 +192,7 @@ def paint_run(args, name_dir):
             coord1 = get_coord_grids_pt(h, w, device=device).float()
             
             # intrinsics = torch.from_numpy(sample['int_mtx'])
-            intrinsics = np.array([[max(h, w), 0, w1 // 2],
+            intrinsics = np.array([[max(h, w), 0, w // 2],
                            [0, max(h, w), h // 2],
                            [0, 0, 1]])
             intrinsics = intrinsics.cuda()
