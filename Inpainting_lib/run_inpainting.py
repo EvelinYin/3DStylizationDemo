@@ -254,7 +254,7 @@ def paint_run(args, name_dir):
             print('outpainted height {:d}, width {:d}'.format(ph, pw))
             y = xyz[:, 0] - (ph - h) // 2
             x = xyz[:, 1] - (pw - w) // 2
-            xyz[:, 0], all_pts[:, 1] = x, y
+            xyz[:, 0], xyz[:, 1] = x, y
             xyz[:, -1] *= -1
             
             out = {'uv': xyz[..., :2].astype(np.int16), 
