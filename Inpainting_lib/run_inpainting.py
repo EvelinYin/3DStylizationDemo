@@ -63,31 +63,31 @@ def paint_run(args, name_dir):
 
 
 
-    # load model outside the loop
-    # print(f"Loading edge model at {time.time()}")
-    # depth_edge_model = Inpaint_Edge_Net(init_weights=True)
-    # depth_edge_weight = torch.load(config['depth_edge_model_ckpt'],
-    #                             map_location=torch.device(device))
-    # depth_edge_model.load_state_dict(depth_edge_weight)
-    # depth_edge_model = depth_edge_model.to(device)
-    # depth_edge_model.eval()
+    load model outside the loop
+    print(f"Loading edge model at {time.time()}")
+    depth_edge_model = Inpaint_Edge_Net(init_weights=True)
+    depth_edge_weight = torch.load(config['depth_edge_model_ckpt'],
+                                map_location=torch.device(device))
+    depth_edge_model.load_state_dict(depth_edge_weight)
+    depth_edge_model = depth_edge_model.to(device)
+    depth_edge_model.eval()
 
-    # print(f"Loading depth model at {time.time()}")
-    # depth_feat_model = Inpaint_Depth_Net()
-    # depth_feat_weight = torch.load(config['depth_feat_model_ckpt'],
-    #                             map_location=torch.device(device))
-    # depth_feat_model.load_state_dict(depth_feat_weight, strict=True)
-    # depth_feat_model = depth_feat_model.to(device)
-    # depth_feat_model.eval()
-    # depth_feat_model = depth_feat_model.to(device)
-    # print(f"Loading rgb model at {time.time()}")
-    # rgb_model = Inpaint_Color_Net()
-    # rgb_feat_weight = torch.load(config['rgb_feat_model_ckpt'],
-    #                             map_location=torch.device(device))
-    # rgb_model.load_state_dict(rgb_feat_weight)
-    # rgb_model.eval()
-    # rgb_model = rgb_model.to(device)
-    # graph = None
+    print(f"Loading depth model at {time.time()}")
+    depth_feat_model = Inpaint_Depth_Net()
+    depth_feat_weight = torch.load(config['depth_feat_model_ckpt'],
+                                map_location=torch.device(device))
+    depth_feat_model.load_state_dict(depth_feat_weight, strict=True)
+    depth_feat_model = depth_feat_model.to(device)
+    depth_feat_model.eval()
+    depth_feat_model = depth_feat_model.to(device)
+    print(f"Loading rgb model at {time.time()}")
+    rgb_model = Inpaint_Color_Net()
+    rgb_feat_weight = torch.load(config['rgb_feat_model_ckpt'],
+                                map_location=torch.device(device))
+    rgb_model.load_state_dict(rgb_feat_weight)
+    rgb_model.eval()
+    rgb_model = rgb_model.to(device)
+    graph = None
     
     type_check = "" 
     count_type = 0
@@ -125,31 +125,6 @@ def paint_run(args, name_dir):
             model = None
             torch.cuda.empty_cache()
             print("Start Running 3D_Photo ...")
-            
-            # print(f"Loading edge model at {time.time()}")
-            # depth_edge_model = Inpaint_Edge_Net(init_weights=True)
-            # depth_edge_weight = torch.load(config['depth_edge_model_ckpt'],
-            #                             map_location=torch.device(device))
-            # depth_edge_model.load_state_dict(depth_edge_weight)
-            # depth_edge_model = depth_edge_model.to(device)
-            # depth_edge_model.eval()
-
-            # print(f"Loading depth model at {time.time()}")
-            # depth_feat_model = Inpaint_Depth_Net()
-            # depth_feat_weight = torch.load(config['depth_feat_model_ckpt'],
-            #                             map_location=torch.device(device))
-            # depth_feat_model.load_state_dict(depth_feat_weight, strict=True)
-            # depth_feat_model = depth_feat_model.to(device)
-            # depth_feat_model.eval()
-            # depth_feat_model = depth_feat_model.to(device)
-            # print(f"Loading rgb model at {time.time()}")
-            # rgb_model = Inpaint_Color_Net()
-            # rgb_feat_weight = torch.load(config['rgb_feat_model_ckpt'],
-            #                             map_location=torch.device(device))
-            # rgb_model.load_state_dict(rgb_feat_weight)
-            # rgb_model.eval()
-            # rgb_model = rgb_model.to(device)
-            # graph = None
 
             # write ply
             
@@ -252,6 +227,23 @@ def paint_run(args, name_dir):
             all_side_ids = torch.zeros_like(all_masks.squeeze(), dtype=torch.long)
             print("*******************")
             print(all_pts.shape)
+            print(all_rgbas.type)
+            print(all_rgbas.shape)
+            
+            xyz, rgb, image = write_ldi(image,
+                                    depth,
+                                    sample['int_mtx'],
+                                    config,
+                                    rgb_model,
+                                    depth_edge_model,
+                                    depth_edge_model,
+                                    depth_feat_model)
+            print("+++++++++++++++++++")
+            print(xyz.type)
+            print(xyz.shape)
+            print(rgb.type)
+            print(rgb.shape)
+            
             all_pts = all_pts.cpu().numpy()
             out = {'uv': all_pts[..., :2].astype(np.int16), 
                 'z': all_pts[..., 2:].astype(np.float32), 
