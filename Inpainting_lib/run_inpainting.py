@@ -164,10 +164,7 @@ def paint_run(args, name_dir):
             if model.start_step == 0:
                 raise Exception('no pretrained model found! please check the model path.')
             
-            # img = imageio.imread() / 255.
-            img = image
-            print("[][][][][][][][][]")
-            print(sample['ref_img_fi'])
+            img = imageio.imread(sample['ref_img_fi']) / 255.
             rs_img = resize_img(img, 1)
             # sample['depth_fi']
             # my_depth = imageio.imread(os.path.join(config['depth_folder'], '1.png')) / 65535.
