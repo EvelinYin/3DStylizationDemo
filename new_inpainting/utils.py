@@ -68,6 +68,8 @@ def render_pcd(pts1, pts2, rgbs1, rgbs2, feats1, feats2, mask, side_ids, R=None,
         
         print(">>>>>>>>>>>>")
         print(side_ids.max())
+        print(side_ids.shape)
+        print(side_ids)
 
         if R is None:
             R = torch.eye(3, device=device)
