@@ -276,7 +276,7 @@ def paint_run(args, name_dir):
             #     'fov': 60}
             
             
-           
+            type_check = sample['src_pair_name']
             sio.savemat(os.path.join(config['ldi_folder'], 'ldi_test', '{:s}.mat'.format(type_check)), out, do_compression=True)
             return 0
 
