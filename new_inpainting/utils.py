@@ -75,8 +75,6 @@ def render_pcd(pts1, pts2, rgbs1, rgbs2, feats1, feats2, mask, side_ids, R=None,
             t = torch.zeros(3, device=device)
 
         pts_ = (R.mm(pts.T) + t.unsqueeze(-1)).T
-        print(R)
-        print(t)
         if args.adaptive_pts_radius:
             radius = args.point_radius / min(h, w) * 2.0 * pts[..., -1][None] / \
                      torch.clamp(pts_[..., -1][None], min=1e-6)

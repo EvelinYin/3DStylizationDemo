@@ -250,12 +250,14 @@ def paint_run(args, name_dir):
             all_feats = torch.cat(all_feats)
             all_masks = torch.cat(all_masks)
             all_side_ids = torch.zeros_like(all_masks.squeeze(), dtype=torch.long)
+            sio.savemat(os.path.join(config['ldi_folder'], 'ldi_test', '{:s}.mat'.format(type_check)), all_pts, do_compression=True)
+            return 0
 
-        
+            
             # R = self.tgt_pose[0, :3, :3]
             # t = self.tgt_pose[0, :3, 3]
-            R = torch.eye(3, device=device)
-            t = torch.eye(3, device=device)
+            # R = torch.eye(3, device=device)
+            # t = torch.eye(3, device=device)
             tgt_intrinsic = torch.from_numpy(sample['int_mtx']).float()[None]
             pred_img, direct_rgb_out = render_pcd(all_pts, all_pts,
                                                          all_rgbas, all_rgbas,
