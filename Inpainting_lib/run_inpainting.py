@@ -261,7 +261,7 @@ def paint_run(args, name_dir):
                 'full_h': image.shape[0], 
                 'full_w': image.shape[1], 
                 'fov': 60}
-            sio.savemat(os.path.join(config['ldi_folder'], 'ldi_test', '{:s}.mat'.format(type_check)), all_pts, do_compression=True)
+            sio.savemat(os.path.join(config['ldi_folder'], 'ldi_test', '{:s}.mat'.format(type_check)), out, do_compression=True)
             return 0
 
             
