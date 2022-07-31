@@ -184,7 +184,9 @@ def paint_run(args, name_dir):
             inpainter = Inpainter(args)
             rgba_layers, depth_layers, mask_layers = inpainter.sequential_inpainting(rs_img, rs_depth)
             print("[][][][][][][][][][][]")
-            print(mask_layers)
+            print(mask_layers.shape)
+            print(len(rgba_layers))
+            print(len(mask_layers))
             
             scale_shift = torch.tensor([1., 0.]).float()[None][0]
             rs_depth = apply_scale_shift(rs_depth, scale_shift[0], scale_shift[1])
