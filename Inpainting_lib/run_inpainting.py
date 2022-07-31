@@ -35,8 +35,7 @@ from new_inpainting.utils import (
     process_boundary_mask)
 from new_inpainting.model import SpaceTimeModel
 import torch.nn.functional as F
-from new_inpainting.depth_layering import get_depth_bins
-
+import open3d as o3d
 
 def paint_run(args, name_dir):
     # inpainting config
@@ -243,6 +242,10 @@ def paint_run(args, name_dir):
             print(all_pts.shape)
             print(all_rgbas.min())
             print(all_rgbas.max())
+            
+            pcd = o3d.geometry.PointCloud()
+            pcd.points = o3d.utility.Vector3dVector(all_pts)
+            o3d.io.write_point_cloud("./picture_mesh.ply", pcd)
             
             out = {'uv': all_pts[..., :2].astype(np.int16), 
                 'z': all_pts[..., 2:].astype(np.float32), 
