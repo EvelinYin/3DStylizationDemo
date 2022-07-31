@@ -266,6 +266,13 @@ def paint_run(args, name_dir):
             #     'full_w': image.shape[1], 
             #     'fov': 60}
             
+            ph, pw = image.shape[:2]
+            print('outpainted height {:d}, width {:d}'.format(ph, pw))
+            y = all_pts[:, 0] - (ph - h) // 2
+            x = all_pts[:, 1] - (pw - w) // 2
+            all_pts[:, 0], all_pts[:, 1] = x, y
+            all_pts[:, -1] *= -1
+            
             out = {'uv': all_pts[..., :2].astype(np.int16), 
                 'z': all_pts[..., 2:].astype(np.float32), 
                 'rgb': all_rgbas, 
