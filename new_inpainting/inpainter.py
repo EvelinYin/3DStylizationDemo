@@ -198,7 +198,6 @@ class Inpainter():
         rgba_layers = torch.stack(rgba_layers)
         depth_layers = torch.stack(depth_layers)
         mask_layers = torch.stack(mask_layers)
-        print("[][][][][][][][][][][]")
-        print(mask_layers)
+    
 
         return rgba_layers, depth_layers, mask_layers
