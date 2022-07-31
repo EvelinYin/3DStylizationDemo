@@ -226,7 +226,7 @@ def paint_run(args, name_dir):
             all_masks = torch.cat(all_masks)
             all_side_ids = torch.zeros_like(all_masks.squeeze(), dtype=torch.long)
             all_pts = all_pts.cpu().numpy()
-            all_rgbas = all_rgbas[:, :3]
+            all_rgbas = all_rgbas[:, 1:]
             all_rgbas = all_rgbas.cpu().numpy()
             
             print("*******************")
@@ -235,45 +235,45 @@ def paint_run(args, name_dir):
             
             # input_mesh, xy2depth, image, depth = create_mesh(depth, image, sample['int_mtx'], config)
             # print(image.shape)
-            xyz, rgb, image = write_ldi(image,
-                                    depth,
-                                    sample['int_mtx'],
-                                    config,
-                                    rgb_model,
-                                    depth_edge_model,
-                                    depth_edge_model,
-                                    depth_feat_model)
-            print("+++++++++++++++++++")
-            print(xyz.shape)
-            print(rgb.shape)
-            print(image.shape)
+            # xyz, rgb, image = write_ldi(image,
+            #                         depth,
+            #                         sample['int_mtx'],
+            #                         config,
+            #                         rgb_model,
+            #                         depth_edge_model,
+            #                         depth_edge_model,
+            #                         depth_feat_model)
+            # print("+++++++++++++++++++")
+            # print(xyz.shape)
+            # print(rgb.shape)
+            # print(image.shape)
             
-            h, w = config['original_h'], config['original_w']
-            print('original height {:d}, width {:d}'.format(h, w))
-            ph, pw = image.shape[:2]
-            print('outpainted height {:d}, width {:d}'.format(ph, pw))
-            y = xyz[:, 0] - (ph - h) // 2
-            x = xyz[:, 1] - (pw - w) // 2
-            xyz[:, 0], xyz[:, 1] = x, y
-            xyz[:, -1] *= -1
+            # h, w = config['original_h'], config['original_w']
+            # print('original height {:d}, width {:d}'.format(h, w))
+            # ph, pw = image.shape[:2]
+            # print('outpainted height {:d}, width {:d}'.format(ph, pw))
+            # y = xyz[:, 0] - (ph - h) // 2
+            # x = xyz[:, 1] - (pw - w) // 2
+            # xyz[:, 0], xyz[:, 1] = x, y
+            # xyz[:, -1] *= -1
             
-            out = {'uv': xyz[..., :2].astype(np.int16), 
-                'z': xyz[..., 2:].astype(np.float32), 
-                'rgb': rgb, 
-                'h': h, 
-                'w': w, 
-                'full_h': image.shape[0], 
-                'full_w': image.shape[1], 
-                'fov': 60}
-            
-            # out = {'uv': all_pts[..., :2].astype(np.int16), 
-            #     'z': all_pts[..., 2:].astype(np.float32), 
-            #     'rgb': all_rgbas, 
+            # out = {'uv': xyz[..., :2].astype(np.int16), 
+            #     'z': xyz[..., 2:].astype(np.float32), 
+            #     'rgb': rgb, 
             #     'h': h, 
             #     'w': w, 
             #     'full_h': image.shape[0], 
             #     'full_w': image.shape[1], 
             #     'fov': 60}
+            
+            out = {'uv': all_pts[..., :2].astype(np.int16), 
+                'z': all_pts[..., 2:].astype(np.float32), 
+                'rgb': all_rgbas, 
+                'h': h, 
+                'w': w, 
+                'full_h': image.shape[0], 
+                'full_w': image.shape[1], 
+                'fov': 60}
             
             
             type_check = sample['src_pair_name']
