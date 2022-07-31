@@ -164,7 +164,10 @@ def paint_run(args, name_dir):
             if model.start_step == 0:
                 raise Exception('no pretrained model found! please check the model path.')
             
+            # img = imageio.imread() / 255.
             img = image
+            print("[][][][][][][][][]")
+            print(sample['ref_img_fi'])
             rs_img = resize_img(img, 1)
             # sample['depth_fi']
             # my_depth = imageio.imread(os.path.join(config['depth_folder'], '1.png')) / 65535.
@@ -183,10 +186,7 @@ def paint_run(args, name_dir):
             # kernel = torch.ones(5, 5, device="cuda:{}".format(args.local_rank))
             inpainter = Inpainter(args)
             rgba_layers, depth_layers, mask_layers = inpainter.sequential_inpainting(rs_img, rs_depth)
-            print("[][][][][][][][][][][]")
-            print(mask_layers.shape)
-            print(len(rgba_layers))
-            print(len(mask_layers))
+            
             
             scale_shift = torch.tensor([1., 0.]).float()[None][0]
             rs_depth = apply_scale_shift(rs_depth, scale_shift[0], scale_shift[1])
