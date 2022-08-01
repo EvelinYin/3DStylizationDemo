@@ -60,16 +60,15 @@ def render_pcd(pts1, pts2, rgbs1, rgbs2, feats1, feats2, mask, side_ids, R=None,
         pts = linear_interpolation(pts1, pts2, time)
         rgbs = linear_interpolation(rgbs1, rgbs2, time)
         feats = linear_interpolation(feats1, feats2, time)
+        print(">>>>>>>>>>>>")
+        print(rgbs.type)
+        print(feats.type)
         rgb_feat = torch.cat([rgbs, feats], dim=-1)
        
 
         num_sides = side_ids.max() + 1
         assert num_sides == 1 or num_sides == 2
         
-        print(">>>>>>>>>>>>")
-        print(side_ids.max())
-        print(side_ids.shape)
-        print(side_ids)
 
         if R is None:
             R = torch.eye(3, device=device)
