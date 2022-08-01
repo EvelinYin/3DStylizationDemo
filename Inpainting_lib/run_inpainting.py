@@ -163,17 +163,17 @@ def paint_run(args, name_dir):
                 raise Exception('no pretrained model found! please check the model path.')
             
             # img = imageio.imread(sample['ref_img_fi']) / 255.
-            img = image
-            rs_img = resize_img(img, 1)
+            rs_img = image
+            # rs_img = resize_img(img, 1)
             # sample['depth_fi']
             # my_depth = imageio.imread(os.path.join(config['depth_folder'], '1.png')) / 65535.
             
-            dpt = depth
-            dpt = median_filter(dpt, size=5)
+            rs_depth = depth
+            # dpt = median_filter(dpt, size=5)
             # dpt = 1. / np.maximum(dpt, 1e-2)
             
             
-            rs_depth = resize_img(dpt,1)
+            # rs_depth = resize_img(dpt,1)
             rs_depth = torchvision.transforms.ToTensor()(rs_depth).float()[None]
             rs_img = torchvision.transforms.ToTensor()(rs_img).float()[None]
             # depth_bins = get_depth_bins(depth=rs_depth)
