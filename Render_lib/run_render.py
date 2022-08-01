@@ -78,9 +78,10 @@ def render_run(args):
         # fx+=300
         # fy+=300
         cx, cy = w / 2, h / 2
-        K = torch.Tensor([fov, fx, fy, cx, cy])         # (5,)
         cx -= 800
-        cy +=500
+        # cy -=800
+        K = torch.Tensor([fov, fx, fy, cx, cy])         # (5,)
+        
 
         # camera poses
         out_fov = math.radians(args.fov) if args.fov is not None else fov
