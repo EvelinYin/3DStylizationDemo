@@ -45,7 +45,7 @@ def make_ken_burns(n_frames, x_lim, y_lim, z_lim):
     R = torch.eye(3)
     xs = torch.linspace(x_lim[0], x_lim[1], n_frames)- 0.2
     ys = torch.linspace(y_lim[0], y_lim[1], n_frames)- 0.35
-    zs = torch.linspace(z_lim[0], z_lim[1], n_frames) -0.2
+    zs = torch.linspace(z_lim[0], z_lim[1], n_frames)+0.3
     ts = torch.stack([-xs, -ys, -zs], -1).unsqueeze(-1)
     Ms = torch.cat([R.repeat(n_frames, 1, 1), ts], -1)
     return Ms
