@@ -75,11 +75,14 @@ if __name__ == "__main__":
                         help='camera motion')
     
     parser.add_argument('-x', '--x_lim', type=float, nargs='+', 
-                        default=[-0.02, 0.02], help='left / right bounds')
+                        # default=[-0.02, 0.02], help='left / right bounds')
+                        default=[-0.04, 0.04], help='left / right bounds')
     parser.add_argument('-y', '--y_lim', type=float, nargs='+',
-                        default=[-0.02, 0.02], help='top / bottom bounds')
+                        # default=[-0.02, 0.02], help='top / bottom bounds')
+                        default=[-0.04, 0.04], help='top / bottom bounds')
     parser.add_argument('-z', '--z_lim', type=float, nargs='+',
-                        default=[0, 0.05], help='near / far bounds')
+                        # default=[0, 0.05], help='near / far bounds')
+                        default=[0.09, 0.09], help='near / far bounds')
     
     parser.add_argument('-f', '--n_frames', type=int, 
                         default=90, help='number of frames')
