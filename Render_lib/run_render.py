@@ -57,7 +57,6 @@ def render_run(args):
         # ldi = sio.loadmat(config['ldi_folder'])
         
         fov, h, w = float(ldi['fov']), int(ldi['h']), int(ldi['w'])
-        fov = 100
         rgb = ldi['rgb'].astype(np.float32) / 255
         uv = ldi['uv'].astype(np.float32) + 0.5
         z = ldi['z'].astype(np.float32)
@@ -77,6 +76,7 @@ def render_run(args):
         fov = math.radians(fov)
         fx = fy = 0.5 * h * math.tan((math.pi - fov) / 2)
         cx, cy = w / 2, h / 2
+        cx+=100
         K = torch.Tensor([fov, fx, fy, cx, cy])         # (5,)
 
         # camera poses
