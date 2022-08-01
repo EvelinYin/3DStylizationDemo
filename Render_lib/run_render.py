@@ -78,7 +78,7 @@ def render_run(args):
         # fx+=300
         # fy+=300
         cx, cy = w / 2, h / 2
-        cx -= 500
+        # cx -= 500
         # cy -= 500
         K = torch.Tensor([fov, fx, fy, cx, cy])         # (5,)
         
