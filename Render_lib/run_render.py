@@ -76,7 +76,7 @@ def render_run(args):
         fov = math.radians(fov)
         fx = fy = 0.5 * h * math.tan((math.pi - fov) / 2)
         fx-=300
-        fy+=100000
+        fy+=500000
         cx, cy = w / 2, h / 2
         # cx -= 500
         # cy -= 500
