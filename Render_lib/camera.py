@@ -15,7 +15,7 @@ def make_circle(n_frames, x_lim, y_lim, z_lim):
 
     R = torch.eye(3)
     tics = torch.linspace(-2, 2, n_frames)
-    xs = torch.cos(tics * math.pi) * x_lim - 1.5
+    xs = torch.cos(tics * math.pi) * x_lim - 0.5
     ys = torch.sin(tics * math.pi) * y_lim
     dz = z_lim[1] - z_lim[0]
     zs = (torch.cos(tics * math.pi / 2) + 1) * dz / 2 + z_lim[0]
