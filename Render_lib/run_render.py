@@ -75,9 +75,9 @@ def render_run(args):
         # camera intrinsics
         fov = math.radians(fov)
         fx = fy = 0.5 * h * math.tan((math.pi - fov) / 2)
-        fx-=300
-        fy-=300
-        cx, cy = w / 2, h / 2
+        fx+=300
+        fy+=300
+        cx, cy = w / 2+50, h / 25+50
         K = torch.Tensor([fov, fx, fy, cx, cy])         # (5,)
 
         # camera poses
