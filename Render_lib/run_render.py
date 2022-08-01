@@ -81,7 +81,7 @@ def render_run(args):
         print(cy)
         print(fx)
         print(fy)
-        cx *=-1
+        cx += 5000
         # cy -= 500
         K = torch.Tensor([fov, fx, fy, cx, cy])         # (5,)
         
