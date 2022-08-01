@@ -77,7 +77,7 @@ def render_run(args):
         fx = fy = 0.5 * h * math.tan((math.pi - fov) / 2)
         fx+=300
         fy+=300
-        cx, cy = w / 2 + 500, h / 2
+        cx, cy = w / 2 - 500, h / 2
         K = torch.Tensor([fov, fx, fy, cx, cy])         # (5,)
 
         # camera poses
