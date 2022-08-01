@@ -287,7 +287,8 @@ def paint_run(args, name_dir):
                                                          all_feats, all_feats,
                                                          all_masks, all_side_ids,
                                                          None, T[i], 0, args, h, w, 
-                                                         intrinsics, model, device)
+                                                         intrinsics, 
+                                                         model, device)
                     frame = (255. * pred_img.detach().cpu().squeeze().permute(1, 2, 0).numpy()).astype(np.uint8)
                     # mask out fuzzy image boundaries due to no outpainting
                     img_boundary_mask = (meta['acc'] > 0.5).detach().cpu().squeeze().numpy().astype(np.uint8)
