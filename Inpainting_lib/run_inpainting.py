@@ -310,6 +310,7 @@ def paint_run(args, name_dir):
                 print('space-time videos have been saved in {}.'.format(root))
                 
                 
+                
                 return 0
 
             
