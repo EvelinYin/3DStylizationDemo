@@ -78,8 +78,8 @@ def render_run(args):
         # fx+=300
         # fy+=300
         cx, cy = w / 2, h / 2
-        cx -= 800
-        cy -=500
+        cx -= 500
+        cy -= 500
         K = torch.Tensor([fov, fx, fy, cx, cy])         # (5,)
         
 
@@ -87,6 +87,7 @@ def render_run(args):
         out_fov = math.radians(args.fov) if args.fov is not None else fov
         out_fov-=100
         fovs = torch.Tensor([out_fov] * args.n_frames)
+        fovs+=200
         if args.motion == 'zoom':
             Ms = make_zoom(args.n_frames, args.z_lim)
         elif args.motion == 'dolly_zoom':
