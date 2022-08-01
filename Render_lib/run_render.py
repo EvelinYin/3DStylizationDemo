@@ -73,7 +73,6 @@ def render_run(args):
         z = torch.from_numpy(z)                         # (p,)
 
         # camera intrinsics
-        fov+=50
         fov = math.radians(fov)
         fx = fy = 0.5 * h * math.tan((math.pi - fov) / 2)
         cx, cy = w / 2, h / 2
@@ -84,8 +83,8 @@ def render_run(args):
         print(fy)
         fx+=200
         fy+=200
-        cx -= 1000
-        cy += 1000
+        cx -= 800
+        cy += 800
         
         # cy -= 500
         K = torch.Tensor([fov, fx, fy, cx, cy])         # (5,)
