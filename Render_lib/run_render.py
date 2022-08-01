@@ -82,7 +82,7 @@ def render_run(args):
 
         # camera poses
         out_fov = math.radians(args.fov) if args.fov is not None else fov
-        out_fov+=100
+        out_fov-=100
         fovs = torch.Tensor([out_fov] * args.n_frames)
         if args.motion == 'zoom':
             Ms = make_zoom(args.n_frames, args.z_lim)
