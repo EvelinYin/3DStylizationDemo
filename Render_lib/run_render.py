@@ -138,6 +138,8 @@ def render_run(args):
                 denoise=True
             )
             rgb_list.append(out_dict['data'])
+            print("|||||||||||||||||||||||||||")
+            print(out_dict['data'].shape)
         t1 = time.time()
         print('render time: {:s}'.format(time_str(t1 - t0)))
 
