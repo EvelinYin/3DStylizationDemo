@@ -188,7 +188,8 @@ def paint_run(args, name_dir):
             rs_depth = apply_scale_shift(rs_depth, scale_shift[0], scale_shift[1])
             
             
-            h, w = config['original_h'], config['original_w']
+            # h, w = config['original_h'], config['original_w']
+            h, w = imageio.imread(sample['ref_img_fi']).shape[:2]
             coord1 = get_coord_grids_pt(h, w, device=device).float()
             
             intrinsics = torch.from_numpy(sample['int_mtx'])
@@ -204,7 +205,7 @@ def paint_run(args, name_dir):
             # print(a)
             print(intrinsics)
             
-            intrinsics = torch.from_numpy(intrinsics).float()[None]
+            # intrinsics = torch.from_numpy(intrinsics).float()[None]
             intrinsics = intrinsics.cuda()
             coord1 = coord1.cuda()
             rs_depth = rs_depth.cuda()
