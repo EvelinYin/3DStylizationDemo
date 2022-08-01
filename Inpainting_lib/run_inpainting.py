@@ -248,7 +248,7 @@ def paint_run(args, name_dir):
             all_pts = all_pts.cpu().numpy()
             all_rgbas = all_rgbas[:, :3]
             all_rgbas = all_rgbas.cpu().numpy()
-            all_rgbas = cv2.normalize(all_rgbas, None, alpha = 0, beta = 255, norm_type = cv2.NORM_MINMAX, dtype = cv2.CV_32F)
+            # all_rgbas = cv2.normalize(all_rgbas, None, alpha = 0, beta = 255, norm_type = cv2.NORM_MINMAX, dtype = cv2.CV_32F)
             
             print("=================")
             print(all_pts.shape)
@@ -286,9 +286,7 @@ def paint_run(args, name_dir):
                                                          all_rgbas, all_rgbas,
                                                          all_feats, all_feats,
                                                          all_masks, all_side_ids,
-                                                         None, T[i], 0, args, h, w, 
-                                                         intrinsics, 
-                                                         model, device)
+                                                         None, T[i], 0, args, h, w, intrinsics, model, device)
                     frame = (255. * pred_img.detach().cpu().squeeze().permute(1, 2, 0).numpy()).astype(np.uint8)
                     # mask out fuzzy image boundaries due to no outpainting
                     img_boundary_mask = (meta['acc'] > 0.5).detach().cpu().squeeze().numpy().astype(np.uint8)
