@@ -75,7 +75,7 @@ def render_run(args):
         # camera intrinsics
         fov = math.radians(fov)
         fx = fy = 0.5 * h * math.tan((math.pi - fov) / 2)
-        fx-=500
+        fx-=300
         # fy+=300
         cx, cy = w / 2, h / 2
         # cx -= 500
