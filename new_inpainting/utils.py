@@ -66,7 +66,7 @@ def render_pcd(pts1, pts2, rgbs1, rgbs2, feats1, feats2, mask, side_ids, R=None,
         rgb_feat = torch.cat([rgbs, feats], dim=-1)
        
 
-        num_sides = side_ids.max() + 1
+        num_sides = side_ids.max() + 2
         assert num_sides == 1 or num_sides == 2
         
 
