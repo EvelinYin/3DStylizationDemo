@@ -302,7 +302,8 @@ def paint_run(args, name_dir):
                 
                 # video_out_file = os.path.join(video_out_folder, '{}_{}-{}-{}.mp4'.format(
                 #     video_paths[j], scene_id, frame_id1, frame_id2))
-                video_out_file = os.path.join(root, '{}_{}-{}-{}.mp4'.format(
+
+                video_out_file = os.path.join(root, '{}_{}.mp4'.format(
                     video_paths[j], save_name))
                 imageio.mimwrite(video_out_file, frames, fps=25, quality=8)
 
