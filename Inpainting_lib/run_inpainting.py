@@ -285,7 +285,7 @@ def paint_run(args, name_dir):
             y = all_pts[:, 0] - (ph - h) // 2
             x = all_pts[:, 1] - (pw - w) // 2
             all_pts[:, 0], all_pts[:, 1] = x, y
-            all_pts[:,-1] *= -1
+            # all_pts[:,-1] *= -1
             
             out = {'uv': all_pts[..., :2].astype(np.int16), 
                 'z': all_pts[..., 2:].astype(np.float32), 
