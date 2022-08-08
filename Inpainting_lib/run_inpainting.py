@@ -35,6 +35,7 @@ from new_inpainting.utils import (
     process_boundary_mask)
 from new_inpainting.model import SpaceTimeModel
 import torch.nn.functional as F
+from scipy.spatial import procrustes
 
 def paint_run(args, name_dir):
     # inpainting config
@@ -229,13 +230,10 @@ def paint_run(args, name_dir):
                 alpha_i = rgba_layers[i][:, -1] > 0.5
                 rgba_i = rgba_layers[i]
                 mask_i = mask_layers[i]
-                featmap = featmaps[i][None]
-                featmap = F.interpolate(featmap, size=(h, w), mode='bilinear', align_corners=True)
                 pts1_i = unproject_pts_pt(intrinsics, coord1.reshape(-1, 2), depth_layers[i].flatten())
                 pts1_i = pts1_i.reshape(1, h, w, 3)
                 all_pts.append(pts1_i[alpha_i])
                 all_rgbas.append(rgba_i.permute(0, 2, 3, 1)[alpha_i])
-                all_feats.append(featmap.permute(0, 2, 3, 1)[alpha_i])
                 all_masks.append(mask_i.permute(0, 2, 3, 1)[alpha_i])
 
             all_pts = torch.cat(all_pts)
@@ -254,9 +252,31 @@ def paint_run(args, name_dir):
             all_rgbas = cv2.normalize(all_rgbas, None, alpha = 0, beta = 255, norm_type = cv2.NORM_MINMAX, dtype = cv2.CV_32F)
             
             print("=================")
-            print(all_pts.shape)
-            print(all_rgbas.min())
-            print(all_rgbas.max())
+            # print(all_pts.shape)
+            # print(all_rgbas.min())
+            # print(all_rgbas.max())
+            
+            print(f"Writing LDI (and basically doing everything) at {time.time()}")
+            xyz, rgb, image = write_ldi(image,
+                                    depth,
+                                    sample['int_mtx'],
+                                    config,
+                                    rgb_model,
+                                    depth_edge_model,
+                                    depth_edge_model,
+                                    depth_feat_model)
+
+            h, w = config['original_h'], config['original_w']
+            print('original height {:d}, width {:d}'.format(h, w))
+            ph, pw = image.shape[:2]
+            print('outpainted height {:d}, width {:d}'.format(ph, pw))
+            y = xyz[:, 0] - (ph - h) // 2
+            x = xyz[:, 1] - (pw - w) // 2
+            xyz[:, 0], xyz[:, 1] = x, y
+            xyz[:, -1] *= -1
+            
+            mtx1, mtx2, disparity = procrustes(all_pts, xyz)
+            print(round(disparity))
             
              
             out = {'uv': all_pts[..., :2].astype(np.int16), 
