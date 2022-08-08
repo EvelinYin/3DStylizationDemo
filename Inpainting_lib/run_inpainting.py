@@ -256,24 +256,24 @@ def paint_run(args, name_dir):
             # print(all_rgbas.min())
             # print(all_rgbas.max())
             
-            # print(f"Writing LDI (and basically doing everything) at {time.time()}")
-            # xyz, rgb, image = write_ldi(image,
-            #                         depth,
-            #                         sample['int_mtx'],
-            #                         config,
-            #                         rgb_model,
-            #                         depth_edge_model,
-            #                         depth_edge_model,
-            #                         depth_feat_model)
+            print(f"Writing LDI (and basically doing everything) at {time.time()}")
+            xyz, rgb, image = write_ldi(image,
+                                    depth,
+                                    sample['int_mtx'],
+                                    config,
+                                    rgb_model,
+                                    depth_edge_model,
+                                    depth_edge_model,
+                                    depth_feat_model)
 
-            # h, w = config['original_h'], config['original_w']
-            # print('original height {:d}, width {:d}'.format(h, w))
-            # ph, pw = image.shape[:2]
-            # print('outpainted height {:d}, width {:d}'.format(ph, pw))
-            # y = xyz[:, 0] - (ph - h) // 2
-            # x = xyz[:, 1] - (pw - w) // 2
-            # xyz[:, 0], xyz[:, 1] = x, y
-            # xyz[:, -1] *= -1
+            h, w = config['original_h'], config['original_w']
+            print('original height {:d}, width {:d}'.format(h, w))
+            ph, pw = image.shape[:2]
+            print('outpainted height {:d}, width {:d}'.format(ph, pw))
+            y = xyz[:, 0] - (ph - h) // 2
+            x = xyz[:, 1] - (pw - w) // 2
+            xyz[:, 0], xyz[:, 1] = x, y
+            xyz[:, -1] *= -1
             
             xyz = np.reshape(xyz, (1216709, 3))
             mtx1, mtx2, disparity = procrustes(all_pts, xyz)
