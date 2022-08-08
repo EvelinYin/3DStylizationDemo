@@ -142,9 +142,11 @@ def render_run(args):
             # print(out_dict['data'].shape)
         t1 = time.time()
         print('render time: {:s}'.format(time_str(t1 - t0)))
+        print(rgbs.shape)
 
         rgbs = torch.stack(rgb_list, 1)[0]              # (v, 3, h, w)
         rgbs = rgbs.permute(0, 2, 3, 1)                 # (v, h, w, 3)
+        print(rgbs.shape)
         rgbs = np.clip(rgbs.cpu().numpy(), 0, 1)
         rgbs = (rgbs * 255).astype(np.uint8)
 
