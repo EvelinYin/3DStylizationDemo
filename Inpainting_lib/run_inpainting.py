@@ -214,7 +214,7 @@ def paint_run(args, name_dir):
             rs_depth = rs_depth.cuda()
             
             # pts1 = unproject_pts_pt(intrinsics, coord1.reshape(-1, 2), rs_depth.flatten())
-            featmaps = feature_extraction(args, rgba_layers, mask_layers, depth_layers, model)
+            
             depth_layers = apply_scale_shift(depth_layers, scale_shift[0], scale_shift[1])
             
             
@@ -275,8 +275,9 @@ def paint_run(args, name_dir):
             # xyz[:, 0], xyz[:, 1] = x, y
             # xyz[:, -1] *= -1
             
-            # mtx1, mtx2, disparity = procrustes(all_pts, xyz)
-            # print(round(disparity))
+            xyz = np.reshape(xyz, (1216709, 3))
+            mtx1, mtx2, disparity = procrustes(all_pts, xyz)
+            print(round(disparity))
             
             
             # h, w = config['original_h'], config['original_w']
