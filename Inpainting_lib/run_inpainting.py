@@ -255,29 +255,38 @@ def paint_run(args, name_dir):
             # print(all_rgbas.min())
             # print(all_rgbas.max())
             
-            print(f"Writing LDI (and basically doing everything) at {time.time()}")
-            xyz, rgb, image = write_ldi(image,
-                                    depth,
-                                    sample['int_mtx'],
-                                    config,
-                                    rgb_model,
-                                    depth_edge_model,
-                                    depth_edge_model,
-                                    depth_feat_model)
+            # print(f"Writing LDI (and basically doing everything) at {time.time()}")
+            # xyz, rgb, image = write_ldi(image,
+            #                         depth,
+            #                         sample['int_mtx'],
+            #                         config,
+            #                         rgb_model,
+            #                         depth_edge_model,
+            #                         depth_edge_model,
+            #                         depth_feat_model)
 
+            # h, w = config['original_h'], config['original_w']
+            # print('original height {:d}, width {:d}'.format(h, w))
+            # ph, pw = image.shape[:2]
+            # print('outpainted height {:d}, width {:d}'.format(ph, pw))
+            # y = xyz[:, 0] - (ph - h) // 2
+            # x = xyz[:, 1] - (pw - w) // 2
+            # xyz[:, 0], xyz[:, 1] = x, y
+            # xyz[:, -1] *= -1
+            
+            # mtx1, mtx2, disparity = procrustes(all_pts, xyz)
+            # print(round(disparity))
+            
+            
             h, w = config['original_h'], config['original_w']
             print('original height {:d}, width {:d}'.format(h, w))
             ph, pw = image.shape[:2]
             print('outpainted height {:d}, width {:d}'.format(ph, pw))
-            y = xyz[:, 0] - (ph - h) // 2
-            x = xyz[:, 1] - (pw - w) // 2
-            xyz[:, 0], xyz[:, 1] = x, y
-            xyz[:, -1] *= -1
+            y = all_pts[:, 0] - (ph - h) // 2
+            x = all_pts[:, 1] - (pw - w) // 2
+            all_pts[:, 0], all_pts[:, 1] = x, y
+            all_pts[:,-1] *= -1
             
-            mtx1, mtx2, disparity = procrustes(all_pts, xyz)
-            print(round(disparity))
-            
-             
             out = {'uv': all_pts[..., :2].astype(np.int16), 
                 'z': all_pts[..., 2:].astype(np.float32), 
                 'rgb': all_rgbas, 
