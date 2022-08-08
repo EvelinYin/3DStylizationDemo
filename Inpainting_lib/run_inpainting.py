@@ -185,17 +185,17 @@ def paint_run(args, name_dir):
             device = "cuda:{}".format(args.local_rank)
             # kernel = torch.ones(5, 5, device="cuda:{}".format(args.local_rank))
             inpainter = Inpainter(args)
+            rs_depth = apply_scale_shift(rs_depth, scale_shift[0], scale_shift[1])
             rgba_layers, depth_layers, mask_layers = inpainter.sequential_inpainting(rs_img, rs_depth)
             
             
             scale_shift = torch.tensor([1., 0.]).float()[None][0]
-            rs_depth = apply_scale_shift(rs_depth, scale_shift[0], scale_shift[1])
+            
             
             
             h, w = config['original_h'], config['original_w']
             coord1 = get_coord_grids_pt(h, w, device=device).float()
-            print("[][][][][][][][][][][][]")
-            print(coord1.shape)
+            
             
             intrinsics = torch.from_numpy(sample['int_mtx'])
             # intrinsics = np.array([[max(h, w), 0, w // 2],
@@ -221,6 +221,7 @@ def paint_run(args, name_dir):
             
             
             num_layers = len(rgba_layers)
+
             all_pts = []
             all_rgbas = []
             all_feats = []
@@ -242,6 +243,8 @@ def paint_run(args, name_dir):
             all_pts = torch.cat(all_pts)
             all_rgbas = torch.cat(all_rgbas)
             all_masks = torch.cat(all_masks)
+            print("[][][][][][][][][][][][]")
+            print(coord1)
             
   
             
