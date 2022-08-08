@@ -196,6 +196,8 @@ def paint_run(args, name_dir):
             
             h, w = config['original_h'], config['original_w']
             coord1 = get_coord_grids_pt(h, w, device=device).float()
+            print("[][][][][][][][][][][][]")
+            print(coord1)
             
             
             intrinsics = torch.from_numpy(sample['int_mtx'])
@@ -244,8 +246,7 @@ def paint_run(args, name_dir):
             all_pts = torch.cat(all_pts)
             all_rgbas = torch.cat(all_rgbas)
             all_masks = torch.cat(all_masks)
-            print("[][][][][][][][][][][][]")
-            print(coord1)
+            
             
   
             
