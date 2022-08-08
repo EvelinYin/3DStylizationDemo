@@ -126,7 +126,6 @@ def render_run(args):
         t0 = time.time()
         xyz = unprojector(uv, z, K)
         rgb_list = []
-        print(args.n_frames)
         for i in range(args.n_frames):
             new_xyz = view_transformer(xyz, Ms[:, i])
             out_dict = renderer(
@@ -140,7 +139,7 @@ def render_run(args):
             )
             rgb_list.append(out_dict['data'])
             print("|||||||||||||||||||||||||||")
-            print(out_dict['data'][0])
+            print(out_dict['data'].shape)
         t1 = time.time()
         print('render time: {:s}'.format(time_str(t1 - t0)))
 
