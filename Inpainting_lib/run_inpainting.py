@@ -253,8 +253,9 @@ def paint_run(args, name_dir):
             
             print("=================")
             print(all_pts.shape)
-            # print(all_rgbas.min())
-            # print(all_rgbas.max())
+            print(all_pts[:, 0].max())
+            print(all_pts[:, 0].max())
+            
             
             print(f"Writing LDI (and basically doing everything) at {time.time()}")
             xyz, rgb, image = write_ldi(image,
@@ -275,9 +276,12 @@ def paint_run(args, name_dir):
             xyz[:, 0], xyz[:, 1] = x, y
             xyz[:, -1] *= -1
             
-            xyz = np.reshape(xyz, (1216709, 3))
-            mtx1, mtx2, disparity = procrustes(all_pts, xyz)
-            print(round(disparity))
+            print("=====================")
+            print(xyz[:,0].max())
+            print(xyz[:,1].max())
+
+            # mtx1, mtx2, disparity = procrustes(all_pts, xyz)
+            # print(round(disparity))
             
             
             # h, w = config['original_h'], config['original_w']
