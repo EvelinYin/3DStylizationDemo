@@ -145,9 +145,7 @@ def render_run(args):
         # print(rgb_list.shape)
 
         rgbs = torch.stack(rgb_list, 1)[0]              # (v, 3, h, w)
-        print(rgbs.shape)
         rgbs = rgbs.permute(0, 2, 3, 1)                 # (v, h, w, 3)
-        print(rgbs.shape)
         rgbs = np.clip(rgbs.cpu().numpy(), 0, 1)
         rgbs = (rgbs * 255).astype(np.uint8)
 
