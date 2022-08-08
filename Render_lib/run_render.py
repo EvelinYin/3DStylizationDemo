@@ -142,7 +142,7 @@ def render_run(args):
             # print(out_dict['data'].shape)
         t1 = time.time()
         print('render time: {:s}'.format(time_str(t1 - t0)))
-        print(rgb_list.shape)
+        # print(rgb_list.shape)
 
         rgbs = torch.stack(rgb_list, 1)[0]              # (v, 3, h, w)
         print(rgbs.shape)
