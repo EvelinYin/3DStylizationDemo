@@ -36,6 +36,7 @@ from new_inpainting.utils import (
 from new_inpainting.model import SpaceTimeModel
 import torch.nn.functional as F
 from scipy.spatial import procrustes
+import struct
 
 def paint_run(args, name_dir):
     # inpainting config
@@ -287,6 +288,27 @@ def paint_run(args, name_dir):
             # all_pts[:, 0], all_pts[:, 1] = x, y
             all_pts[:,-1] *= -1
             
+             # Write header of .ply file
+            filename = mesh_fi
+            fid = open(filename,'wb')
+            fid.write(bytes('ply\n', 'utf-8'))
+            fid.write(bytes('format binary_little_endian 1.0\n', 'utf-8'))
+            fid.write(bytes('element vertex %d\n'%all_pts.shape[0], 'utf-8'))
+            fid.write(bytes('property float x\n', 'utf-8'))
+            fid.write(bytes('property float y\n', 'utf-8'))
+            fid.write(bytes('property float z\n', 'utf-8'))
+            fid.write(bytes('property uchar red\n', 'utf-8'))
+            fid.write(bytes('property uchar green\n', 'utf-8'))
+            fid.write(bytes('property uchar blue\n', 'utf-8'))
+            fid.write(bytes('end_header\n', 'utf-8'))
+
+            # Write 3D points to .ply file
+            for i in range(all_pts.shape[0]):
+                fid.write(bytearray(struct.pack("fffccc",all_pts[i,0],all_pts[i,1],all_pts[i,2],
+                                                all_rgbas[i,0].tostring(),all_rgbas[i,1].tostring(),
+                                                all_rgbas[i,2].tostring())))
+            fid.close()
+                    
             out = {'uv': all_pts[..., :2].astype(np.int16), 
                 'z': all_pts[..., 2:].astype(np.float32), 
                 'rgb': all_rgbas, 
