@@ -238,7 +238,6 @@ def paint_run(args, name_dir):
 
             all_pts = torch.cat(all_pts)
             all_rgbas = torch.cat(all_rgbas)
-            all_feats = torch.cat(all_feats)
             all_masks = torch.cat(all_masks)
             
   
