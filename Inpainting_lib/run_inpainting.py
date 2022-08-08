@@ -194,6 +194,8 @@ def paint_run(args, name_dir):
             
             h, w = config['original_h'], config['original_w']
             coord1 = get_coord_grids_pt(h, w, device=device).float()
+            print("[][][][][][][][][][][][]")
+            print(coord1.shape)
             
             intrinsics = torch.from_numpy(sample['int_mtx'])
             # intrinsics = np.array([[max(h, w), 0, w // 2],
