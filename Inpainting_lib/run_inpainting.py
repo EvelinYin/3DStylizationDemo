@@ -185,11 +185,12 @@ def paint_run(args, name_dir):
             device = "cuda:{}".format(args.local_rank)
             # kernel = torch.ones(5, 5, device="cuda:{}".format(args.local_rank))
             inpainter = Inpainter(args)
+            scale_shift = torch.tensor([1., 0.]).float()[None][0]
             rs_depth = apply_scale_shift(rs_depth, scale_shift[0], scale_shift[1])
             rgba_layers, depth_layers, mask_layers = inpainter.sequential_inpainting(rs_img, rs_depth)
             
             
-            scale_shift = torch.tensor([1., 0.]).float()[None][0]
+           
             
             
             
