@@ -302,13 +302,13 @@ def paint_run(args, name_dir):
             fid.write(bytes('property uchar blue\n', 'utf-8'))
             fid.write(bytes('end_header\n', 'utf-8'))
             
-            rgbass = bytes(all_rgbas, "utf-8")
+            
 
             # Write 3D points to .ply file
             for i in range(all_pts.shape[0]):
                 fid.write(bytearray(struct.pack("fffccc",all_pts[i,0],all_pts[i,1],all_pts[i,2],
-                                                rgbass[i,0].tostring(),rgbass[i,1].tostring(),
-                                                rgbass[i,2].tostring())))
+                                                str(all_rgbas[i,0]),str(all_rgbas[i,1]),
+                                                str(all_rgbas[i,2]))))
             fid.close()
                     
             out = {'uv': all_pts[..., :2].astype(np.int16), 
