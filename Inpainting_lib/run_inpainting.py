@@ -300,7 +300,7 @@ def paint_run(args, name_dir):
             # all_pts[:, 0], all_pts[:, 1] = x, y
             # all_pts[:,-1] *= -1
             
-            coordinates = coord1.reshape(-1, 2).cpu()
+            coordinates = coord1.reshape(-1, 2).cpu().numpy()
            
             
             out = {'uv': coordinates[..., :2].astype(np.int16), 
