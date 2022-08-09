@@ -215,6 +215,8 @@ def unproject_pts_pt(intrinsics, coords, depth):
     print("/////????>>>>>><<<<<<<<<<")
     print(torch.inverse(intrinsics).mm(coords.T).shape)
     coords = coords.T * depth.reshape(1, -1)
+    print(coords.shape)
+    print(";;;;;;;;;;;")
     return coords.T   # [n, 3]
 
 
