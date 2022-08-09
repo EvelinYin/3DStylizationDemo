@@ -241,7 +241,7 @@ def paint_run(args, name_dir):
                 mask_i = mask_layers[i]
                 pts1_i = unproject_pts_pt(intrinsics, coord1.reshape(-1, 2), depth_layers[i].flatten())
                 pts1_i = pts1_i.reshape(1, h, w, 3)
-                all_depth.append(depth_layers[i])
+                all_depth.append(depth_layers[i].cpu())
                 print(pts1_i[alpha_i].shape)
                 print(pts1_i.shape)
                 print(pts1_i[alpha_i])
