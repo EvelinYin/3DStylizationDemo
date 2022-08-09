@@ -233,6 +233,7 @@ def paint_run(args, name_dir):
             all_rgbas = []
             all_feats = []
             all_masks = []
+            all_depth = []
             print("?????!!!!!!")
             for i in range(num_layers):
                 alpha_i = rgba_layers[i][:, -1] > 0.5
@@ -240,6 +241,7 @@ def paint_run(args, name_dir):
                 mask_i = mask_layers[i]
                 pts1_i = unproject_pts_pt(intrinsics, coord1.reshape(-1, 2), depth_layers[i].flatten())
                 pts1_i = pts1_i.reshape(1, h, w, 3)
+                all_depth.append(depth_layers[i])
                 print(pts1_i[alpha_i].shape)
                 print(pts1_i.shape)
                 print(pts1_i[alpha_i])
@@ -308,8 +310,8 @@ def paint_run(args, name_dir):
             print(coordinates.shape)
            
             
-            out = {'uv': all_pts[..., :2].astype(np.int16), 
-                'z': all_pts[..., 2:].astype(np.float32), 
+            out = {'uv': coordinates[..., :2].astype(np.int16), 
+                'z': all_depth.astype(np.float32), 
                 'rgb': all_rgbas, 
                 'h': h, 
                 'w': w, 
