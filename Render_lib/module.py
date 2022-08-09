@@ -32,7 +32,7 @@ class Unprojector(nn.Module):
         if z.dim() == 3:
             z = z[..., 0]
         print("()()()()()()()()()()()()()")
-        print((uv[..., 0] - cx).shape)
+        print((uv[..., 0] - cx)*z.shape)
         print(z.shape)
         x = (uv[..., 0] - cx) * z / fx
         y = (uv[..., 1] - cy) * z / fy
