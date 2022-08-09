@@ -124,9 +124,9 @@ def render_run(args):
         
         # re-project and render
         t0 = time.time()
-        # xyz = unprojector(uv, z, K)
-        xyz = ldi['xyz'].astype(np.float32)
-        xyz = torch.tensor(xyz).cuda()
+        xyz = unprojector(uv, z, K)
+        # xyz = ldi['xyz'].astype(np.float32)
+        # xyz = torch.tensor(xyz).cuda()
         rgb_list = []
         for i in range(args.n_frames):
             new_xyz = view_transformer(xyz, Ms[:, i])
