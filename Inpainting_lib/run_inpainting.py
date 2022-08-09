@@ -259,6 +259,7 @@ def paint_run(args, name_dir):
             all_side_ids = torch.zeros_like(all_masks.squeeze(), dtype=torch.long)
             
             # print(all_side_ids.shape)
+            all_depth = all_depth.cpu().numpy()
             all_pts = all_pts.cpu().numpy()
             all_rgbas = all_rgbas[:, :3]
             all_rgbas = all_rgbas.cpu().numpy()
