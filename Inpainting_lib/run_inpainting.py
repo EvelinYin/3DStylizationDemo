@@ -267,6 +267,7 @@ def paint_run(args, name_dir):
             print("=================")
             print(all_pts.shape)
             print(all_pts[:, 0].max())
+            print(all_rgbas.shape)
            
             
             
@@ -307,10 +308,10 @@ def paint_run(args, name_dir):
             # all_pts[:,-1] *= -1
             
             coordinates = coord1.reshape(-1, 2).cpu().numpy()
-            print(coordinates.shape)
+            print(coord1.shape)
            
             
-            out = {'uv': coordinates[..., :2].astype(np.int16), 
+            out = {'uv': coord1[..., :2].astype(np.int16), 
                 'z': depth.astype(np.float32), 
                 'rgb': all_rgbas, 
                 'h': h, 
