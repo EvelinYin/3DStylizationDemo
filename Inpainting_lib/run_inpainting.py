@@ -308,14 +308,15 @@ def paint_run(args, name_dir):
             print(coordinates.shape)
            
             
-            out = {'uv': coordinates[..., :2].astype(np.int16), 
+            out = {'uv': all_pts[..., :2].astype(np.int16), 
                 'z': all_pts[..., 2:].astype(np.float32), 
                 'rgb': all_rgbas, 
                 'h': h, 
                 'w': w, 
                 'full_h': image.shape[0], 
                 'full_w': image.shape[1], 
-                'fov': 60}
+                'fov': 60,
+                'xyz':all_pts}
             
             type_check = sample['src_pair_name']
             print(type_check)

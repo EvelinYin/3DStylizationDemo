@@ -124,7 +124,8 @@ def render_run(args):
         
         # re-project and render
         t0 = time.time()
-        xyz = unprojector(uv, z, K)
+        # xyz = unprojector(uv, z, K)
+        xyz = ldi['xyz'].astype(np.float32)
         rgb_list = []
         for i in range(args.n_frames):
             new_xyz = view_transformer(xyz, Ms[:, i])
