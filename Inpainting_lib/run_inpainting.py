@@ -233,7 +233,7 @@ def paint_run(args, name_dir):
             all_rgbas = []
             all_feats = []
             all_masks = []
-            all_depth = []
+            
             print("?????!!!!!!")
             for i in range(num_layers):
                 alpha_i = rgba_layers[i][:, -1] > 0.5
@@ -241,7 +241,6 @@ def paint_run(args, name_dir):
                 mask_i = mask_layers[i]
                 pts1_i = unproject_pts_pt(intrinsics, coord1.reshape(-1, 2), depth_layers[i].flatten())
                 pts1_i = pts1_i.reshape(1, h, w, 3)
-                all_depth.append(depth_layers[i].cpu().flatten())
                 print(pts1_i[alpha_i].shape)
                 print(pts1_i.shape)
                 print(pts1_i[alpha_i])
@@ -259,7 +258,7 @@ def paint_run(args, name_dir):
             all_side_ids = torch.zeros_like(all_masks.squeeze(), dtype=torch.long)
             
             # print(all_side_ids.shape)
-            all_depth = np.array(all_depth)
+            
             all_pts = all_pts.cpu().numpy()
             all_rgbas = all_rgbas[:, :3]
             all_rgbas = all_rgbas.cpu().numpy()
@@ -312,14 +311,13 @@ def paint_run(args, name_dir):
            
             
             out = {'uv': coordinates[..., :2].astype(np.int16), 
-                'z': all_depth.astype(np.float32), 
+                'z': depth.astype(np.float32), 
                 'rgb': all_rgbas, 
                 'h': h, 
                 'w': w, 
                 'full_h': image.shape[0], 
                 'full_w': image.shape[1], 
-                'fov': 60,
-                'xyz':all_pts.astype(np.float32)}
+                'fov': 60}
             
             type_check = sample['src_pair_name']
             print(type_check)
