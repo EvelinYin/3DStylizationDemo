@@ -32,8 +32,8 @@ class Unprojector(nn.Module):
         if z.dim() == 3:
             z = z[..., 0]
         print("()()()()()()()()()()()()()")
-        print(uv[..., 0].shape)
-        print(cx.shape)
+        print(uv[..., 0] - cx.shape)
+        print(z.shape)
         x = (uv[..., 0] - cx) * z / fx
         y = (uv[..., 1] - cy) * z / fy
         xyz = torch.stack([x, y, z], -1)                # (bs, p, 3)
