@@ -316,7 +316,7 @@ def paint_run(args, name_dir):
                 'full_h': image.shape[0], 
                 'full_w': image.shape[1], 
                 'fov': 60,
-                'xyz':all_pts}
+                'xyz':all_pts.astype(np.float32)}
             
             type_check = sample['src_pair_name']
             print(type_check)
