@@ -233,8 +233,7 @@ def paint_run(args, name_dir):
             all_rgbas = []
             all_feats = []
             all_masks = []
-            
-            print("?????!!!!!!")
+
             for i in range(num_layers):
                 alpha_i = rgba_layers[i][:, -1] > 0.5
                 rgba_i = rgba_layers[i]
@@ -308,6 +307,7 @@ def paint_run(args, name_dir):
             # all_pts[:,-1] *= -1
             
             coordinates = coord1.reshape(-1, 2).cpu().numpy()
+            coordinates = coord1.cpu().numpy()
             print(coord1.shape)
            
             
