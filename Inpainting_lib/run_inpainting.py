@@ -308,10 +308,10 @@ def paint_run(args, name_dir):
             
             coordinates = coord1.reshape(-1, 2).cpu().numpy()
             coordinates = coord1.cpu().numpy()
-            print(coord1.shape)
+            print(coordinates.shape)
            
             
-            out = {'uv': coord1[..., :2].astype(np.int16), 
+            out = {'uv': coordinates[..., :2].astype(np.int16), 
                 'z': depth.astype(np.float32), 
                 'rgb': all_rgbas, 
                 'h': h, 
