@@ -223,7 +223,7 @@ def paint_run(args, name_dir):
             depth_layers = apply_scale_shift(depth_layers, scale_shift[0], scale_shift[1])
             print("*******************")
             print(depth_layers.shape)
-            print(rgb_layers.shape)
+            print(rgba_layers.shape)
             
             num_layers = len(rgba_layers)
 
