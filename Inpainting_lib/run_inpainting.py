@@ -245,8 +245,6 @@ def paint_run(args, name_dir):
                 pts1_i = unproject_pts_pt(intrinsics, coord1.reshape(-1, 2), depth_layers[i].flatten())
                 pts1_i = pts1_i.reshape(1, h, w, 3)
                 all_pts.append(pts1_i[alpha_i])
-                print("-------------------______")
-                print(pts1_i.shape)
                 all_rgbas.append(rgba_i.permute(0, 2, 3, 1)[alpha_i])
                 all_masks.append(mask_i.permute(0, 2, 3, 1)[alpha_i])
                 
@@ -331,7 +329,7 @@ def paint_run(args, name_dir):
             coordinates = get_coord_grids_pt(h, w, device=device).float()
             print(coordinates.shape)
             print(all_depth.shape)
-           
+            print(num_layers)
             
             out = {'uv': coordinates[..., :2].astype(np.int16), 
                 'z': all_depth.astype(np.float32), 
