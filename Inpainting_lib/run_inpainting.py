@@ -270,6 +270,7 @@ def paint_run(args, name_dir):
             all_rgbas = torch.cat(all_rgbas)
             all_masks = torch.cat(all_masks)
             all_depth = torch.cat(all_depth)
+            all_coord = torch.cat(all_coord)
             
             
   
@@ -340,7 +341,7 @@ def paint_run(args, name_dir):
             print(all_depth.shape)
             print(num_layers)
             
-            out = {'uv': coordinates[..., :2].astype(np.int16), 
+            out = {'uv': all_coord[..., :2].astype(np.int16), 
                 'z': all_depth.astype(np.float32), 
                 'rgb': all_rgbas, 
                 'h': h, 
