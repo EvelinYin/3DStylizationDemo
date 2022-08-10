@@ -245,6 +245,8 @@ def paint_run(args, name_dir):
                 pts1_i = unproject_pts_pt(intrinsics, coord1.reshape(-1, 2), depth_layers[i].flatten())
                 pts1_i = pts1_i.reshape(1, h, w, 3)
                 all_pts.append(pts1_i[alpha_i])
+                print("-------------------______")
+                print(pts1_i.shape)
                 all_rgbas.append(rgba_i.permute(0, 2, 3, 1)[alpha_i])
                 all_masks.append(mask_i.permute(0, 2, 3, 1)[alpha_i])
                 
@@ -256,6 +258,7 @@ def paint_run(args, name_dir):
                 
 
             print(all_depth[0].shape)
+            print(all_pts[0].shape)
             all_pts = torch.cat(all_pts)
             all_rgbas = torch.cat(all_rgbas)
             all_masks = torch.cat(all_masks)
