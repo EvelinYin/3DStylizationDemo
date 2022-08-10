@@ -239,9 +239,13 @@ def paint_run(args, name_dir):
             all_depth = []
             
             all_coord = []
+            
+            coord = []
+            coord.append(coord1)
+            coord = torch.stack(coord)
 
             for i in range(num_layers):
-                coord = []
+                
                 alpha_i = rgba_layers[i][:, -1] > 0.5
                 rgba_i = rgba_layers[i]
                 mask_i = mask_layers[i]
@@ -250,15 +254,12 @@ def paint_run(args, name_dir):
                 all_pts.append(pts1_i[alpha_i])
                 all_rgbas.append(rgba_i.permute(0, 2, 3, 1)[alpha_i])
                 all_masks.append(mask_i.permute(0, 2, 3, 1)[alpha_i])
-                
                 all_depth.append(depth_layers[i].permute(0, 2, 3, 1)[alpha_i])
                 print("/////////////////")
                 print(depth_layers[i].permute(0, 2, 3, 1)[alpha_i].shape)
                 print(rgba_i.permute(0, 2, 3, 1).shape)
-                coord.append(coord1)
-                coord = torch.stack(coord)
-                print(coord[alpha_i].shape)
-                all_coord.append(coord)
+                # print(coord[alpha_i].shape)
+                all_coord.append(coord[alpha_i])
 
                 
             print("$$$$$$$$$$$$$$")
