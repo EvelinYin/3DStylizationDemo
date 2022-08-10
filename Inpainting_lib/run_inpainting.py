@@ -320,7 +320,7 @@ def paint_run(args, name_dir):
             coordinates = coordinates[:,:,0]
             coordinates = np.reshape(coordinates, (-1, 3))
             print(coordinates.shape)
-            print(depth.shape)
+            print(all_depth.shape)
            
             
             out = {'uv': coordinates[..., :2].astype(np.int16), 
