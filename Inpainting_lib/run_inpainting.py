@@ -255,6 +255,7 @@ def paint_run(args, name_dir):
                 # print((homogenize_pt(coord1.reshape(-1, 2)).T*depth_layers[i].flatten().reshape(1, -1)).T)
                 
 
+            print(all_depth.shape)
             all_pts = torch.cat(all_pts)
             all_rgbas = torch.cat(all_rgbas)
             all_masks = torch.cat(all_masks)
@@ -273,7 +274,6 @@ def paint_run(args, name_dir):
             all_rgbas = cv2.normalize(all_rgbas, None, alpha = 0, beta = 255, norm_type = cv2.NORM_MINMAX, dtype = cv2.CV_32F)
             
             all_depth = all_depth.cpu().numpy()
-            print(all_depth)
             print("=================")
             print(all_pts.shape)
             print(all_pts[:, 0].max())
