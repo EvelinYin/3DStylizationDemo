@@ -252,6 +252,7 @@ def paint_run(args, name_dir):
                 print("/////////////////")
                 print(depth_layers[i].permute(0, 2, 3, 1)[alpha_i].shape)
                 print(rgba_i.permute(0, 2, 3, 1).shape)
+                print(torch.tensor(coord1).shape)
                 print(coord1.shape)
                 print("......")
                 print(coord1[alpha_i])
