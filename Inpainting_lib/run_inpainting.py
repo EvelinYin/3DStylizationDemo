@@ -233,6 +233,8 @@ def paint_run(args, name_dir):
             all_rgbas = []
             all_feats = []
             all_masks = []
+            
+            all_depth = []
 
             for i in range(num_layers):
                 alpha_i = rgba_layers[i][:, -1] > 0.5
@@ -246,6 +248,10 @@ def paint_run(args, name_dir):
                 all_pts.append(pts1_i[alpha_i])
                 all_rgbas.append(rgba_i.permute(0, 2, 3, 1)[alpha_i])
                 all_masks.append(mask_i.permute(0, 2, 3, 1)[alpha_i])
+                
+                all_depth.append(depth_layers[i].flatten())
+                print("\\\\\\\\\\\")
+                print(depth_layers[i].flatten().shape)
 
             all_pts = torch.cat(all_pts)
             all_rgbas = torch.cat(all_rgbas)
@@ -267,6 +273,7 @@ def paint_run(args, name_dir):
             print(all_pts.shape)
             print(all_pts[:, 0].max())
             print(all_rgbas.shape)
+            print(all_depth.shape)
            
             
             
@@ -291,7 +298,7 @@ def paint_run(args, name_dir):
             
             print("++++++++++++++")
             print(xyz.shape)
-            print(xyz[..., 2:])
+            print(xyz[..., 2:].shape)
             print(xyz[:,1].max())
 
             # mtx1, mtx2, disparity = procrustes(all_pts, xyz)
