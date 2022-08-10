@@ -249,7 +249,7 @@ def paint_run(args, name_dir):
                 all_rgbas.append(rgba_i.permute(0, 2, 3, 1)[alpha_i])
                 all_masks.append(mask_i.permute(0, 2, 3, 1)[alpha_i])
                 
-                all_depth.append(depth_layers[i].flatten()[alpha_i])
+                all_depth.append(depth_layers[i][alpha_i].flatten())
                 print("/////////////////")
                 print(depth_layers[i].flatten()[alpha_i].shape)
 
