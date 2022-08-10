@@ -253,7 +253,7 @@ def paint_run(args, name_dir):
                 all_depth.append(depth_layers[i].permute(0, 2, 3, 1)[alpha_i])
                 print("/////////////////")
                 print(depth_layers[i].permute(0, 2, 3, 1)[alpha_i].shape)
-                print(homogenize_pt(coord1.reshape(-1, 2)).T*depth_layers[i].flatten().reshape(1, -1).T)
+                print((homogenize_pt(coord1.reshape(-1, 2)).T*depth_layers[i].flatten().reshape(1, -1)).T)
                 
 
             all_pts = torch.cat(all_pts)
