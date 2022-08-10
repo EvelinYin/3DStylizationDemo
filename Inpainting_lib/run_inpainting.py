@@ -333,9 +333,7 @@ def paint_run(args, name_dir):
             # all_pts[:,-1] *= -1
             
             all_coord = all_coord.cpu().numpy()
-            # coordinates = coord1.cpu().numpy()
-            # coordinates = coordinates[:,:,0]
-            # coordinates = np.reshape(coordinates, (-1, 3))
+           
             
             
             print(all_depth.shape)

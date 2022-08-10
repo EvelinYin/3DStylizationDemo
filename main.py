@@ -69,7 +69,7 @@ if __name__ == "__main__":
     parser.add_argument('-fov', '--fov', type=float, default=None,
                         help='output (vertical) field of view')
     
-    parser.add_argument('-cam', '--motion', type=str, default='zoom', 
+    parser.add_argument('-cam', '--motion', type=str, default='circle', 
                         choices=('zoom', 'dolly_zoom', 'ken_burns', 
                                  'swing', 'circle', 'static'),
                         help='camera motion')
