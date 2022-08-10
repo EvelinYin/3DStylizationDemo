@@ -268,9 +268,8 @@ def paint_run(args, name_dir):
             all_rgbas = all_rgbas[:, :3]
             all_rgbas = all_rgbas.cpu().numpy()
             all_rgbas = cv2.normalize(all_rgbas, None, alpha = 0, beta = 255, norm_type = cv2.NORM_MINMAX, dtype = cv2.CV_32F)
-            print(all_depth)
-            print("11111111111111111")
-            all_depth = np.array(all_depth.cpu())
+            
+            all_depth = np.array(all_depth[0,:].cpu())
             print("=================")
             print(all_pts.shape)
             print(all_pts[:, 0].max())
