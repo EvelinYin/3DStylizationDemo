@@ -210,9 +210,8 @@ def paint_run(args, name_dir):
             #                [0, max(h, w), h // 2],
             #                [0, 0, 1]])
             
-            print("*******************")
-            # print(a)
-            print(intrinsics)
+            
+         
             
             # intrinsics = torch.from_numpy(intrinsics).float()[None]
             intrinsics = intrinsics.cuda()
@@ -222,7 +221,9 @@ def paint_run(args, name_dir):
             # pts1 = unproject_pts_pt(intrinsics, coord1.reshape(-1, 2), rs_depth.flatten())
             
             depth_layers = apply_scale_shift(depth_layers, scale_shift[0], scale_shift[1])
-            
+            print("*******************")
+            print(depth_layers.shape)
+            print(rgb_layers.shape)
             
             num_layers = len(rgba_layers)
 
@@ -253,7 +254,7 @@ def paint_run(args, name_dir):
                 all_depth.append(depth_layers[i].permute(0, 2, 3, 1)[alpha_i])
                 print("/////////////////")
                 print(depth_layers[i].permute(0, 2, 3, 1)[alpha_i].shape)
-                print((homogenize_pt(coord1.reshape(-1, 2)).T*depth_layers[i].flatten().reshape(1, -1)).T)
+                # print((homogenize_pt(coord1.reshape(-1, 2)).T*depth_layers[i].flatten().reshape(1, -1)).T)
                 
 
             all_pts = torch.cat(all_pts)
@@ -318,10 +319,11 @@ def paint_run(args, name_dir):
             # all_pts[:, 0], all_pts[:, 1] = x, y
             # all_pts[:,-1] *= -1
             
-            coordinates = coord1.reshape(-1, 2).cpu().numpy()
-            coordinates = coord1.cpu().numpy()
-            coordinates = coordinates[:,:,0]
-            coordinates = np.reshape(coordinates, (-1, 3))
+            # coordinates = coord1.reshape(-1, 2).cpu().numpy()
+            # coordinates = coord1.cpu().numpy()
+            # coordinates = coordinates[:,:,0]
+            # coordinates = np.reshape(coordinates, (-1, 3))
+            coordinates = get_coord_grids_pt(h, w, device=device).float()
             print(coordinates.shape)
             print(all_depth.shape)
            
