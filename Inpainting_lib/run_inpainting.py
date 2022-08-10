@@ -274,7 +274,7 @@ def paint_run(args, name_dir):
             print(all_pts.shape)
             print(all_pts[:, 0].max())
             print(all_rgbas.shape)
-            print(all_depth.shape)
+            print(all_depth)
            
             
             
