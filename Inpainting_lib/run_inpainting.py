@@ -270,28 +270,28 @@ def paint_run(args, name_dir):
            
             
             
-            print(f"Writing LDI (and basically doing everything) at {time.time()}")
-            xyz, rgb, image = write_ldi(image,
-                                    depth,
-                                    sample['int_mtx'],
-                                    config,
-                                    rgb_model,
-                                    depth_edge_model,
-                                    depth_edge_model,
-                                    depth_feat_model)
+            # print(f"Writing LDI (and basically doing everything) at {time.time()}")
+            # xyz, rgb, image = write_ldi(image,
+            #                         depth,
+            #                         sample['int_mtx'],
+            #                         config,
+            #                         rgb_model,
+            #                         depth_edge_model,
+            #                         depth_edge_model,
+            #                         depth_feat_model)
 
-            h, w = config['original_h'], config['original_w']
-            print('original height {:d}, width {:d}'.format(h, w))
-            ph, pw = image.shape[:2]
-            print('outpainted height {:d}, width {:d}'.format(ph, pw))
-            y = xyz[:, 0] - (ph - h) // 2
-            x = xyz[:, 1] - (pw - w) // 2
-            xyz[:, 0], xyz[:, 1] = x, y
-            xyz[:, -1] *= -1
+            # h, w = config['original_h'], config['original_w']
+            # print('original height {:d}, width {:d}'.format(h, w))
+            # ph, pw = image.shape[:2]
+            # print('outpainted height {:d}, width {:d}'.format(ph, pw))
+            # y = xyz[:, 0] - (ph - h) // 2
+            # x = xyz[:, 1] - (pw - w) // 2
+            # xyz[:, 0], xyz[:, 1] = x, y
+            # xyz[:, -1] *= -1
             
-            print("=====================")
-            print(xyz.shape)
-            print(xyz[:,1].max())
+            # print("=====================")
+            # print(xyz.shape)
+            # print(xyz[:,1].max())
 
             # mtx1, mtx2, disparity = procrustes(all_pts, xyz)
             # print(round(disparity))
@@ -308,6 +308,8 @@ def paint_run(args, name_dir):
             
             coordinates = coord1.reshape(-1, 2).cpu().numpy()
             coordinates = coord1.cpu().numpy()
+            coordinates = coordinates[:,:,0]
+            coordinates = np.reshape(coordinates, (-1, 3))
             print(coordinates.shape)
            
             
