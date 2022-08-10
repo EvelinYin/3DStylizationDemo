@@ -263,7 +263,7 @@ def paint_run(args, name_dir):
 
                 
             print("$$$$$$$$$$$$$$")
-            print(all_coord.shape)
+            print(all_coord[0].shape)
             print(all_depth[0].shape)
             print(all_pts[0].shape)
             all_pts = torch.cat(all_pts)
