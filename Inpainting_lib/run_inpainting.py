@@ -254,6 +254,7 @@ def paint_run(args, name_dir):
                 all_depth.append(depth_layers[i].permute(0, 2, 3, 1)[alpha_i])
                 print("/////////////////")
                 print(depth_layers[i].permute(0, 2, 3, 1)[alpha_i].shape)
+                print(rgba_i.permute(0, 2, 3, 1)[alpha_i].shape)
                 # print((homogenize_pt(coord1.reshape(-1, 2)).T*depth_layers[i].flatten().reshape(1, -1)).T)
                 
 
@@ -278,34 +279,35 @@ def paint_run(args, name_dir):
             print(all_pts.shape)
             print(all_pts[:, 0].max())
             print(all_rgbas.shape)
+            print(all_depth.shape)
             
            
             
             
-            print(f"Writing LDI (and basically doing everything) at {time.time()}")
-            xyz, rgb, image = write_ldi(image,
-                                    depth,
-                                    sample['int_mtx'],
-                                    config,
-                                    rgb_model,
-                                    depth_edge_model,
-                                    depth_edge_model,
-                                    depth_feat_model)
+            # print(f"Writing LDI (and basically doing everything) at {time.time()}")
+            # xyz, rgb, image = write_ldi(image,
+            #                         depth,
+            #                         sample['int_mtx'],
+            #                         config,
+            #                         rgb_model,
+            #                         depth_edge_model,
+            #                         depth_edge_model,
+            #                         depth_feat_model)
 
-            h, w = config['original_h'], config['original_w']
-            print('original height {:d}, width {:d}'.format(h, w))
-            ph, pw = image.shape[:2]
-            print('outpainted height {:d}, width {:d}'.format(ph, pw))
-            y = xyz[:, 0] - (ph - h) // 2
-            x = xyz[:, 1] - (pw - w) // 2
-            xyz[:, 0], xyz[:, 1] = x, y
-            xyz[:, -1] *= -1
+            # h, w = config['original_h'], config['original_w']
+            # print('original height {:d}, width {:d}'.format(h, w))
+            # ph, pw = image.shape[:2]
+            # print('outpainted height {:d}, width {:d}'.format(ph, pw))
+            # y = xyz[:, 0] - (ph - h) // 2
+            # x = xyz[:, 1] - (pw - w) // 2
+            # xyz[:, 0], xyz[:, 1] = x, y
+            # xyz[:, -1] *= -1
             
-            print("++++++++++++++")
-            print(xyz.shape)
-            print(rgb.shape)
-            print(xyz[..., 2:].shape)
-            print(xyz[:,1].max())
+            # print("++++++++++++++")
+            # print(xyz.shape)
+            # print(rgb.shape)
+            # print(xyz[..., 2:].shape)
+            # print(xyz[:,1].max())
 
             # mtx1, mtx2, disparity = procrustes(all_pts, xyz)
             # print(round(disparity))
