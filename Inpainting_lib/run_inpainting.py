@@ -251,7 +251,7 @@ def paint_run(args, name_dir):
                 
                 all_depth.append(depth_layers[i].permute(0, 2, 3, 1)[alpha_i])
                 print("/////////////////")
-                print(depth_layers[i].flatten()[alpha_i].shape)
+                print(depth_layers[i].permute(0, 2, 3, 1)[alpha_i].shape)
 
             all_pts = torch.cat(all_pts)
             all_rgbas = torch.cat(all_rgbas)
