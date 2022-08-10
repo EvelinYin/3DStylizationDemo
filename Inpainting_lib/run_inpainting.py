@@ -32,7 +32,8 @@ from new_inpainting.utils import (
     render_pcd,
     get_reprojection_mask,
     define_camera_path,
-    process_boundary_mask)
+    process_boundary_mask,
+    homogenize_pt)
 from new_inpainting.model import SpaceTimeModel
 import torch.nn.functional as F
 from scipy.spatial import procrustes
@@ -252,6 +253,7 @@ def paint_run(args, name_dir):
                 all_depth.append(depth_layers[i].permute(0, 2, 3, 1)[alpha_i])
                 print("/////////////////")
                 print(depth_layers[i].permute(0, 2, 3, 1)[alpha_i].shape)
+                print(homogenize_pt(coord1.reshape(-1, 2)).T*depth_layers[i].flatten().reshape(1, -1))
 
             all_pts = torch.cat(all_pts)
             all_rgbas = torch.cat(all_rgbas)
