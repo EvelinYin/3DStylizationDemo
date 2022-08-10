@@ -249,9 +249,9 @@ def paint_run(args, name_dir):
                 all_rgbas.append(rgba_i.permute(0, 2, 3, 1)[alpha_i])
                 all_masks.append(mask_i.permute(0, 2, 3, 1)[alpha_i])
                 
-                all_depth.append(depth_layers[i].flatten())
+                all_depth.append(depth_layers[i].flatten()[alpha_i])
                 print("/////////////////")
-                print(depth_layers[i].flatten().shape)
+                print(depth_layers[i].flatten()[alpha_i].shape)
 
             all_pts = torch.cat(all_pts)
             all_rgbas = torch.cat(all_rgbas)
@@ -269,6 +269,7 @@ def paint_run(args, name_dir):
             all_rgbas = all_rgbas.cpu().numpy()
             all_rgbas = cv2.normalize(all_rgbas, None, alpha = 0, beta = 255, norm_type = cv2.NORM_MINMAX, dtype = cv2.CV_32F)
             
+            all_depth = np.array(all_depth)
             print("=================")
             print(all_pts.shape)
             print(all_pts[:, 0].max())
