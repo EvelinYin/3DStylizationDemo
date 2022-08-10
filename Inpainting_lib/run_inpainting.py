@@ -332,12 +332,12 @@ def paint_run(args, name_dir):
             # all_pts[:, 0], all_pts[:, 1] = x, y
             # all_pts[:,-1] *= -1
             
-            # coordinates = coord1.reshape(-1, 2).cpu().numpy()
+            all_coord = all_coord.cpu().numpy()
             # coordinates = coord1.cpu().numpy()
             # coordinates = coordinates[:,:,0]
             # coordinates = np.reshape(coordinates, (-1, 3))
-            coordinates = get_coord_grids_pt(h, w, device=device).float()
-            print(coordinates.shape)
+            
+            
             print(all_depth.shape)
             print(num_layers)
             
