@@ -143,7 +143,7 @@ def depth_run(input_path, output_path, model_path, model_type="large", optimize=
     t1 = time.time()
     avg_t = (t1-t0)/num_images
     
-    print('render time: {:d}'.t1 - t0)
+    print('render time: {:d}'.format(avg_t))
     print("finished")
 
 
