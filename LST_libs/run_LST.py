@@ -9,7 +9,7 @@ import torch.backends.cudnn as cudnn
 import sys
 # sys.path.insert(1, os.path.join(sys.path[0], '..'))
 from .models import encoder3,encoder4,decoder3,decoder4
-
+import time
 
 def LST_run(parser):
     ################# PREPARATIONS #################
@@ -68,6 +68,7 @@ def LST_run(parser):
         styleV = styleV.cuda()
     
     name_dir = {}
+    t0 = time.time()
     for ci,(content,contentName) in enumerate(content_loader):
         contentName = contentName[0]
         contentV.resize_(content.size()).copy_(content)
@@ -91,4 +92,9 @@ def LST_run(parser):
             vutils.save_image(transfer,'%s/%s_%s.png'%(opt.outf,contentName,styleName),normalize=True,scale_each=True,nrow=opt.batchSize)
             # vutils.save_image(transfer,'%s/%s.png'%(opt.outf,contentName),normalize=True,scale_each=True,nrow=opt.batchSize)
             print('Transferred image saved at %s%s_%s.png'%(opt.outf,contentName,styleName))
+    
+    t1 = time.time()
+    avg_t = (t1-t0)/len(content_loader)
+    print(len(content_loader))
+    print('LST process time: {:1f}'.format(avg_t))
     return name_dir
