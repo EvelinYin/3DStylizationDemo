@@ -94,8 +94,8 @@ def LST_run(parser):
             print('Transferred image saved at %s%s_%s.png'%(opt.outf,contentName,styleName))
     
     t1 = time.time()
-    avg_t = (t1-t0)/len(content_loader)
-    print(content_loader)
+    avg_t = (t1-t0)/len(content_dataset)
+    print(content_dataset)
     print("#####")
     print('LST process time: {:1f}'.format(avg_t))
     return name_dir
