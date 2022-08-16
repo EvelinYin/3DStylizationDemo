@@ -12,7 +12,7 @@ from .dpt_depth import DPTDepthModel
 from .midas_net import MidasNet
 from .midas_net_custom import MidasNet_small
 from .transforms import Resize, NormalizeImage, PrepareForNet
-
+import time
 
 def depth_run(input_path, output_path, model_path, model_type="large", optimize=True):
     """Run MonoDepthNN to compute depth maps.
@@ -103,6 +103,7 @@ def depth_run(input_path, output_path, model_path, model_type="large", optimize=
     os.makedirs(output_path, exist_ok=True)
 
     print("start processing")
+    t0 = time.time()
 
     for ind, img_name in enumerate(img_names):
 
@@ -139,6 +140,10 @@ def depth_run(input_path, output_path, model_path, model_type="large", optimize=
 
         write_depth(filename, prediction, bits=2)
 
+    t1 = time.time
+    avg_t = (t1-t0)/num_images
+    
+    print('render time: {:d}'.t1 - t0)
     print("finished")
 
 

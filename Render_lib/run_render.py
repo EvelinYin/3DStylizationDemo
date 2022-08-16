@@ -81,8 +81,7 @@ def render_run(args):
 
         # camera poses
         out_fov = math.radians(args.fov) if args.fov is not None else fov
-        # out_fov = fov
-        print(out_fov)
+        
 
         fovs = torch.Tensor([out_fov] * args.n_frames)
         
@@ -140,11 +139,10 @@ def render_run(args):
                 denoise=True
             )
             rgb_list.append(out_dict['data'])
-            # print("|||||||||||||||||||||||||||")
-            # print(out_dict['data'].shape)
+            
         t1 = time.time()
         print('render time: {:s}'.format(time_str(t1 - t0)))
-        # print(rgb_list.shape)
+        
 
         rgbs = torch.stack(rgb_list, 1)[0]              # (v, 3, h, w)
         rgbs = rgbs.permute(0, 2, 3, 1)                 # (v, h, w, 3)
