@@ -67,36 +67,38 @@ def paint_run(args, name_dir):
 
 
     # load model outside the loop
-    print(f"Loading edge model at {time.time()}")
-    depth_edge_model = Inpaint_Edge_Net(init_weights=True)
-    depth_edge_weight = torch.load(config['depth_edge_model_ckpt'],
-                                map_location=torch.device(device))
-    depth_edge_model.load_state_dict(depth_edge_weight)
-    depth_edge_model = depth_edge_model.to(device)
-    depth_edge_model.eval()
+    # print(f"Loading edge model at {time.time()}")
+    # depth_edge_model = Inpaint_Edge_Net(init_weights=True)
+    # depth_edge_weight = torch.load(config['depth_edge_model_ckpt'],
+    #                             map_location=torch.device(device))
+    # depth_edge_model.load_state_dict(depth_edge_weight)
+    # depth_edge_model = depth_edge_model.to(device)
+    # depth_edge_model.eval()
 
-    print(f"Loading depth model at {time.time()}")
-    depth_feat_model = Inpaint_Depth_Net()
-    depth_feat_weight = torch.load(config['depth_feat_model_ckpt'],
-                                map_location=torch.device(device))
-    depth_feat_model.load_state_dict(depth_feat_weight, strict=True)
-    depth_feat_model = depth_feat_model.to(device)
-    depth_feat_model.eval()
-    depth_feat_model = depth_feat_model.to(device)
-    print(f"Loading rgb model at {time.time()}")
-    rgb_model = Inpaint_Color_Net()
-    rgb_feat_weight = torch.load(config['rgb_feat_model_ckpt'],
-                                map_location=torch.device(device))
-    rgb_model.load_state_dict(rgb_feat_weight)
-    rgb_model.eval()
-    rgb_model = rgb_model.to(device)
-    graph = None
+    # print(f"Loading depth model at {time.time()}")
+    # depth_feat_model = Inpaint_Depth_Net()
+    # depth_feat_weight = torch.load(config['depth_feat_model_ckpt'],
+    #                             map_location=torch.device(device))
+    # depth_feat_model.load_state_dict(depth_feat_weight, strict=True)
+    # depth_feat_model = depth_feat_model.to(device)
+    # depth_feat_model.eval()
+    # depth_feat_model = depth_feat_model.to(device)
+    # print(f"Loading rgb model at {time.time()}")
+    # rgb_model = Inpaint_Color_Net()
+    # rgb_feat_weight = torch.load(config['rgb_feat_model_ckpt'],
+    #                             map_location=torch.device(device))
+    # rgb_model.load_state_dict(rgb_feat_weight)
+    # rgb_model.eval()
+    # rgb_model = rgb_model.to(device)
+    # graph = None
     
     type_check = "" 
     count_type = 0
     # TODO: change length
     #  inpainting
     # for idx in tqdm(range(len(sample_list))):
+    print("***********")
+    print(len(sample_list))
     for idx in tqdm(range(len(sample_list))):
         depth = None
         sample = sample_list[idx]
@@ -165,65 +167,35 @@ def paint_run(args, name_dir):
             if model.start_step == 0:
                 raise Exception('no pretrained model found! please check the model path.')
             
-            # img = imageio.imread(sample['ref_img_fi']) / 255.
-            rs_img = image
-            # rs_img = resize_img(img, 1)
-            # sample['depth_fi']
-            # my_depth = imageio.imread(os.path.join(config['depth_folder'], '1.png')) / 65535.
-            
+            rs_img = image    
             rs_depth = depth
-            print("+++++++++++++++++++")
-            print(depth)
-            # dpt = median_filter(dpt, size=5)
-            # dpt = 1. / np.maximum(dpt, 1e-2)
             
-            
-            # rs_depth = resize_img(dpt,1)
+     
             rs_depth = torchvision.transforms.ToTensor()(rs_depth).float()[None]
             rs_img = torchvision.transforms.ToTensor()(rs_img).float()[None]
-            # depth_bins = get_depth_bins(depth=rs_depth)
+            
             
             device = "cuda:{}".format(args.local_rank)
-            # kernel = torch.ones(5, 5, device="cuda:{}".format(args.local_rank))
+         
             inpainter = Inpainter(args)
             scale_shift = torch.tensor([1., 0.]).float()[None][0]
             rs_depth = apply_scale_shift(rs_depth, scale_shift[0], scale_shift[1])
             rgba_layers, depth_layers, mask_layers = inpainter.sequential_inpainting(rs_img, rs_depth)
-            
-            
-           
-            
-            
-            
+
             h, w = config['original_h'], config['original_w']
             coord1 = get_coord_grids_pt(h, w, device=device).float()
-            print("[][][][][][][][][][][][]")
-            print(coord1)
+        
             
             
             intrinsics = torch.from_numpy(sample['int_mtx'])
-            # intrinsics = np.array([[max(h, w), 0, w // 2],
-            #                [0, max(h, w), h // 2],
-            #                [0, 0, 1]])
-            
-            # a = np.array([[max(h, w), 0, w // 2],
-            #                [0, max(h, w), h // 2],
-            #                [0, 0, 1]])
-            
-            
-         
-            
-            # intrinsics = torch.from_numpy(intrinsics).float()[None]
+
             intrinsics = intrinsics.cuda()
             coord1 = coord1.cuda()
             rs_depth = rs_depth.cuda()
-            
-            # pts1 = unproject_pts_pt(intrinsics, coord1.reshape(-1, 2), rs_depth.flatten())
+
             
             depth_layers = apply_scale_shift(depth_layers, scale_shift[0], scale_shift[1])
-            print("*******************")
-            print(depth_layers.shape)
-            print(rgba_layers.shape)
+            
             
             num_layers = len(rgba_layers)
 
@@ -255,17 +227,10 @@ def paint_run(args, name_dir):
                 all_rgbas.append(rgba_i.permute(0, 2, 3, 1)[alpha_i])
                 all_masks.append(mask_i.permute(0, 2, 3, 1)[alpha_i])
                 all_depth.append(depth_layers[i].permute(0, 2, 3, 1)[alpha_i])
-                print("/////////////////")
-                print(depth_layers[i].permute(0, 2, 3, 1)[alpha_i].shape)
-                print(rgba_i.permute(0, 2, 3, 1).shape)
-                # print(coord[alpha_i].shape)
                 all_coord.append(coord[alpha_i])
 
                 
-            print("$$$$$$$$$$$$$$")
-            print(all_coord[0].shape)
-            print(all_depth[0].shape)
-            print(all_pts[0].shape)
+            
             all_pts = torch.cat(all_pts)
             all_rgbas = torch.cat(all_rgbas)
             all_masks = torch.cat(all_masks)
@@ -285,11 +250,7 @@ def paint_run(args, name_dir):
             all_rgbas = cv2.normalize(all_rgbas, None, alpha = 0, beta = 255, norm_type = cv2.NORM_MINMAX, dtype = cv2.CV_32F)
             
             all_depth = all_depth.cpu().numpy()
-            print("=================")
-            print(all_pts.shape)
-            print(all_pts[:, 0].max())
-            print(all_rgbas.shape)
-            print(all_depth.shape)
+            
             
            
             
