@@ -69,10 +69,12 @@ def LST_run(parser):
     
     name_dir = {}
     t0 = time.time()
+    img_num=0
     for ci,(content,contentName) in enumerate(content_loader):
         contentName = contentName[0]
         contentV.resize_(content.size()).copy_(content)
         for sj,(style,styleName) in enumerate(style_loader):
+            img_num+=1
             styleName = styleName[0]
             styleV.resize_(style.size()).copy_(style)
 
@@ -94,8 +96,8 @@ def LST_run(parser):
             print('Transferred image saved at %s%s_%s.png'%(opt.outf,contentName,styleName))
     
     t1 = time.time()
-    avg_t = (t1-t0)/len(content_dataset)
-    print(len(content_loader.dataset))
+    avg_t = (t1-t0)/img_num
+    print(img_num)
     print("#####")
     print('LST average process time: {:1f}'.format(avg_t))
     return name_dir
