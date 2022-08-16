@@ -68,8 +68,8 @@ def paint_run(args, name_dir):
     # TODO: change length
     #  inpainting
     # for idx in tqdm(range(len(sample_list))):
-    print("***********")
-    print(len(sample_list))
+    
+    t0 = time.time()
     for idx in tqdm(range(len(sample_list))):
         depth = None
         sample = sample_list[idx]
@@ -211,7 +211,9 @@ def paint_run(args, name_dir):
             cv2.imwrite(os.path.join(config['ldi_folder'], 'image', '{:s}.png'.format(type_check)), image[..., ::-1])
             
 
-
+        t1 = time.time()
+        avg_t = (t1-t0)/len(len(sample_list))
+        print('Inpainting average process time: {:1f}'.format(avg_t))
         # print(f"Making video at {time.time()}")
         # videos_poses, video_basename = copy.deepcopy(sample['tgts_poses']), sample['tgt_name']
         # top = (config.get('original_h') // 2 - sample['int_mtx'][1, 2] * config['output_h'])
