@@ -130,35 +130,7 @@ def paint_run(args, name_dir):
             model = None
             torch.cuda.empty_cache()
             print("Start Running 3D_Photo ...")
-
-            # write ply
-            
-            # print(f"Writing depth ply (and basically doing everything) at {time.time()}")
-            # rt_info = write_ply(image,
-            #                   depth,
-            #                   sample['int_mtx'],
-            #                   mesh_fi,
-            #                   config,
-            #                   rgb_model,
-            #                   depth_edge_model,
-            #                   depth_edge_model,
-            #                   depth_feat_model)
-            
-            
-            # if rt_info is False:
-            #     continue
-            
-            # rgb_model = None
-            # color_feat_model = None
-            # depth_edge_model = None
-            # depth_feat_model = None
-            torch.cuda.empty_cache()
-        
-        # if config['save_ply'] is True or config['load_ply'] is True:
-            # verts, colors, faces, Height, Width, hFov, vFov = read_ply(mesh_fi)
-            # exist_pcd = os.listdir(os.path.join(config['ldi_folder'], 'ldi'))
-            
-            
+           
             # new inpainting
             video_out_folder = os.path.join(args.input_dir, 'out')
             os.makedirs(video_out_folder, exist_ok=True)
@@ -236,63 +208,14 @@ def paint_run(args, name_dir):
             all_masks = torch.cat(all_masks)
             all_depth = torch.cat(all_depth)
             all_coord = torch.cat(all_coord)
-            
-            
-  
-            
-            # all_side_ids = torch.zeros_like(all_masks.squeeze(), dtype=torch.long)
-            
-            # print(all_side_ids.shape)
+
             
             all_pts = all_pts.cpu().numpy()
             all_rgbas = all_rgbas[:, :3]
             all_rgbas = all_rgbas.cpu().numpy()
             all_rgbas = cv2.normalize(all_rgbas, None, alpha = 0, beta = 255, norm_type = cv2.NORM_MINMAX, dtype = cv2.CV_32F)
             
-            all_depth = all_depth.cpu().numpy()
-            
-            
-           
-            
-            
-            # print(f"Writing LDI (and basically doing everything) at {time.time()}")
-            # xyz, rgb, image = write_ldi(image,
-            #                         depth,
-            #                         sample['int_mtx'],
-            #                         config,
-            #                         rgb_model,
-            #                         depth_edge_model,
-            #                         depth_edge_model,
-            #                         depth_feat_model)
-
-            # h, w = config['original_h'], config['original_w']
-            # print('original height {:d}, width {:d}'.format(h, w))
-            # ph, pw = image.shape[:2]
-            # print('outpainted height {:d}, width {:d}'.format(ph, pw))
-            # y = xyz[:, 0] - (ph - h) // 2
-            # x = xyz[:, 1] - (pw - w) // 2
-            # xyz[:, 0], xyz[:, 1] = x, y
-            # xyz[:, -1] *= -1
-            
-            # print("++++++++++++++")
-            # print(xyz.shape)
-            # print(rgb.shape)
-            # print(xyz[..., 2:].shape)
-            # print(xyz[:,1].max())
-
-            # mtx1, mtx2, disparity = procrustes(all_pts, xyz)
-            # print(round(disparity))
-            
-            
-            # h, w = config['original_h'], config['original_w']
-            # print('original height {:d}, width {:d}'.format(h, w))
-            # ph, pw = image.shape[:2]
-            # print('outpainted height {:d}, width {:d}'.format(ph, pw))
-            # y = all_pts[:, 0] - (ph - h) // 2
-            # x = all_pts[:, 1] - (pw - w) // 2
-            # all_pts[:, 0], all_pts[:, 1] = x, y
-            # all_pts[:,-1] *= -1
-            
+            all_depth = all_depth.cpu().numpy()     
             all_coord = all_coord.cpu().numpy()
            
             
