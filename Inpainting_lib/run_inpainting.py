@@ -355,7 +355,7 @@ def paint_run(args, name_dir):
             sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(type_check)), out, do_compression=True)
             cv2.imwrite(os.path.join(config['ldi_folder'], 'image', '{:s}.png'.format(type_check)), image[..., ::-1])
             
-            return 0
+            # return 0
             
             
             # pcd = o3d.geometry.PointCloud()
