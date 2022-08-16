@@ -95,7 +95,7 @@ def LST_run(parser):
     
     t1 = time.time()
     avg_t = (t1-t0)/len(content_dataset)
-    print(len(content_dataset))
+    print(len(content_loader.dataset))
     print("#####")
     print('LST average process time: {:1f}'.format(avg_t))
     return name_dir

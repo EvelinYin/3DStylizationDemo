@@ -212,7 +212,7 @@ def paint_run(args, name_dir):
             
 
         t1 = time.time()
-        avg_t = (t1-t0)/len(len(sample_list))
+        avg_t = (t1-t0)/len(sample_list)
         print('Inpainting average process time: {:1f}'.format(avg_t))
         # print(f"Making video at {time.time()}")
         # videos_poses, video_basename = copy.deepcopy(sample['tgts_poses']), sample['tgt_name']
