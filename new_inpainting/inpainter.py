@@ -133,11 +133,10 @@ class Inpainter():
         '''
         
         
-        # print("????????????????????????????")
+ 
         depth = depth.cuda()
         rgb=rgb.cuda()
-        # print(depth)
-        # print(rgb)
+     
         
         
         depth_bins = get_depth_bins(depth)

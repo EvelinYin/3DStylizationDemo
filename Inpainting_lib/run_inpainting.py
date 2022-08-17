@@ -70,7 +70,9 @@ def paint_run(args, name_dir):
     # for idx in tqdm(range(len(sample_list))):
     
     t0 = time.time()
+    io_time = 0
     for idx in tqdm(range(len(sample_list))):
+        t2 = time.time()
         depth = None
         sample = sample_list[idx]
         
@@ -101,8 +103,10 @@ def paint_run(args, name_dir):
             model = None
             torch.cuda.empty_cache()
             print("Start Running 3D_Photo ...")
-           
+            t3 = time.time()
+            io_time+=(t3-t2)
             # new inpainting
+            
             video_out_folder = os.path.join(args.input_dir, 'out')
             os.makedirs(video_out_folder, exist_ok=True)
             
@@ -190,10 +194,6 @@ def paint_run(args, name_dir):
             all_coord = all_coord.cpu().numpy()
            
             
-            
-            print(all_depth.shape)
-            print(num_layers)
-            
             out = {'uv': all_coord[..., :2].astype(np.int16), 
                 'z': all_depth.astype(np.float32), 
                 'rgb': all_rgbas, 
@@ -204,7 +204,7 @@ def paint_run(args, name_dir):
                 'fov': 60}
             
             type_check = sample['src_pair_name']
-            print(type_check)
+
             # sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(sample['src_pair_name'])), out, do_compression=True)
             # cv2.imwrite(os.path.join(config['ldi_folder'], 'image', '{:s}.png'.format(sample['src_pair_name'])), image[..., ::-1])
             sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(type_check)), out, do_compression=True)
@@ -212,7 +212,7 @@ def paint_run(args, name_dir):
             
 
         t1 = time.time()
-        avg_t = (t1-t0)/len(sample_list)
+        avg_t = (t1-t0-io_time)/len(sample_list)
         print('Inpainting average process time: {:1f}'.format(avg_t))
         # print(f"Making video at {time.time()}")
         # videos_poses, video_basename = copy.deepcopy(sample['tgts_poses']), sample['tgt_name']

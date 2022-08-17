@@ -187,12 +187,8 @@ class SpaceTimeModel(object):
             if os.path.isfile(self.args.ckpt_path): # load the specified ckpt
                 ckpts = [self.args.ckpt_path]
         
-        # add by me
-        # config = yaml.load(open(args.config, 'r'), Loader=yaml.FullLoader)
-        # if config['ckpt_path'] is not None and not force_latest_ckpt:
-        #     if os.path.isfile(self.args.ckpt_path): 
-        #         print("1")# load the specified ckpt
-        #         ckpts = [self.args.ckpt_path]
+       
+        
 
         if len(ckpts) > 0 and not self.args.no_reload:
             fpath = ckpts[-1]
