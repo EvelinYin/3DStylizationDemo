@@ -3,6 +3,7 @@ import math
 import time
 import random
 import argparse
+from cv2 import line
 
 import torch
 import numpy as np
@@ -35,6 +36,7 @@ def render_run(args):
     lines = glob.glob(os.path.join(config['render_ldi'], '*' + config['render_format']))
     
     count = 0
+    total_t = 0
     for dir in lines:
         print("dir name: "+dir+"\n")
     
@@ -141,6 +143,7 @@ def render_run(args):
             rgb_list.append(out_dict['data'])
             
         t1 = time.time()
+        total_t+=t1-t0
         print('render time: {:s}'.format(time_str(t1 - t0)))
         
 
@@ -164,6 +167,8 @@ def render_run(args):
             rgb = Image.fromarray(rgbs[0])
             rgb.save(os.path.join(save_path, 'out.png'))
 
+    avg_t = total_t/len(lines)
+    print('LST average process time: {:1f}'.format(avg_t))
     ###########################################################################
 
 # if __name__ == '__main__':
