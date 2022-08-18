@@ -41,10 +41,12 @@ def get_depth_bins(depth=None, disparity=None, num_bins=None):
         n_clusters = None
         distance_threshold = 5
     else:
-        n_clusters = num_binss
+        n_clusters = num_bins
         distance_threshold = None
     result = AgglomerativeClustering(n_clusters=n_clusters, distance_threshold=distance_threshold).fit(disparity_feat)
     num_bins = result.n_clusters_ if n_clusters is None else n_clusters
+    print("..............")
+    print(num_bins)
     depth_bins = [depth.min().item()]
     for i in range(num_bins):
         th = (disparity_feat[result.labels_ == i]).min()
