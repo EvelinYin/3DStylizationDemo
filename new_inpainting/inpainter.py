@@ -139,7 +139,7 @@ class Inpainter():
      
         
         
-        depth_bins = get_depth_bins(depth,num_bins=8)
+        depth_bins = get_depth_bins(depth,num_bins=10)
         
         
 
