@@ -165,7 +165,7 @@ def paint_run(args, name_dir):
 
             # for i in range(num_layers):
             
-            i=0    
+            i=1    
             alpha_i = rgba_layers[i][:, -1] > 0.5
             rgba_i = rgba_layers[i]
             mask_i = mask_layers[i]
