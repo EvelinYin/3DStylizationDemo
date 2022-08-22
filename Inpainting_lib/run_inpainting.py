@@ -163,18 +163,19 @@ def paint_run(args, name_dir):
             coord.append(coord1)
             coord = torch.stack(coord)
 
-            for i in range(num_layers):
-                
-                alpha_i = rgba_layers[i][:, -1] > 0.5
-                rgba_i = rgba_layers[i]
-                mask_i = mask_layers[i]
-                pts1_i = unproject_pts_pt(intrinsics, coord1.reshape(-1, 2), depth_layers[i].flatten())
-                pts1_i = pts1_i.reshape(1, h, w, 3)
-                all_pts.append(pts1_i[alpha_i])
-                all_rgbas.append(rgba_i.permute(0, 2, 3, 1)[alpha_i])
-                all_masks.append(mask_i.permute(0, 2, 3, 1)[alpha_i])
-                all_depth.append(depth_layers[i].permute(0, 2, 3, 1)[alpha_i])
-                all_coord.append(coord[alpha_i])
+            # for i in range(num_layers):
+            
+            i=0    
+            alpha_i = rgba_layers[i][:, -1] > 0.5
+            rgba_i = rgba_layers[i]
+            mask_i = mask_layers[i]
+            pts1_i = unproject_pts_pt(intrinsics, coord1.reshape(-1, 2), depth_layers[i].flatten())
+            pts1_i = pts1_i.reshape(1, h, w, 3)
+            all_pts.append(pts1_i[alpha_i])
+            all_rgbas.append(rgba_i.permute(0, 2, 3, 1)[alpha_i])
+            all_masks.append(mask_i.permute(0, 2, 3, 1)[alpha_i])
+            all_depth.append(depth_layers[i].permute(0, 2, 3, 1)[alpha_i])
+            all_coord.append(coord[alpha_i])
 
                 
             
