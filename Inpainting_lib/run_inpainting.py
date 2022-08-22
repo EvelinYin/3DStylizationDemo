@@ -71,7 +71,7 @@ def paint_run(args, name_dir):
     
     t0 = time.time()
     io_time = 0
-    for idx in tqdm(range(len(sample_list)-82)):
+    for idx in tqdm(range(len(sample_list))):
         t2 = time.time()
         depth = None
         sample = sample_list[idx]
