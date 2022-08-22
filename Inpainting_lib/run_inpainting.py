@@ -164,8 +164,9 @@ def paint_run(args, name_dir):
             coord = torch.stack(coord)
 
             # for i in range(num_layers):
-            
-            i=1    
+            print("[[[]]]]]][][][][][][][][][][][[[][][]")
+            print(num_layers)
+            i=2    
             alpha_i = rgba_layers[i][:, -1] > 0.5
             rgba_i = rgba_layers[i]
             mask_i = mask_layers[i]
