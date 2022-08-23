@@ -136,23 +136,6 @@ def paint_run(args, name_dir):
             t3 = time.time()
             io_time+=(t3-t2)
             
-             
-            # if(type_check != "" and type_check == sample['src_pair_name']):
-            #     count_type += 1
-            #     type_check+="_"
-            #     type_check+= str(count_type)
-            # else:
-            #     count_type = 0
-            # if(type_check == ""):
-                # type_check = sample['src_pair_name']
-            type_check = sample['src_pair_name']
-            print(type_check)
-            # sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(sample['src_pair_name'])), out, do_compression=True)
-            # cv2.imwrite(os.path.join(config['ldi_folder'], 'image', '{:s}.png'.format(sample['src_pair_name'])), image[..., ::-1])
-            sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(type_check)), out, do_compression=True)
-            cv2.imwrite(os.path.join(config['ldi_folder'], 'image', '{:s}.png'.format(type_check)), image[..., ::-1])
-            
-            torch.cuda.empty_cache()
             
             # old inpainting
             print(f"Writing LDI (and basically doing everything) at {time.time()}")
