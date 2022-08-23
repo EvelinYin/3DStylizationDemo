@@ -118,9 +118,9 @@ class Inpainter():
         # if the inpainted depth in the background is smaller that the foreground depth,
         # then the inpainted content will mistakenly occlude the foreground.
         # Clipping the inpainted depth in this situation.
-        # mask_wrong_depth_ordering = inpainted_depth < depth
-        # inpainted_depth[mask_wrong_depth_ordering] = depth[mask_wrong_depth_ordering] * 1.01
-        # inpainted_depth = torch.clamp(inpainted_depth, min=min(depth_range)*0.9)
+        mask_wrong_depth_ordering = inpainted_depth < depth
+        inpainted_depth[mask_wrong_depth_ordering] = depth[mask_wrong_depth_ordering] * 1.01
+        inpainted_depth = torch.clamp(inpainted_depth, min=min(depth_range)*0.9)
         return inpainted_depth
 
     def sequential_inpainting(self, rgb, depth):
@@ -139,7 +139,7 @@ class Inpainter():
      
         
         
-        depth_bins = get_depth_bins(depth,num_bins=10)
+        depth_bins = get_depth_bins(depth,num_bins=5)
         
         
 
