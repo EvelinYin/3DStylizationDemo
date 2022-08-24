@@ -95,6 +95,7 @@ def LST_run(parser):
             # vutils.save_image(transfer,'%s/%s.png'%(opt.outf,contentName),normalize=True,scale_each=True,nrow=opt.batchSize)
             print('Transferred image saved at %s%s_%s.png'%(opt.outf,contentName,styleName))
     
+    torch.cuda.synchronize()
     t1 = time.time()
     avg_t = (t1-t0)/img_num
     print('LST average process time: {:1f}'.format(avg_t))

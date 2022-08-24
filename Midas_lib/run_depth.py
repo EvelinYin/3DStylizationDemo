@@ -139,7 +139,7 @@ def depth_run(input_path, output_path, model_path, model_type="large", optimize=
         )
 
         write_depth(filename, prediction, bits=2)
-
+    torch.cuda.synchronize()
     t1 = time.time()
     avg_t = (t1-t0)/num_images
     
