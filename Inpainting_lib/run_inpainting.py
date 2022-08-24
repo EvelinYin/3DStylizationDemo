@@ -278,6 +278,7 @@ def paint_run(args, name_dir):
             # cv2.imwrite(os.path.join(config['ldi_folder'], 'image', '{:s}.png'.format(sample['src_pair_name'])), image[..., ::-1])
             sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(type_check)), out, do_compression=True)
             cv2.imwrite(os.path.join(config['ldi_folder'], 'image', '{:s}.png'.format(type_check)), image[..., ::-1])
+            torch.cuda.empty_cache()
             
     torch.cuda.synchronize()
     t1 = time.time()
