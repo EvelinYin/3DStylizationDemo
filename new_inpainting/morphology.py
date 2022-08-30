@@ -191,7 +191,7 @@ def erosion(
         print("xxxxxxxxxx!!!!!!")
         print(output)
         print(neighborhood)
-        
+        print(output - neighborhood)
         output, _ = torch.min(output - neighborhood, 4)
         output, _ = torch.min(output, 4)
     elif engine == 'convolution':
