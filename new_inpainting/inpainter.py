@@ -167,6 +167,8 @@ class Inpainter():
                 if alpha_i_eroded.sum() < 10:
                     continue
                 context = erosion((depth >= depth_bins[i]).float(), self.context_erosion_kernel)
+                print("........[[[[[[[\\\\\\")
+                print(context.shape)
                 holes = 1. - context
                 bbox = define_inpainting_bbox(context, border=40)
                 holes *= bbox
