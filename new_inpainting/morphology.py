@@ -185,11 +185,13 @@ def erosion(
 
     if engine == 'unfold':
         output = output.unfold(2, se_h, 1).unfold(3, se_w, 1)
-        # output=output.cpu()
-        # neighborhood=neighborhood.cpu()
-        # print("xxxxxxxxxx")
-        # print(output)
-        # print(neighborhood)
+        
+        output=output.cpu()
+        neighborhood=neighborhood.cpu()
+        print("xxxxxxxxxx!!!!!!")
+        print(output)
+        print(neighborhood)
+        
         output, _ = torch.min(output - neighborhood, 4)
         output, _ = torch.min(output, 4)
     elif engine == 'convolution':
