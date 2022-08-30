@@ -153,6 +153,13 @@ class Inpainter():
         for i in range(num_bins):
             alpha_i = (depth >= depth_bins[i]) * (depth < depth_bins[i+1])
             alpha_i = alpha_i.float()
+            
+            print("++++++++")
+            print(depth_bins[i])
+            # depth_i_orginal = depth*alpha_i
+            # if i != (num_bins-1):
+            #     depth_ni_original = depth * ((depth >= depth_bins[i+1]) * (depth < depth_bins[i+2]))
+            # depth_crack_mask = torch.sub(depth_ni_original, depth_i_orginal)
 
             if i == 0:
                 rgba_i = torch.cat([rgb*alpha_i, alpha_i], dim=1)
