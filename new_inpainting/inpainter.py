@@ -168,7 +168,7 @@ class Inpainter():
                     continue
                 context = erosion((depth >= depth_bins[i]).float(), self.context_erosion_kernel)
                 holes = 1. - context
-                bbox = define_inpainting_bbox(context, border=20)
+                bbox = define_inpainting_bbox(context, border=80)
                 holes *= bbox
                 edge = torch.zeros_like(holes)
                 context_rgb = rgb * context
