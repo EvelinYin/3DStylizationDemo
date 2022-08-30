@@ -154,12 +154,12 @@ class Inpainter():
             alpha_i = (depth >= depth_bins[i]) * (depth < depth_bins[i+1])
             alpha_i = alpha_i.float()
             
-            print("++++++++")
-            print(depth_bins[i])
-            # depth_i_orginal = depth*alpha_i
-            # if i != (num_bins-1):
-            #     depth_ni_original = depth * ((depth >= depth_bins[i+1]) * (depth < depth_bins[i+2]))
-            # depth_crack_mask = torch.sub(depth_ni_original, depth_i_orginal)
+            if i!= num_bins-1:
+                depth_i_orginal = depth*alpha_i
+                depth_layer_diff = torch.sub(depth_bins[i+1] - depth_i_orginal)
+                depth_crack_mask = (depth_layer_diff <= 1e-5)*(alpha_i)
+                depth_add = depth*depth_crack_mask
+                depth_crack_mask_eroded = (depth_layer_diff > 1e-5)*(alpha_i)
 
             if i == 0:
                 rgba_i = torch.cat([rgb*alpha_i, alpha_i], dim=1)
@@ -174,6 +174,8 @@ class Inpainter():
                 if alpha_i_eroded.sum() < 10:
                     continue
                 context = erosion((depth >= depth_bins[i]).float(), self.context_erosion_kernel)
+                context = torch.mul(context, depth_crack_mask_eroded)
+                context = torch.add(context, depth_add)
                 print("........[[[[[[[\\\\\\")
                 print(context.shape)
                 holes = 1. - context
