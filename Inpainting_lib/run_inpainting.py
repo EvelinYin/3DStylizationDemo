@@ -52,7 +52,8 @@ def paint_run(args, name_dir):
     os.makedirs(os.path.join(config['ldi_folder'], 'ldi'), exist_ok=True)
 
     # input folder list
-    sample_list = get_MiDaS_samples(config['LST_folder'], config['depth_folder'], config, config['specific'], name_dir=name_dir)
+    # sample_list = get_MiDaS_samples(config['LST_folder'], config['depth_folder'], config, config['specific'], name_dir=name_dir)
+    sample_list = get_MiDaS_samples(config['src_folder'], config['depth_folder'], config, config['specific'], name_dir=name_dir)
     # normal_canvas, all_canvas = None, None
 
     # check gpu or cpu
@@ -101,8 +102,7 @@ def paint_run(args, name_dir):
     
     t0 = time.time()
     io_time = 0
-    print("|||||||||||")
-    print(len(sample_list))
+    
     for idx in tqdm(range(len(sample_list))):
         t2 = time.time()
         depth = None
