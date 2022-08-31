@@ -90,7 +90,7 @@ def LST_run(parser):
                 transfer = dec(feature)
 
             transfer = transfer.clamp(0,1)
-            name_dir[opt.outf+contentName+"_"+styleName] = contentName
+            # name_dir[opt.outf+contentName+"_"+styleName] = contentName
             vutils.save_image(transfer,'%s/%s_%s.png'%(opt.outf,contentName,styleName),normalize=True,scale_each=True,nrow=opt.batchSize)
             # vutils.save_image(transfer,'%s/%s.png'%(opt.outf,contentName),normalize=True,scale_each=True,nrow=opt.batchSize)
             print('Transferred image saved at %s%s_%s.png'%(opt.outf,contentName,styleName))
@@ -99,5 +99,4 @@ def LST_run(parser):
     t1 = time.time()
     avg_t = (t1-t0)/img_num
     print('LST average process time: {:1f}'.format(avg_t))
-    print(name_dir)
     
