@@ -5,8 +5,9 @@ from Inpainting_lib.run_inpainting import paint_run
 from Render_lib.run_render import render_run
 import torch
 from new_inpainting.config import config_parser
-
-
+# TODO:delete
+import glob
+import os
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
@@ -106,7 +107,13 @@ if __name__ == "__main__":
     depth_run(args.contentPath, args.depth_out, args.model_weights, args.model_type, args.optimize)
 
     # compute LST
-    name_dir = LST_run(parser)
+    # name_dir = LST_run(parser)
+    name_dir = {}
+    img_names = glob.glob(os.path.join(args.contentPath, "*"))
+    num_images = len(img_names)
+    for ind, img_name in enumerate(img_names):
+        name_dir[args.outf+img_name] = img_name[0]
+    
 
     # compute inpainting
     paint_run(args, name_dir)
