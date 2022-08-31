@@ -113,7 +113,7 @@ if __name__ == "__main__":
     num_images = len(img_names)
     for ind, img_name in enumerate(img_names):
         filename = os.path.splitext(os.path.basename(img_name))[0]
-        name_dir[args.contentPath] = filename
+        name_dir[args.contentPath+filename] = filename
     print(name_dir)
     
 
