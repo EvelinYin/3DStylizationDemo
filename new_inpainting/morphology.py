@@ -184,6 +184,7 @@ def erosion(
         neighborhood[kernel == 0] = -max_val
 
     if engine == 'unfold':
+        print(output.shape)
         output = output.unfold(2, se_h, 1).unfold(3, se_w, 1)
         
         output=output.cpu()
