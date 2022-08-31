@@ -124,7 +124,7 @@ if __name__ == "__main__":
         for ind, sty_name in enumerate(sty_names):
             filename = os.path.splitext(os.path.basename(img_name))[0]
             stylename = os.path.splitext(os.path.basename(sty_name))[0]
-            name_dir[args.outf+filename+"_"+stylename] = filename
+            name_dir[args.outf+filename] = filename
     print(name_dir)
     
 
