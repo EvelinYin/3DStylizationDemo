@@ -118,10 +118,13 @@ if __name__ == "__main__":
     # print(name_dir)
     
     img_names = glob.glob(os.path.join(args.outf, "*"))
+    sty_names = glob.glob(os.path.join(args.stylePath, "*"))
     num_images = len(img_names)
     for ind, img_name in enumerate(img_names):
-        filename = os.path.splitext(os.path.basename(img_name))[0]
-        name_dir[args.outf+filename] = filename
+        for ind, sty_name in enumerate(sty_names):
+            filename = os.path.splitext(os.path.basename(img_name))[0]
+            stylename = os.path.splitext(os.path.basename(sty_name))[0]
+            name_dir[args.outf+filename+"_"+stylename] = filename
     print(name_dir)
     
 
