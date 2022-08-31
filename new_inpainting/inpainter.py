@@ -178,6 +178,7 @@ class Inpainter():
                 context = torch.add(context, depth_add)
                 print("........[[[[[[[\\\\\\")
                 print(context.shape)
+                print(context)
                 holes = 1. - context
                 bbox = define_inpainting_bbox(context, border=40)
                 holes *= bbox
