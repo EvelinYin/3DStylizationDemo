@@ -107,13 +107,21 @@ if __name__ == "__main__":
     depth_run(args.contentPath, args.depth_out, args.model_weights, args.model_type, args.optimize)
 
     # compute LST
-    # name_dir = LST_run(parser)
+    LST_run(parser)
+    
     name_dir = {}
-    img_names = glob.glob(os.path.join(args.contentPath, "*"))
+    # img_names = glob.glob(os.path.join(args.contentPath, "*"))
+    # num_images = len(img_names)
+    # for ind, img_name in enumerate(img_names):
+    #     filename = os.path.splitext(os.path.basename(img_name))[0]
+    #     name_dir[args.contentPath+filename] = filename
+    # print(name_dir)
+    
+    img_names = glob.glob(os.path.join(args.outf, "*"))
     num_images = len(img_names)
     for ind, img_name in enumerate(img_names):
         filename = os.path.splitext(os.path.basename(img_name))[0]
-        name_dir[args.contentPath+filename] = filename
+        name_dir[args.outf+filename] = filename
     print(name_dir)
     
 
@@ -125,7 +133,7 @@ if __name__ == "__main__":
     # print("Inpainting finished")
 
     # run render
-    render_run(args) 
+    # render_run(args) 
 
 
 

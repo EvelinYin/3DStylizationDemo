@@ -72,33 +72,35 @@ def paint_run(args, name_dir):
     
     
       # load model outside the loop
-    print(f"Loading edge model at {time.time()}")
-    depth_edge_model = Inpaint_Edge_Net(init_weights=True)
-    depth_edge_weight = torch.load(config['depth_edge_model_ckpt'],
-                                map_location=torch.device(device))
-    depth_edge_model.load_state_dict(depth_edge_weight)
-    depth_edge_model = depth_edge_model.to(device)
-    depth_edge_model.eval()
+    # print(f"Loading edge model at {time.time()}")
+    # depth_edge_model = Inpaint_Edge_Net(init_weights=True)
+    # depth_edge_weight = torch.load(config['depth_edge_model_ckpt'],
+    #                             map_location=torch.device(device))
+    # depth_edge_model.load_state_dict(depth_edge_weight)
+    # depth_edge_model = depth_edge_model.to(device)
+    # depth_edge_model.eval()
 
-    print(f"Loading depth model at {time.time()}")
-    depth_feat_model = Inpaint_Depth_Net()
-    depth_feat_weight = torch.load(config['depth_feat_model_ckpt'],
-                                map_location=torch.device(device))
-    depth_feat_model.load_state_dict(depth_feat_weight, strict=True)
-    depth_feat_model = depth_feat_model.to(device)
-    depth_feat_model.eval()
-    depth_feat_model = depth_feat_model.to(device)
-    print(f"Loading rgb model at {time.time()}")
-    rgb_model = Inpaint_Color_Net()
-    rgb_feat_weight = torch.load(config['rgb_feat_model_ckpt'],
-                                map_location=torch.device(device))
-    rgb_model.load_state_dict(rgb_feat_weight)
-    rgb_model.eval()
-    rgb_model = rgb_model.to(device)
-    graph = None
+    # print(f"Loading depth model at {time.time()}")
+    # depth_feat_model = Inpaint_Depth_Net()
+    # depth_feat_weight = torch.load(config['depth_feat_model_ckpt'],
+    #                             map_location=torch.device(device))
+    # depth_feat_model.load_state_dict(depth_feat_weight, strict=True)
+    # depth_feat_model = depth_feat_model.to(device)
+    # depth_feat_model.eval()
+    # depth_feat_model = depth_feat_model.to(device)
+    # print(f"Loading rgb model at {time.time()}")
+    # rgb_model = Inpaint_Color_Net()
+    # rgb_feat_weight = torch.load(config['rgb_feat_model_ckpt'],
+    #                             map_location=torch.device(device))
+    # rgb_model.load_state_dict(rgb_feat_weight)
+    # rgb_model.eval()
+    # rgb_model = rgb_model.to(device)
+    # graph = None
     
-    type_check = "" 
-    count_type = 0
+    # type_check = "" 
+    # count_type = 0
+    
+    
     
     t0 = time.time()
     io_time = 0
@@ -140,27 +142,134 @@ def paint_run(args, name_dir):
             
             
             # old inpainting
-            print(f"Writing LDI (and basically doing everything) at {time.time()}")
-            xyz, rgb, image = write_ldi(image,
-                                    depth,
-                                    sample['int_mtx'],
-                                    config,
-                                    rgb_model,
-                                    depth_edge_model,
-                                    depth_edge_model,
-                                    depth_feat_model)
+            # print(f"Writing LDI (and basically doing everything) at {time.time()}")
+            # xyz, rgb, image = write_ldi(image,
+            #                         depth,
+            #                         sample['int_mtx'],
+            #                         config,
+            #                         rgb_model,
+            #                         depth_edge_model,
+            #                         depth_edge_model,
+            #                         depth_feat_model)
+
+            # h, w = config['original_h'], config['original_w']
+            # print('original height {:d}, width {:d}'.format(h, w))
+            # ph, pw = image.shape[:2]
+            # print('outpainted height {:d}, width {:d}'.format(ph, pw))
+            # y = xyz[:, 0] - (ph - h) // 2
+            # x = xyz[:, 1] - (pw - w) // 2
+            # xyz[:, 0], xyz[:, 1] = x, y
+            # xyz[:, -1] *= -1
+            # out = {'uv': xyz[..., :2].astype(np.int16), 
+            #     'z': xyz[..., 2:].astype(np.float32), 
+            #     'rgb': rgb, 
+            #     'h': h, 
+            #     'w': w, 
+            #     'full_h': image.shape[0], 
+            #     'full_w': image.shape[1], 
+            #     'fov': 60}
+            
+            # type_check = sample['src_pair_name']
+            # print(type_check)
+            # # sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(sample['src_pair_name'])), out, do_compression=True)
+            # # cv2.imwrite(os.path.join(config['ldi_folder'], 'image', '{:s}.png'.format(sample['src_pair_name'])), image[..., ::-1])
+            # sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(type_check)), out, do_compression=True)
+            # cv2.imwrite(os.path.join(config['ldi_folder'], 'image', '{:s}.png'.format(type_check)), image[..., ::-1])
+            
+            # torch.cuda.empty_cache()
+            
+            # new inpainting
+            
+            video_out_folder = os.path.join(args.input_dir, 'out')
+            os.makedirs(video_out_folder, exist_ok=True)
+            
+            model = SpaceTimeModel(args)
+            if model.start_step == 0:
+                raise Exception('no pretrained model found! please check the model path.')
+            
+            rs_img = image    
+            rs_depth = depth
+            
+     
+            rs_depth = torchvision.transforms.ToTensor()(rs_depth).float()[None]
+            rs_img = torchvision.transforms.ToTensor()(rs_img).float()[None]
+            
+            
+            device = "cuda:{}".format(args.local_rank)
+         
+            inpainter = Inpainter(args)
+            scale_shift = torch.tensor([1., 0.]).float()[None][0]
+            rs_depth = apply_scale_shift(rs_depth, scale_shift[0], scale_shift[1])
+            rgba_layers, depth_layers, mask_layers = inpainter.sequential_inpainting(rs_img, rs_depth)
 
             h, w = config['original_h'], config['original_w']
-            print('original height {:d}, width {:d}'.format(h, w))
-            ph, pw = image.shape[:2]
-            print('outpainted height {:d}, width {:d}'.format(ph, pw))
-            y = xyz[:, 0] - (ph - h) // 2
-            x = xyz[:, 1] - (pw - w) // 2
-            xyz[:, 0], xyz[:, 1] = x, y
-            xyz[:, -1] *= -1
-            out = {'uv': xyz[..., :2].astype(np.int16), 
-                'z': xyz[..., 2:].astype(np.float32), 
-                'rgb': rgb, 
+            coord1 = get_coord_grids_pt(h, w, device=device).float()
+        
+            
+            
+            intrinsics = torch.from_numpy(sample['int_mtx'])
+
+            intrinsics = intrinsics.cuda()
+            coord1 = coord1.cuda()
+            rs_depth = rs_depth.cuda()
+
+            
+            depth_layers = apply_scale_shift(depth_layers, scale_shift[0], scale_shift[1])
+            
+            
+            num_layers = len(rgba_layers)
+
+            all_pts = []
+            all_rgbas = []
+            all_feats = []
+            all_masks = []
+            all_pts = []
+            all_rgbas = []
+            all_feats = []
+            all_masks = []
+            
+            all_depth = []
+            
+            all_coord = []
+            
+            coord = []
+            coord.append(coord1)
+            coord = torch.stack(coord)
+
+            for i in range(num_layers):
+           
+                alpha_i = rgba_layers[i][:, -1] > 0.5
+                rgba_i = rgba_layers[i]
+                mask_i = mask_layers[i]
+                pts1_i = unproject_pts_pt(intrinsics, coord1.reshape(-1, 2), depth_layers[i].flatten())
+                pts1_i = pts1_i.reshape(1, h, w, 3)
+                all_pts.append(pts1_i[alpha_i])
+                all_rgbas.append(rgba_i.permute(0, 2, 3, 1)[alpha_i])
+                all_masks.append(mask_i.permute(0, 2, 3, 1)[alpha_i])
+                all_depth.append(depth_layers[i].permute(0, 2, 3, 1)[alpha_i])
+                all_coord.append(coord[alpha_i])
+
+                
+            
+            all_pts = torch.cat(all_pts)
+            all_rgbas = torch.cat(all_rgbas)
+            all_masks = torch.cat(all_masks)
+            all_depth = torch.cat(all_depth)
+            all_coord = torch.cat(all_coord)
+
+            
+            all_pts = all_pts.cpu().numpy()
+            all_rgbas = all_rgbas[:, :3]
+            all_rgbas = all_rgbas.cpu().numpy()
+            all_rgbas = cv2.normalize(all_rgbas, None, alpha = 0, beta = 255, norm_type = cv2.NORM_MINMAX, dtype = cv2.CV_32F)
+            
+            all_depth = all_depth.cpu().numpy()     
+            all_coord = all_coord.cpu().numpy()
+           
+            
+            out = {'uv': all_coord[..., :2].astype(np.int16), 
+                'z': all_depth.astype(np.float32), 
+                'rgb': all_rgbas, 
                 'h': h, 
                 'w': w, 
                 'full_h': image.shape[0], 
@@ -168,124 +277,17 @@ def paint_run(args, name_dir):
                 'fov': 60}
             
             type_check = sample['src_pair_name']
-            print(type_check)
+
             # sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(sample['src_pair_name'])), out, do_compression=True)
             # cv2.imwrite(os.path.join(config['ldi_folder'], 'image', '{:s}.png'.format(sample['src_pair_name'])), image[..., ::-1])
             sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(type_check)), out, do_compression=True)
             cv2.imwrite(os.path.join(config['ldi_folder'], 'image', '{:s}.png'.format(type_check)), image[..., ::-1])
-            
             torch.cuda.empty_cache()
             
-            # new inpainting
-            
-    #         video_out_folder = os.path.join(args.input_dir, 'out')
-    #         os.makedirs(video_out_folder, exist_ok=True)
-            
-    #         model = SpaceTimeModel(args)
-    #         if model.start_step == 0:
-    #             raise Exception('no pretrained model found! please check the model path.')
-            
-    #         rs_img = image    
-    #         rs_depth = depth
-            
-     
-    #         rs_depth = torchvision.transforms.ToTensor()(rs_depth).float()[None]
-    #         rs_img = torchvision.transforms.ToTensor()(rs_img).float()[None]
-            
-            
-    #         device = "cuda:{}".format(args.local_rank)
-         
-    #         inpainter = Inpainter(args)
-    #         scale_shift = torch.tensor([1., 0.]).float()[None][0]
-    #         rs_depth = apply_scale_shift(rs_depth, scale_shift[0], scale_shift[1])
-    #         rgba_layers, depth_layers, mask_layers = inpainter.sequential_inpainting(rs_img, rs_depth)
-
-    #         h, w = config['original_h'], config['original_w']
-    #         coord1 = get_coord_grids_pt(h, w, device=device).float()
-        
-            
-            
-    #         intrinsics = torch.from_numpy(sample['int_mtx'])
-
-    #         intrinsics = intrinsics.cuda()
-    #         coord1 = coord1.cuda()
-    #         rs_depth = rs_depth.cuda()
-
-            
-    #         depth_layers = apply_scale_shift(depth_layers, scale_shift[0], scale_shift[1])
-            
-            
-    #         num_layers = len(rgba_layers)
-
-    #         all_pts = []
-    #         all_rgbas = []
-    #         all_feats = []
-    #         all_masks = []
-    #         all_pts = []
-    #         all_rgbas = []
-    #         all_feats = []
-    #         all_masks = []
-            
-    #         all_depth = []
-            
-    #         all_coord = []
-            
-    #         coord = []
-    #         coord.append(coord1)
-    #         coord = torch.stack(coord)
-
-    #         for i in range(num_layers):
-           
-    #             alpha_i = rgba_layers[i][:, -1] > 0.5
-    #             rgba_i = rgba_layers[i]
-    #             mask_i = mask_layers[i]
-    #             pts1_i = unproject_pts_pt(intrinsics, coord1.reshape(-1, 2), depth_layers[i].flatten())
-    #             pts1_i = pts1_i.reshape(1, h, w, 3)
-    #             all_pts.append(pts1_i[alpha_i])
-    #             all_rgbas.append(rgba_i.permute(0, 2, 3, 1)[alpha_i])
-    #             all_masks.append(mask_i.permute(0, 2, 3, 1)[alpha_i])
-    #             all_depth.append(depth_layers[i].permute(0, 2, 3, 1)[alpha_i])
-    #             all_coord.append(coord[alpha_i])
-
-                
-            
-    #         all_pts = torch.cat(all_pts)
-    #         all_rgbas = torch.cat(all_rgbas)
-    #         all_masks = torch.cat(all_masks)
-    #         all_depth = torch.cat(all_depth)
-    #         all_coord = torch.cat(all_coord)
-
-            
-    #         all_pts = all_pts.cpu().numpy()
-    #         all_rgbas = all_rgbas[:, :3]
-    #         all_rgbas = all_rgbas.cpu().numpy()
-    #         all_rgbas = cv2.normalize(all_rgbas, None, alpha = 0, beta = 255, norm_type = cv2.NORM_MINMAX, dtype = cv2.CV_32F)
-            
-    #         all_depth = all_depth.cpu().numpy()     
-    #         all_coord = all_coord.cpu().numpy()
-           
-            
-    #         out = {'uv': all_coord[..., :2].astype(np.int16), 
-    #             'z': all_depth.astype(np.float32), 
-    #             'rgb': all_rgbas, 
-    #             'h': h, 
-    #             'w': w, 
-    #             'full_h': image.shape[0], 
-    #             'full_w': image.shape[1], 
-    #             'fov': 60}
-            
-    #         type_check = sample['src_pair_name']
-
-    #         # sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(sample['src_pair_name'])), out, do_compression=True)
-    #         # cv2.imwrite(os.path.join(config['ldi_folder'], 'image', '{:s}.png'.format(sample['src_pair_name'])), image[..., ::-1])
-    #         sio.savemat(os.path.join(config['ldi_folder'], 'ldi', '{:s}.mat'.format(type_check)), out, do_compression=True)
-    #         cv2.imwrite(os.path.join(config['ldi_folder'], 'image', '{:s}.png'.format(type_check)), image[..., ::-1])
-    #         torch.cuda.empty_cache()
-            
-    # torch.cuda.synchronize()
-    # t1 = time.time()
-    # avg_t = (t1-t0-io_time)/len(sample_list)
-    # print('Inpainting average process time: {:1f}'.format(avg_t))
+    torch.cuda.synchronize()
+    t1 = time.time()
+    avg_t = (t1-t0-io_time)/len(sample_list)
+    print('Inpainting average process time: {:1f}'.format(avg_t))
     
     
     
