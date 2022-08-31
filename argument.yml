@@ -30,7 +30,8 @@ save_ply: True
 inference_video: True
 gpu_ids: 1
 offscreen_rendering: False
-img_format: '.png'
+# img_format: '.png'
+img_format: '.jpg'
 depth_format: '.pfm'
 render_format: '.mat'
 require_midas: False
