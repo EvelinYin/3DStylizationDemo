@@ -174,11 +174,11 @@ class Inpainter():
                 if alpha_i_eroded.sum() < 10:
                     continue
                 context = erosion((depth >= depth_bins[i]).float(), self.context_erosion_kernel)
-                context = torch.mul(context, depth_crack_mask_eroded)
-                context = torch.add(context, depth_add)
+                if i!= num_bins-1:
+                    context = torch.mul(context, depth_crack_mask_eroded)
+                    context = torch.add(context, depth_add)
                 print("........[[[[[[[\\\\\\")
                 print(context.shape)
-                print(context)
                 holes = 1. - context
                 bbox = define_inpainting_bbox(context, border=40)
                 holes *= bbox
