@@ -114,6 +114,7 @@ if __name__ == "__main__":
     for ind, img_name in enumerate(img_names):
         name_dir[args.outf+img_name] = img_name[0]
     
+    print(name_dir)
 
     # compute inpainting
     paint_run(args, name_dir)
