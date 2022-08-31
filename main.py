@@ -112,8 +112,8 @@ if __name__ == "__main__":
     img_names = glob.glob(os.path.join(args.contentPath, "*"))
     num_images = len(img_names)
     for ind, img_name in enumerate(img_names):
-        name_dir[img_name] = os.path.splitext(os.path.basename(img_name))[0]
-    
+        filename = os.path.splitext(os.path.basename(img_name))[0]
+        name_dir[args.contentPath] = filename
     print(name_dir)
     
 
