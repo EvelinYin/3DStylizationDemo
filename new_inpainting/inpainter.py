@@ -144,6 +144,8 @@ class Inpainter():
         
 
         num_bins = len(depth_bins) - 1
+        print(">>>>>>>>>>>>--------")
+        print(depth_bins)
        
 
         rgba_layers = []
