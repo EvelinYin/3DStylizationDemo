@@ -157,9 +157,9 @@ class Inpainter():
             if i!= num_bins-1:
                 depth_i_orginal = depth*alpha_i
                 depth_layer_diff = torch.sub(depth_bins[i+1], depth_i_orginal)
-                depth_crack_mask = (depth_layer_diff <= 1e-5)*(alpha_i)
+                depth_crack_mask = (depth_layer_diff <= 2e-5)*(alpha_i)
                 depth_add = depth*depth_crack_mask
-                depth_crack_mask_eroded = (depth_layer_diff > 1e-5)*(alpha_i)
+                depth_crack_mask_eroded = (depth_layer_diff > 2e-5)*(alpha_i)
 
             if i == 0:
                 rgba_i = torch.cat([rgb*alpha_i, alpha_i], dim=1)
