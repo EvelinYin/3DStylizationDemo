@@ -112,9 +112,10 @@ if __name__ == "__main__":
     img_names = glob.glob(os.path.join(args.contentPath, "*"))
     num_images = len(img_names)
     for ind, img_name in enumerate(img_names):
-        name_dir[args.outf+img_name[0]] = img_name[0]
+        name_dir[args.outf+img_name] = img_name[0]
     
     print(name_dir)
+    print(img_name)
 
     # compute inpainting
     paint_run(args, name_dir)
