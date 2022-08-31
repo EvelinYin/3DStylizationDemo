@@ -189,10 +189,10 @@ def erosion(
         
         output=output.cpu()
         neighborhood=neighborhood.cpu()
-        print("xxxxxxxxxx!!!!!!")
-        print(output.shape)
-        print(neighborhood.shape)
-        print((output - neighborhood).shape)
+        # print("xxxxxxxxxx!!!!!!")
+        # print(output.shape)
+        # print(neighborhood.shape)
+        # print((output - neighborhood).shape)
         
         output, _ = torch.min(output - neighborhood, 4)
         output, _ = torch.min(output, 4)
