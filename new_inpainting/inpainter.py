@@ -167,6 +167,8 @@ class Inpainter():
                 rgba_i = torch.cat([rgb*alpha_i, alpha_i], dim=1)
                 rgba_layers.append(rgba_i)
                 depth_i = refine_near_depth_discontinuity(depth, alpha_i)
+                depth_i = torch.mul(depth_i, depth_crack_mask_eroded)
+                depth_i = torch.add(depth_i, depth_add)
                 depth_layers.append(depth_i)
                 mask_layers.append(alpha_i)
                 pre_alpha = alpha_i.bool()
