@@ -178,6 +178,7 @@ class Inpainter():
                 alpha_i_eroded = erosion(alpha_i, self.context_erosion_kernel)
                 if alpha_i_eroded.sum() < 10:
                     continue
+                print("23333333333333666666666")
                 context = erosion((depth >= depth_bins[i]).float(), self.context_erosion_kernel)
                 # if i!= num_bins-1:
                 #     context = torch.mul(context, depth_crack_mask_eroded)
