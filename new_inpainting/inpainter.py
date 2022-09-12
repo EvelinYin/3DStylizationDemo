@@ -157,19 +157,19 @@ class Inpainter():
             alpha_i = (depth >= depth_bins[i]) * (depth < depth_bins[i+1])
             alpha_i = alpha_i.float()
             
-            if i!= num_bins-1:
-                depth_i_orginal = depth*alpha_i
-                depth_layer_diff = torch.sub(depth_bins[i+1], depth_i_orginal)
-                depth_crack_mask = (depth_layer_diff <= 0.001)*(alpha_i)
-                depth_add = depth*depth_crack_mask
-                depth_crack_mask_eroded = (depth_layer_diff > 0.001)*(alpha_i)
+            # if i!= num_bins-1:
+            #     depth_i_orginal = depth*alpha_i
+            #     depth_layer_diff = torch.sub(depth_bins[i+1], depth_i_orginal)
+            #     depth_crack_mask = (depth_layer_diff <= 0.001)*(alpha_i)
+            #     depth_add = depth*depth_crack_mask
+            #     depth_crack_mask_eroded = (depth_layer_diff > 0.001)*(alpha_i)
 
             if i == 0:
                 rgba_i = torch.cat([rgb*alpha_i, alpha_i], dim=1)
                 rgba_layers.append(rgba_i)
                 depth_i = refine_near_depth_discontinuity(depth, alpha_i)
-                depth_i = torch.mul(depth_i, depth_crack_mask_eroded)
-                depth_i = torch.add(depth_i, depth_add)
+                # depth_i = torch.mul(depth_i, depth_crack_mask_eroded)
+                # depth_i = torch.add(depth_i, depth_add)
                 depth_layers.append(depth_i)
                 mask_layers.append(alpha_i)
                 pre_alpha = alpha_i.bool()
@@ -179,9 +179,9 @@ class Inpainter():
                 if alpha_i_eroded.sum() < 10:
                     continue
                 context = erosion((depth >= depth_bins[i]).float(), self.context_erosion_kernel)
-                if i!= num_bins-1:
-                    context = torch.mul(context, depth_crack_mask_eroded)
-                    context = torch.add(context, depth_add)
+                # if i!= num_bins-1:
+                #     context = torch.mul(context, depth_crack_mask_eroded)
+                #     context = torch.add(context, depth_add)
                 print("........[[[[[[[\\\\\\")
                 print(context.shape)
                 holes = 1. - context
