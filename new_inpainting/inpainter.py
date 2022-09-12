@@ -155,7 +155,7 @@ class Inpainter():
         horizontal_filter = [[-1,0,1], [-2,0,2], [-1,0,1]]
         
         #get the dimensions of the image
-        n,m,d = depth.shape
+        t,t2,n,m = depth.shape
 
         #initialize the edges image
         edges_img = depth.copy()
