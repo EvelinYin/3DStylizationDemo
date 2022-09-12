@@ -158,7 +158,7 @@ class Inpainter():
         t,t2,n,m = depth.shape
 
         #initialize the edges image
-        edges_img = depth.copy()
+        edges_img = depth.clone().detach()
 
         #loop over all pixels in the image
         for row in range(3, n-2):
