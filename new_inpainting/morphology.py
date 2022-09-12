@@ -193,7 +193,7 @@ def erosion(
         print(output.shape)
         print(neighborhood.shape)
         print((output - neighborhood).shape)
-        
+        print(neighborhood)
         output, _ = torch.min(output - neighborhood, 4)
         print(output.shape)
         output, _ = torch.min(output, 4)
