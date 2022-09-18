@@ -147,9 +147,9 @@ class Inpainter():
         num_bins = len(depth_bins) - 1
         print(">>>>>>>>>>>>--------")
         print(depth_bins)
-        print(depth.shape)
+        print(rgb.shape)
         
-        edges = cv2.Canny(image=depth[0][0], threshold1=30, threshold2=100)
+        edges = cv2.Laplacian(rgb,cv2.CV_64F)
         
         # #define the vertical filter
         # vertical_filter = [[-1,-2,-1], [0,0,0], [1,2,1]]
