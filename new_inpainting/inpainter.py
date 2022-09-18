@@ -149,7 +149,7 @@ class Inpainter():
         print(depth_bins)
         print(depth.shape)
         
-        edges = cv2.Canny(depth, threshold1=30, threshold2=100)
+        edges = cv2.Canny(image=depth[0][0], threshold1=30, threshold2=100)
         
         # #define the vertical filter
         # vertical_filter = [[-1,-2,-1], [0,0,0], [1,2,1]]
