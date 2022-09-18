@@ -165,7 +165,7 @@ class Inpainter():
             for col in range(3, m-2):
                 
                 #create little local 3x3 box
-                local_pixels = depth[0][0][row-1:row+2, col-1:col+2, 0]
+                local_pixels = depth[0][0][row-1:row+2, col-1:col+2]
                 
                 #apply the vertical filter
                 vertical_transformed_pixels = vertical_filter*local_pixels
