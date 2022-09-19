@@ -149,7 +149,7 @@ class Inpainter():
         print(depth_bins)
         print(rgb.shape)
         
-        edges = cv2.Laplacian(rgb,cv2.CV_64F)
+        
         
         # #define the vertical filter
         # vertical_filter = [[-1,-2,-1], [0,0,0], [1,2,1]]
@@ -186,8 +186,6 @@ class Inpainter():
                 # #insert this edge score into the edges image
                 # edges_img[row, col] = [edge_score]*3
     
-        print("edge detectorrrrrrrr!!!!!!!!!")
-        print(edges)
         
         rgba_layers = []
         depth_layers = []

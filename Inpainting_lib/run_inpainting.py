@@ -191,6 +191,8 @@ def paint_run(args, name_dir):
             rs_depth = depth
             print("testtttt image shapeeeeeeeeeeeee")
             print(image.shape)
+            edges = cv2.Laplacian(image,cv2.CV_64F)
+            print(edges)
      
             rs_depth = torchvision.transforms.ToTensor()(rs_depth).float()[None]
             rs_img = torchvision.transforms.ToTensor()(rs_img).float()[None]
