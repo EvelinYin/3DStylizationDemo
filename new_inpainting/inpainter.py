@@ -103,7 +103,7 @@ class Inpainter():
                                                       unit_length=128, cuda=self.device)
         inpainted_rgb = inpainted_rgb.detach() * holes + context_rgb
         inpainted_a = holes + context
-        inpainted_a = opening(inpainted_a, self.alpha_kernel)
+        inpainted_a = opening(inpainted_a, self.alpha_kernel.cuda())
         inpainted_rgba = torch.cat([inpainted_rgb, inpainted_a], dim=1)
         return inpainted_rgba
 
@@ -194,7 +194,6 @@ class Inpainter():
                 bbox = define_inpainting_bbox(context, border=40)
                 holes *= bbox
                 edge = torch.zeros_like(holes)
-                edge = edge.cuda()
                 context_rgb = rgb * context
                 # inpaint depth
                 inpainted_depth_i = self.inpaint_depth(depth, holes, context, edge, (depth_bins[i], depth_bins[i+1]))
