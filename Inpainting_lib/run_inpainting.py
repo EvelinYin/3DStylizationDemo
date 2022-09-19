@@ -190,7 +190,7 @@ def paint_run(args, name_dir):
             rs_img = image    
             rs_depth = depth
             print("testtttt image shapeeeeeeeeeeeee")
-            print(image.shape)
+            print(depth.shape)
             edges = cv2.Laplacian(image,depth,cv2.CV_64F)
             print(edges)
      
