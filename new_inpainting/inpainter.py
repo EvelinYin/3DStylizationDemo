@@ -194,6 +194,7 @@ class Inpainter():
                 bbox = define_inpainting_bbox(context, border=40)
                 holes *= bbox
                 edge = torch.zeros_like(holes)
+                edge = edge.cuda()
                 context_rgb = rgb * context
                 # inpaint depth
                 inpainted_depth_i = self.inpaint_depth(depth, holes, context, edge, (depth_bins[i], depth_bins[i+1]))
