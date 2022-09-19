@@ -31,7 +31,7 @@ def refine_near_depth_discontinuity(depth, alpha, kernel_size=11):
     '''
     depth = depth * alpha
     depth_median_blurred = masked_median_blur(depth, alpha, kernel_size=kernel_size) * alpha
-    alpha_eroded = erosion(alpha, kernel=torch.ones(kernel_size, kernel_size).to(alpha.device), engine='convolution')
+    alpha_eroded = erosion(alpha, kernel=torch.ones(kernel_size, kernel_size).to(alpha.device))
     depth[alpha_eroded == 0] = depth_median_blurred[alpha_eroded == 0]
     return depth
 
@@ -179,11 +179,11 @@ class Inpainter():
                 pre_alpha = alpha_i.bool()
                 pre_inpainted_depth = depth * alpha_i
             else:
-                alpha_i_eroded = erosion(alpha_i, self.context_erosion_kernel, engine='convolution')
+                alpha_i_eroded = erosion(alpha_i, self.context_erosion_kernel)
                 if alpha_i_eroded.sum() < 10:
                     continue
                 print("23333333333333666666666")
-                context = erosion((depth >= depth_bins[i]).float(), self.context_erosion_kernel, engine='convolution')
+                context = erosion((depth >= depth_bins[i]).float(), self.context_erosion_kernel)
                 # if i!= num_bins-1:
                 #     context = torch.mul(context, depth_crack_mask_eroded)
                 #     context = torch.add(context, depth_add)
