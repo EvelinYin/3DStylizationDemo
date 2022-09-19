@@ -154,6 +154,9 @@ class Inpainter():
         rgba_layers = []
         depth_layers = []
         mask_layers = []
+        
+        print("&&&&&&this is the kernel")
+        print(self.context_erosion_kernel)
 
         for i in range(num_bins):
             alpha_i = (depth >= depth_bins[i]) * (depth < depth_bins[i+1])
@@ -164,8 +167,7 @@ class Inpainter():
             #     depth_layer_diff = torch.sub(depth_bins[i+1], depth_i_orginal)
             #     depth_crack_mask = (depth_layer_diff <= 0.001)*(alpha_i)
             #     depth_add = depth*depth_crack_mask
-            #     depth_crack_mask_eroded = (depth_layer_diff > 0.001)*(alpha_i)
-
+            #     depth_crack_mask_eroded = (depth_layer_diff > 0.001)*(alpha_i
             
 
             if i == 0:
