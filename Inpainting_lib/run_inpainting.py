@@ -184,7 +184,9 @@ def paint_run(args, name_dir):
             
             rs_img = image    
             rs_depth = depth
-            # print("testtttt image shapeeeeeeeeeeeee")
+            print("testtttt image shapeeeeeeeeeeeee")
+            print(image.shape)
+            print(image)
             # edges = edge_detector(image)
             # print(edges>=0.5)
      
