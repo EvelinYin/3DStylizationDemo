@@ -184,9 +184,9 @@ def paint_run(args, name_dir):
             
             rs_img = image    
             rs_depth = depth
-            print("testtttt image shapeeeeeeeeeeeee")
-            edges = edge_detector(image)
-            print(edges>=0.5)
+            # print("testtttt image shapeeeeeeeeeeeee")
+            # edges = edge_detector(image)
+            # print(edges>=0.5)
      
             rs_depth = torchvision.transforms.ToTensor()(rs_depth).float()[None]
             rs_img = torchvision.transforms.ToTensor()(rs_img).float()[None]

@@ -31,7 +31,7 @@ def refine_near_depth_discontinuity(depth, alpha, kernel_size=11):
     '''
     depth = depth * alpha
     depth_median_blurred = masked_median_blur(depth, alpha, kernel_size=kernel_size) * alpha
-    alpha_eroded = erosion(alpha, kernel=torch.ones(kernel_size, kernel_size).to(alpha.device))
+    alpha_eroded = erosion(alpha, kernel=torch.ones(kernel_size, kernel_size).to(alpha.device), engine='convolution')
     depth[alpha_eroded == 0] = depth_median_blurred[alpha_eroded == 0]
     return depth
 
@@ -149,42 +149,6 @@ class Inpainter():
         print(depth_bins)
         print(rgb.shape)
         
-        
-        
-        # #define the vertical filter
-        # vertical_filter = [[-1,-2,-1], [0,0,0], [1,2,1]]
-
-        # #define the horizontal filter
-        # horizontal_filter = [[-1,0,1], [-2,0,2], [-1,0,1]]
-        
-        # #get the dimensions of the image
-        # t,t2,n,m = depth.shape
-
-        # #initialize the edges image
-        # edges_img = depth.clone().detach()
-
-        # #loop over all pixels in the image
-        # for row in range(3, n-2):
-        #     for col in range(3, m-2):
-                
-        #         #create little local 3x3 box
-        #         local_pixels = depth[0][0][row-1:row+2, col-1:col+2][0]
-                
-                # #apply the vertical filter
-                # vertical_transformed_pixels = vertical_filter*local_pixels
-                # #remap the vertical score
-                # vertical_score = vertical_transformed_pixels.sum()/4
-                
-                # #apply the horizontal filter
-                # horizontal_transformed_pixels = horizontal_filter*local_pixels
-                # #remap the horizontal score
-                # horizontal_score = horizontal_transformed_pixels.sum()/4
-                
-                # #combine the horizontal and vertical scores into a total edge score
-                # edge_score = (vertical_score**2 + horizontal_score**2)**.5
-                
-                # #insert this edge score into the edges image
-                # edges_img[row, col] = [edge_score]*3
     
         
         rgba_layers = []
@@ -204,8 +168,6 @@ class Inpainter():
 
             
 
-            
-
             if i == 0:
                 rgba_i = torch.cat([rgb*alpha_i, alpha_i], dim=1)
                 rgba_layers.append(rgba_i)
@@ -217,11 +179,11 @@ class Inpainter():
                 pre_alpha = alpha_i.bool()
                 pre_inpainted_depth = depth * alpha_i
             else:
-                alpha_i_eroded = erosion(alpha_i, self.context_erosion_kernel)
+                alpha_i_eroded = erosion(alpha_i, self.context_erosion_kernel, engine='convolution')
                 if alpha_i_eroded.sum() < 10:
                     continue
                 print("23333333333333666666666")
-                context = erosion((depth >= depth_bins[i]).float(), self.context_erosion_kernel)
+                context = erosion((depth >= depth_bins[i]).float(), self.context_erosion_kernel, engine='convolution')
                 # if i!= num_bins-1:
                 #     context = torch.mul(context, depth_crack_mask_eroded)
                 #     context = torch.add(context, depth_add)
