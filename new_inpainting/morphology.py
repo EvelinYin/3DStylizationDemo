@@ -199,6 +199,9 @@ def erosion(
         output, _ = torch.min(output, 4)
         print(output.shape)
     elif engine == 'convolution':
+        print("output shapepppppepepepepe")
+        print(output.shape)
+        
         B, C, H, W = tensor.size()
         Hpad, Wpad = output.shape[-2:]
         reshape_kernel = _neight2channels_like_kernel(kernel)
