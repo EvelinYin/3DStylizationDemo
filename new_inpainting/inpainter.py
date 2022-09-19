@@ -189,11 +189,11 @@ class Inpainter():
                 #     context = torch.add(context, depth_add)
                 print("........[[[[[[[\\\\\\")
                 print(context.shape)
+                context = context.cuda()
                 holes = 1. - context
                 bbox = define_inpainting_bbox(context, border=40)
                 holes *= bbox
                 edge = torch.zeros_like(holes)
-                context = context.cuda()
                 context_rgb = rgb * context
                 # inpaint depth
                 inpainted_depth_i = self.inpaint_depth(depth, holes, context, edge, (depth_bins[i], depth_bins[i+1]))
