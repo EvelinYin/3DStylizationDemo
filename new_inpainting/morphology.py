@@ -208,6 +208,7 @@ def erosion(
         output, _ = F.conv2d(
             output.view(B * C, 1, Hpad, Wpad), reshape_kernel, padding=0, bias=-neighborhood.view(-1)
         ).min(dim=1)
+        print(output.shape)
         output = output.view(B, C, H, W)
     else:
         raise NotImplementedError(f"engine {engine} is unknown, use 'convolution' or 'unfold'")
