@@ -103,7 +103,7 @@ class Inpainter():
                                                       unit_length=128, cuda=self.device)
         inpainted_rgb = inpainted_rgb.detach() * holes + context_rgb
         inpainted_a = holes + context
-        inpainted_a = opening(inpainted_a.cuda(), self.alpha_kernel.cuda())
+        inpainted_a = opening(inpainted_a, self.alpha_kernel)
         inpainted_rgba = torch.cat([inpainted_rgb, inpainted_a], dim=1)
         return inpainted_rgba
 
