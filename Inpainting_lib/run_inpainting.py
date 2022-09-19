@@ -25,15 +25,10 @@ from new_inpainting.inpainter import Inpainter, resize_img
 from scipy.ndimage import median_filter
 import torchvision
 from new_inpainting.utils import (
+    edge_detector,
     unproject_pts_pt, 
     get_coord_grids_pt, 
-    apply_scale_shift, 
-    feature_extraction, 
-    render_pcd,
-    get_reprojection_mask,
-    define_camera_path,
-    process_boundary_mask,
-    homogenize_pt)
+    apply_scale_shift)
 from new_inpainting.model import SpaceTimeModel
 import time
 
@@ -190,8 +185,7 @@ def paint_run(args, name_dir):
             rs_img = image    
             rs_depth = depth
             print("testtttt image shapeeeeeeeeeeeee")
-            print(cv2.CV_64F)
-            edges = cv2.Laplacian(image,cv2.CV_64F)
+            edges = edge_detector(image)
             print(edges)
      
             rs_depth = torchvision.transforms.ToTensor()(rs_depth).float()[None]
