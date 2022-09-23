@@ -2,6 +2,7 @@ from typing import List, Optional
 
 import torch
 import torch.nn.functional as F
+import numpy as np
 
 __all__ = ["dilation", "erosion", "opening", "closing", "gradient", "top_hat", "bottom_hat"]
 
@@ -209,6 +210,9 @@ def erosion(
             output.view(B * C, 1, Hpad, Wpad), reshape_kernel, padding=0, bias=-neighborhood.view(-1)
         ).min(dim=1)
         print(output.shape)
+        file = open("kernel.txt", "w+")
+        file.write(str(kernel.numpy()))
+        file.close()
         output = output.view(B, C, H, W)
     else:
         raise NotImplementedError(f"engine {engine} is unknown, use 'convolution' or 'unfold'")
