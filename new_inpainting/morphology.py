@@ -208,7 +208,8 @@ def erosion(
         print(reshape_kernel)
         output, _ = F.conv2d(
             output.view(B * C, 1, Hpad, Wpad), reshape_kernel, padding=0, bias=-neighborhood.view(-1)
-        ).min(dim=1)
+        )
+        # .min(dim=1)
         print(output.shape)
         print(reshape_kernel.shape)
         print(str(reshape_kernel.cpu().numpy()[2][0]))
