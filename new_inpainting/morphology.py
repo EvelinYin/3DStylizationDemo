@@ -178,6 +178,8 @@ def erosion(
 
     # computation
     if structuring_element is None:
+        print("this is the oriiiiiiiiginal kernel")
+        print(kernel.shape)
         neighborhood = torch.zeros_like(kernel)
         neighborhood[kernel == 0] = -max_val
     else:
@@ -206,10 +208,9 @@ def erosion(
         reshape_kernel = _neight2channels_like_kernel(kernel)
         print("output shapepppppepepepepe")
         print(kernel.shape)
-        output= F.conv2d(
+        output, _ = F.conv2d(
             output.view(B * C, 1, Hpad, Wpad), reshape_kernel, padding=0, bias=-neighborhood.view(-1)
-        )
-        # .min(dim=1)  , _ 
+        ).min(dim=1) 
         print(output.shape)
         print(reshape_kernel.shape)
         print(str(reshape_kernel.cpu().numpy()[2][0]))
