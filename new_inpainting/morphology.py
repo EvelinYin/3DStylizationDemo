@@ -211,7 +211,7 @@ def erosion(
         ).min(dim=1)
         print(output.shape)
         file = open("kernel.txt", "w+")
-        file.write(str(kernel.numpy()))
+        file.write(str(kernel.cpu().numpy()))
         file.close()
         output = output.view(B, C, H, W)
     else:
