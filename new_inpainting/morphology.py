@@ -213,16 +213,15 @@ def erosion(
         print(pad_e)
         print(B)
         print(C)
-        print(neighborhood)
         print("now 2d convolution")
         output = F.conv2d(
             output.view(B * C, 1, Hpad, Wpad), reshape_kernel, padding=0, bias=-neighborhood.view(-1)
         )
         print(output.shape)
         print(reshape_kernel.shape)
-        print(output[0][0])
         output, _ = output.min(dim=1)
-        print(str(reshape_kernel.cpu().numpy()[2][0]))
+        print(output[0][0])
+        print(tensor[0][0])
         
         output = output.view(B, C, H, W)
     else:
