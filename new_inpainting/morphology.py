@@ -211,7 +211,7 @@ def erosion(
         ).min(dim=1)
         print(output.shape)
         print(reshape_kernel.shape)
-        print(str(reshape_kernel.cpu().numpy()[1][0]))
+        print(str(reshape_kernel.cpu().numpy()[2][0]))
         
         output = output.view(B, C, H, W)
     else:
