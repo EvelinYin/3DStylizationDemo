@@ -205,7 +205,7 @@ def erosion(
         Hpad, Wpad = output.shape[-2:]
         reshape_kernel = _neight2channels_like_kernel(kernel)
         print("output shapepppppepepepepe")
-        print(reshape_kernel.shape)
+        print(kernel.shape)
         output= F.conv2d(
             output.view(B * C, 1, Hpad, Wpad), reshape_kernel, padding=0, bias=-neighborhood.view(-1)
         )
