@@ -210,9 +210,8 @@ def erosion(
             output.view(B * C, 1, Hpad, Wpad), reshape_kernel, padding=0, bias=-neighborhood.view(-1)
         ).min(dim=1)
         print(output.shape)
-        file = open("kernel.txt", "w+")
-        file.write(str(reshape_kernel.cpu().numpy()[0][0]))
-        file.close()
+        print(str(reshape_kernel.cpu().numpy()[0][1]))
+        print(reshape_kernel.shape)
         output = output.view(B, C, H, W)
     else:
         raise NotImplementedError(f"engine {engine} is unknown, use 'convolution' or 'unfold'")
