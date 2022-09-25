@@ -220,8 +220,6 @@ def erosion(
         print(output.shape)
         print(reshape_kernel.shape)
         output, _ = output.min(dim=1)
-        print(output[0][0])
-        print(tensor[0][0])
         
         output = output.view(B, C, H, W)
     else:

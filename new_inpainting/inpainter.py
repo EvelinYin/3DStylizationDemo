@@ -5,6 +5,7 @@ from .networks.inpainting_nets import Inpaint_Depth_Net, Inpaint_Color_Net
 from .utils import masked_median_blur
 from .depth_layering import get_depth_bins
 import cv2
+from new_inpainting.utils import edge_detector
 
 # method from data_utils.py
 def resize_img(img, ds_factor, w_out=None, h_out=None):
@@ -157,6 +158,8 @@ class Inpainter():
         
         print("&&&&&&this is the kernel")
         print(self.context_erosion_kernel)
+        
+        edge_img = edge_detector(depth)
 
         for i in range(num_bins):
             alpha_i = (depth >= depth_bins[i]) * (depth < depth_bins[i+1])
