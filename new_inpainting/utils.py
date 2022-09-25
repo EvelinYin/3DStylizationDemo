@@ -35,7 +35,7 @@ def edge_detector(img):
     horizontal_filter = [[-1,0,1], [-2,0,2], [-1,0,1]]
     
     print("depth shape !@@@@@@@@@@@@")
-    print(depth.shape)
+    print(img.shape)
 
     #get the dimensions of the image
     n,m,d = img.shape
