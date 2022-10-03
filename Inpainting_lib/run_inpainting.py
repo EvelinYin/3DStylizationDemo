@@ -25,7 +25,6 @@ from new_inpainting.inpainter import Inpainter, resize_img
 from scipy.ndimage import median_filter
 import torchvision
 from new_inpainting.utils import (
-    edge_detector,
     unproject_pts_pt, 
     get_coord_grids_pt, 
     apply_scale_shift)
@@ -112,6 +111,14 @@ def paint_run(args, name_dir):
         print(f"Running depth extraction at {time.time()}")
 
         data, _ = read_pfm(sample['depth_fi'])
+        
+        depth_png = cv2.imread("./depth_out/15.png")
+        
+        # with open('depth_data.txt', 'w') as fp:
+        #     for sublist in depth_png:
+        #         if sublist is not None:    # filter out None items
+        #             print(*sublist, file=fp)
+        
         config['output_h'], config['output_w'] = data.shape[:2]
         config['original_h'], config['original_w'] = config['output_h'], config['output_w']
 
@@ -123,7 +130,16 @@ def paint_run(args, name_dir):
             config['gray_image'] = False
         
         image = cv2.resize(image, (config['output_w'], config['output_h']), interpolation=cv2.INTER_NEAREST)
-        depth = read_MiDaS_depth(sample['depth_fi'], 3.0, config['output_h'], config['output_w'])
+        
+                    
+        depth= read_MiDaS_depth(sample['depth_fi'], 3.0, config['output_h'], config['output_w'])
+        
+        # with open('depth_list_og.txt', 'w') as fp:
+        #     for sublist in depth_og:
+        #         if sublist is not None:    # filter out None items
+        #             print(*sublist, file=fp)
+        
+        
         mean_loc_depth = depth[depth.shape[0]//2, depth.shape[1]//2]
 
         if not(config['load_ply'] is True and os.path.exists(mesh_fi)):
@@ -195,11 +211,51 @@ def paint_run(args, name_dir):
             
             
             device = "cuda:{}".format(args.local_rank)
+            
+            # img_gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+            
+            sobel_x = cv2.Sobel(depth_png, cv2.CV_64F, 1, 0, ksize=5) # X kernel
+            sobel_y = cv2.Sobel(depth_png, cv2.CV_64F, 0, 1, ksize=5) # Y kernel  
+            
+            abs_grad_x = cv2.convertScaleAbs(sobel_x)
+            abs_grad_y = cv2.convertScaleAbs(sobel_y)
+        
+            edges = cv2.addWeighted(abs_grad_x, 0.5, abs_grad_y, 0.5, 0)
+            print("sobelllllllllllllllllll")
+            print(edges.max())
+            print(edges.min())
+            edge_thd = np.quantile(edges, .97)
+            print(edge_thd)
+            edges = edges >= edge_thd
+            
+            with open('edges_sobel.txt', 'w') as fp:
+                for sublist in edges:
+                    if sublist is not None:    # filter out None items
+                        print(*sublist, file=fp)
+            
+            # with open('depth_normed.txt', 'w') as fp:
+            #     for sublist in depth_normed:
+            #         if sublist is not None:    # filter out None items
+            #             print(*sublist, file=fp)
+            
+            
+         
+            # filtered_image = cv2.Laplacian(img_gray, ksize=3, ddepth=cv2.CV_16S)
+            
+            # edges = cv2.Canny(image=depth_png, threshold1=100, threshold2=200)
+            cv2.imwrite('edge_k5.png', edges)
+            # edges = edges == 0
+            edges = torchvision.transforms.ToTensor()(edges).float()[None].cuda()
+            print("edgessssssssssssssssssssssssss")
+            print(edges.max())
+            print(edges.min())
+            
+            
          
             inpainter = Inpainter(args)
             scale_shift = torch.tensor([1., 0.]).float()[None][0]
             rs_depth = apply_scale_shift(rs_depth, scale_shift[0], scale_shift[1])
-            rgba_layers, depth_layers, mask_layers = inpainter.sequential_inpainting(rs_img, rs_depth)
+            rgba_layers, depth_layers, mask_layers = inpainter.sequential_inpainting(rs_img, rs_depth, edges)
 
             h, w = config['original_h'], config['original_w']
             coord1 = get_coord_grids_pt(h, w, device=device).float()
@@ -234,9 +290,10 @@ def paint_run(args, name_dir):
             coord = []
             coord.append(coord1)
             coord = torch.stack(coord)
+            print(num_layers)
+            
 
             for i in range(num_layers):
-           
                 alpha_i = rgba_layers[i][:, -1] > 0.5
                 rgba_i = rgba_layers[i]
                 mask_i = mask_layers[i]
@@ -247,8 +304,17 @@ def paint_run(args, name_dir):
                 all_masks.append(mask_i.permute(0, 2, 3, 1)[alpha_i])
                 all_depth.append(depth_layers[i].permute(0, 2, 3, 1)[alpha_i])
                 all_coord.append(coord[alpha_i])
-
                 
+                # save layered depth
+                # print((depth_layers[i].permute(0, 2, 3, 1)[0, :, :, 0]*alpha_i[0, :, :]).cpu().numpy().shape)
+                # layered_depth = (depth_layers[i].permute(0, 2, 3, 1)[0, :, :, 0]*alpha_i[0, :, :]).cpu().numpy()
+                # layered_depth = ((2**(8*2))-1) * (layered_depth - layered_depth.min()) / (layered_depth.max() - layered_depth.min())
+                
+                # cv2.imwrite(os.path.join('./layered_depth', 'layer', '{:s}.png'.format(str(i))), layered_depth.astype("uint16"))
+                
+                
+
+            
             
             all_pts = torch.cat(all_pts)
             all_rgbas = torch.cat(all_rgbas)
@@ -261,6 +327,7 @@ def paint_run(args, name_dir):
             all_rgbas = all_rgbas[:, :3]
             all_rgbas = all_rgbas.cpu().numpy()
             all_rgbas = cv2.normalize(all_rgbas, None, alpha = 0, beta = 255, norm_type = cv2.NORM_MINMAX, dtype = cv2.CV_32F)
+            
             
             all_depth = all_depth.cpu().numpy()     
             all_coord = all_coord.cpu().numpy()

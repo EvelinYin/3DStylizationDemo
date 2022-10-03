@@ -5,7 +5,9 @@ from .networks.inpainting_nets import Inpaint_Depth_Net, Inpaint_Color_Net
 from .utils import masked_median_blur
 from .depth_layering import get_depth_bins
 import cv2
-from new_inpainting.utils import edge_detector
+import torchvision
+import numpy as np
+import os
 
 # method from data_utils.py
 def resize_img(img, ds_factor, w_out=None, h_out=None):
@@ -26,13 +28,18 @@ def resize_img(img, ds_factor, w_out=None, h_out=None):
         img = cv2.resize(img, (int(w_out), int(h_out)), interpolation=interpolation_method)
     return img
 
-def refine_near_depth_discontinuity(depth, alpha, kernel_size=11):
+def refine_near_depth_discontinuity(depth, alpha, kernel_size=11, edges=None):
     '''
     median filtering the depth discontinuity boundary
     '''
     depth = depth * alpha
     depth_median_blurred = masked_median_blur(depth, alpha, kernel_size=kernel_size) * alpha
     alpha_eroded = erosion(alpha, kernel=torch.ones(kernel_size, kernel_size).to(alpha.device), engine = 'convolution')
+    # if(edges != None):
+    #     alpha_eroded = alpha_eroded == 0
+    #     alpha_eroded = alpha_eroded * edges
+    #     alpha_eroded = alpha_eroded == 0
+    #     alpha_eroded = alpha_eroded.long()
     depth[alpha_eroded == 0] = depth_median_blurred[alpha_eroded == 0]
     return depth
 
@@ -125,7 +132,7 @@ class Inpainter():
         inpainted_depth = torch.clamp(inpainted_depth, min=min(depth_range)*0.9)
         return inpainted_depth
 
-    def sequential_inpainting(self, rgb, depth):
+    def sequential_inpainting(self, rgb, depth, edges):
         '''
         :param rgb: [1, 3, H, W]
         :param depth: [1, 1, H, W]
@@ -144,22 +151,35 @@ class Inpainter():
         depth_bins = get_depth_bins(depth,num_bins=5)
         
         
+        
 
         num_bins = len(depth_bins) - 1
         print(">>>>>>>>>>>>--------")
         print(depth_bins)
         print(rgb.shape)
         
+      
+        
+        
+        
+        # uint8_depth = np.uint8(depth.cpu().numpy()[0][0])
+        
+        # with open('depth_uint8.txt', 'w') as fp:
+        #     for sublist in uint8_depth:
+        #         if sublist is not None:    # filter out None items
+        #             print(*sublist, file=fp)
+        
+        # edges = cv2.Canny(image=uint8_depth, threshold1=1, threshold2=100)
+        # cv2.imwrite('edge.png', edges)
+        # edges = edges == 255
+        # edges = torchvision.transforms.ToTensor()(edges).float()[None].cuda()
+        # print(edges)
     
         
         rgba_layers = []
         depth_layers = []
         mask_layers = []
         
-        print("&&&&&&this is the kernel")
-        print(self.context_erosion_kernel)
-        
-        edge_img = edge_detector(depth)
 
         for i in range(num_bins):
             alpha_i = (depth >= depth_bins[i]) * (depth < depth_bins[i+1])
@@ -170,13 +190,13 @@ class Inpainter():
             #     depth_layer_diff = torch.sub(depth_bins[i+1], depth_i_orginal)
             #     depth_crack_mask = (depth_layer_diff <= 0.001)*(alpha_i)
             #     depth_add = depth*depth_crack_mask
-            #     depth_crack_mask_eroded = (depth_layer_diff > 0.001)*(alpha_i
-            
+            #     depth_crack_mask_eroded = (depth_layer_diff > 0.001)*(alpha_i)
+            edges = (1. - (edges * alpha_i))
 
             if i == 0:
                 rgba_i = torch.cat([rgb*alpha_i, alpha_i], dim=1)
                 rgba_layers.append(rgba_i)
-                depth_i = refine_near_depth_discontinuity(depth, alpha_i)
+                depth_i = refine_near_depth_discontinuity(depth, alpha_i, edges=edges)
                 # depth_i = torch.mul(depth_i, depth_crack_mask_eroded)
                 # depth_i = torch.add(depth_i, depth_add)
                 depth_layers.append(depth_i)
@@ -185,6 +205,7 @@ class Inpainter():
                 pre_inpainted_depth = depth * alpha_i
             else:
                 alpha_i_eroded = erosion(alpha_i, self.context_erosion_kernel, engine = 'convolution')
+                # alpha_i_eroded = alpha_i_eroded * edges
                 if alpha_i_eroded.sum() < 10:
                     continue
                 print("23333333333333666666666")
@@ -192,6 +213,16 @@ class Inpainter():
                 # if i!= num_bins-1:
                 #     context = torch.mul(context, depth_crack_mask_eroded)
                 #     context = torch.add(context, depth_add)
+                print("5666655555555555555555555")
+                print(context.shape)
+                with open('context.txt', 'w') as fp:
+                    for sublist in context[0][0].cpu().numpy():
+                        print(*sublist, file=fp)
+                # context = context == 0 
+                # context = context * edges
+                # context = context == 0
+                # context = context.long()
+                
                 print("........[[[[[[[\\\\\\")
                 print(context.shape)
                 context = context.cuda()
@@ -200,6 +231,14 @@ class Inpainter():
                 holes *= bbox
                 edge = torch.zeros_like(holes)
                 context_rgb = rgb * context
+                
+                # .......
+                # print((.permute(0, 2, 3, 1)[0, :, :, 0]*alpha_i[0, :, :]).cpu().numpy().shape)
+                # layered_depth = (depth_layers[i].permute(0, 2, 3, 1)[0, :, :, 0]*alpha_i[0, :, :]).cpu().numpy()
+                # layered_depth = ((2**(8*2))-1) * (layered_depth - layered_depth.min()) / (layered_depth.max() - layered_depth.min())
+                
+                # cv2.imwrite(os.path.join('./layered_depth', 'layer', '{:s}.png'.format(str(i))), layered_depth.astype("uint16"))
+                
                 # inpaint depth
                 inpainted_depth_i = self.inpaint_depth(depth, holes, context, edge, (depth_bins[i], depth_bins[i+1]))
                 depth_near_mask = (inpainted_depth_i < depth_bins[i+1]).float()
@@ -209,11 +248,14 @@ class Inpainter():
                     # only keep the content whose depth is smaller than the upper limit of the current layer
                     # otherwise the inpainted content on the far-depth edge will falsely occlude the next layer.
                     inpainted_rgba_i *= depth_near_mask
-                    inpainted_depth_i = refine_near_depth_discontinuity(inpainted_depth_i, inpainted_rgba_i[:, [-1]])
+                    inpainted_depth_i = refine_near_depth_discontinuity(inpainted_depth_i, inpainted_rgba_i[:, [-1]], edges=edges)
 
                 inpainted_alpha_i = inpainted_rgba_i[:, [-1]].bool()
                 mask_wrong_ordering = (inpainted_depth_i <= pre_inpainted_depth) * inpainted_alpha_i
                 inpainted_depth_i[mask_wrong_ordering] = pre_inpainted_depth[mask_wrong_ordering] * 1.05
+                
+                print("&&&&&&&&&&&&&&&&&&&&&&&&&&&&&")
+                print(inpainted_depth_i.shape)
 
                 rgba_layers.append(inpainted_rgba_i)
                 depth_layers.append(inpainted_depth_i)
@@ -222,9 +264,11 @@ class Inpainter():
                 pre_alpha[inpainted_alpha_i] = True
                 pre_inpainted_depth[inpainted_alpha_i > 0] = inpainted_depth_i[inpainted_alpha_i > 0]
 
+        print("wobulijpefhoseieqpoiqurpeaihfoiseuhfcisuducsfgwiurgfi")
+        print(len(depth_layers))
         rgba_layers = torch.stack(rgba_layers)
         depth_layers = torch.stack(depth_layers)
         mask_layers = torch.stack(mask_layers)
-    
+        
 
         return rgba_layers, depth_layers, mask_layers
