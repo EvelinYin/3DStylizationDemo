@@ -224,9 +224,21 @@ def paint_run(args, name_dir):
             print("sobelllllllllllllllllll")
             print(edges.max())
             print(edges.min())
-            edge_thd = np.quantile(edges, .97)
+            
+            cv2.imwrite('edge_k5.png', edges)
+            
+            # because depth has three dimension with same num, so filter it into 1 dim
+            edges, _ = edges.min(dim=1)
+            edges_norm = np.divide(edges,255)
+            
+            
+            edge_thd = np.quantile(edges, .75)
             print(edge_thd)
+            edge_thd = 123
             edges = edges >= edge_thd
+            print("edge mask shape @@@@@@@@@@@@@@@@")
+            print(edges.shape)
+            edges_norm = np.multiply(edges, edges_norm)
             
             with open('edges_sobel.txt', 'w') as fp:
                 for sublist in edges:
@@ -243,9 +255,10 @@ def paint_run(args, name_dir):
             # filtered_image = cv2.Laplacian(img_gray, ksize=3, ddepth=cv2.CV_16S)
             
             # edges = cv2.Canny(image=depth_png, threshold1=100, threshold2=200)
-            cv2.imwrite('edge_k5.png', edges)
+            
             # edges = edges == 0
             edges = torchvision.transforms.ToTensor()(edges).float()[None].cuda()
+            edges_norm = torchvision.transforms.ToTensor()(edges_norm).float()[None].cuda()
             print("edgessssssssssssssssssssssssss")
             print(edges.max())
             print(edges.min())
@@ -255,7 +268,7 @@ def paint_run(args, name_dir):
             inpainter = Inpainter(args)
             scale_shift = torch.tensor([1., 0.]).float()[None][0]
             rs_depth = apply_scale_shift(rs_depth, scale_shift[0], scale_shift[1])
-            rgba_layers, depth_layers, mask_layers = inpainter.sequential_inpainting(rs_img, rs_depth, edges)
+            rgba_layers, depth_layers, mask_layers = inpainter.sequential_inpainting(rs_img, rs_depth, edges, edges_norm)
 
             h, w = config['original_h'], config['original_w']
             coord1 = get_coord_grids_pt(h, w, device=device).float()

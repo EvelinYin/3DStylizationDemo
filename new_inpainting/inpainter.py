@@ -1,6 +1,6 @@
 import torch
 from kornia.filters import gaussian_blur2d
-from .morphology import opening, erosion
+from .morphology import opening, erosion, dilation
 from .networks.inpainting_nets import Inpaint_Depth_Net, Inpaint_Color_Net
 from .utils import masked_median_blur
 from .depth_layering import get_depth_bins
@@ -35,11 +35,11 @@ def refine_near_depth_discontinuity(depth, alpha, kernel_size=11, edges=None):
     depth = depth * alpha
     depth_median_blurred = masked_median_blur(depth, alpha, kernel_size=kernel_size) * alpha
     alpha_eroded = erosion(alpha, kernel=torch.ones(kernel_size, kernel_size).to(alpha.device), engine = 'convolution')
-    # if(edges != None):
-    #     alpha_eroded = alpha_eroded == 0
-    #     alpha_eroded = alpha_eroded * edges
-    #     alpha_eroded = alpha_eroded == 0
-    #     alpha_eroded = alpha_eroded.long()
+    if(edges != None):
+        print("&&&&&&&&&&&&&&")
+        print(sum(1. - alpha_eroded))
+        alpha_eroded = (1. - alpha_eroded) * edges
+        alpha_eroded = 1. - alpha_eroded
     depth[alpha_eroded == 0] = depth_median_blurred[alpha_eroded == 0]
     return depth
 
@@ -132,7 +132,7 @@ class Inpainter():
         inpainted_depth = torch.clamp(inpainted_depth, min=min(depth_range)*0.9)
         return inpainted_depth
 
-    def sequential_inpainting(self, rgb, depth, edges):
+    def sequential_inpainting(self, rgb, depth, edges, edges_norm):
         '''
         :param rgb: [1, 3, H, W]
         :param depth: [1, 1, H, W]
@@ -148,7 +148,7 @@ class Inpainter():
      
         
         
-        depth_bins = get_depth_bins(depth,num_bins=5)
+        depth_bins = get_depth_bins(depth,num_bins=8)
         
         
         
@@ -157,6 +157,16 @@ class Inpainter():
         print(">>>>>>>>>>>>--------")
         print(depth_bins)
         print(rgb.shape)
+        
+        edges = edges * edges_norm
+        thd = torch.quantile(edges, 0.9)
+        print()
+        edges = erosion(edges, self.context_erosion_kernel, engine = 'convolution', min_to_max=True, thd=thd)
+        
+        # edges = dilation(edges, self.context_erosion_kernel, engine = 'convolution')
+        
+        print("*******************")
+        print(edges.shape)
         
       
         
@@ -191,7 +201,8 @@ class Inpainter():
             #     depth_crack_mask = (depth_layer_diff <= 0.001)*(alpha_i)
             #     depth_add = depth*depth_crack_mask
             #     depth_crack_mask_eroded = (depth_layer_diff > 0.001)*(alpha_i)
-            edges = (1. - (edges * alpha_i))
+            
+            # edges = (1. - (edges * alpha_i))
 
             if i == 0:
                 rgba_i = torch.cat([rgb*alpha_i, alpha_i], dim=1)
@@ -205,26 +216,25 @@ class Inpainter():
                 pre_inpainted_depth = depth * alpha_i
             else:
                 alpha_i_eroded = erosion(alpha_i, self.context_erosion_kernel, engine = 'convolution')
-                # alpha_i_eroded = alpha_i_eroded * edges
-                if alpha_i_eroded.sum() < 10:
-                    continue
+                alpha_i_eroded = (1. - alpha_i_eroded) * edges
+                alpha_i_eroded = 1. - alpha_i_eroded
                 print("23333333333333666666666")
+                print((depth >= depth_bins[i]).shape)
+                # if alpha_i_eroded.sum() < 10:
+                #     continue
+                
                 context = erosion((depth >= depth_bins[i]).float(), self.context_erosion_kernel, engine = 'convolution')
                 # if i!= num_bins-1:
                 #     context = torch.mul(context, depth_crack_mask_eroded)
                 #     context = torch.add(context, depth_add)
-                print("5666655555555555555555555")
-                print(context.shape)
-                with open('context.txt', 'w') as fp:
-                    for sublist in context[0][0].cpu().numpy():
-                        print(*sublist, file=fp)
-                # context = context == 0 
-                # context = context * edges
-                # context = context == 0
-                # context = context.long()
-                
                 print("........[[[[[[[\\\\\\")
                 print(context.shape)
+                context = (1. - context) * edges
+                context = 1. - context
+                
+               
+                
+               
                 context = context.cuda()
                 holes = 1. - context
                 bbox = define_inpainting_bbox(context, border=40)

@@ -116,6 +116,8 @@ def erosion(
     border_value: float = 0.0,
     max_val: float = 1e4,
     engine: str = 'unfold',
+    min_to_max = False,
+    thd = None
 ) -> torch.Tensor:
     r"""Return the eroded image applying the same kernel in each channel.
 
@@ -219,7 +221,11 @@ def erosion(
         )
         print(output.shape)
         print(reshape_kernel.shape)
-        output, _ = output.min(dim=1)
+        if min_to_max == False:
+            output, _ = output.min(dim=1)
+        else:
+            output = output >= thd
+            output, _ = output.max(dim=1)
         
         output = output.view(B, C, H, W)
     else:
