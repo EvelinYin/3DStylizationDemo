@@ -117,7 +117,8 @@ def erosion(
     max_val: float = 1e4,
     engine: str = 'unfold',
     min_to_max = False,
-    thd = None
+    thd = None,
+    edge_i = None
 ) -> torch.Tensor:
     r"""Return the eroded image applying the same kernel in each channel.
 
@@ -190,7 +191,12 @@ def erosion(
 
     if engine == 'unfold':
         print(output.shape)
-        output = output.unfold(2, se_h, 1).unfold(3, se_w, 1)
+        output = output.unfold(2, se_h, 1)
+        print("unfold 11111111111111")
+        print(output.shape)
+        output = output.unfold(3, se_w, 1)
+        print("unfold 2222222222222")
+        print(output.shape)
         
         # output=output.cpu()
         # neighborhood=neighborhood.cpu()
@@ -208,21 +214,29 @@ def erosion(
         B, C, H, W = tensor.size()
         Hpad, Wpad = output.shape[-2:]
         reshape_kernel = _neight2channels_like_kernel(kernel)
-        print("output shapepppppepepepepe")
-        print(kernel.shape)
-        print(output.shape)
-        print(Hpad, Wpad)
-        print(pad_e)
-        print(B)
-        print(C)
+        # print("output shapepppppepepepepe")
+        # print(kernel.shape)
+        # print(Hpad, Wpad)
+        # print(pad_e)
+        # print(B)
+        # print(C)
         print("now 2d convolution")
+        
         output = F.conv2d(
             output.view(B * C, 1, Hpad, Wpad), reshape_kernel, padding=0, bias=-neighborhood.view(-1)
         )
         print(output.shape)
         print(reshape_kernel.shape)
         if min_to_max == False:
+            if edge_i != None:
+                print("?????????????''''''''''''''''''''")
+                print(edge_i.shape)
+                edge_rep = edge_i.repeat(1,reshape_kernel.shape[0],1,1)
+                print(edge_rep.shape)
+                output = torch.add(output, edge_rep)
+                print(output.shape)
             output, _ = output.min(dim=1)
+            print(output.shape)
         else:
             output = output >= thd
             output, _ = output.max(dim=1)
@@ -231,7 +245,8 @@ def erosion(
     else:
         raise NotImplementedError(f"engine {engine} is unknown, use 'convolution' or 'unfold'")
 
-    return output
+    print((output >= torch.ones(output.shape).cuda()).long().shape)
+    return (output >= torch.ones(output.shape).cuda()).long()
 
 
 def opening(

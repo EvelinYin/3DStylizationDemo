@@ -34,12 +34,10 @@ def refine_near_depth_discontinuity(depth, alpha, kernel_size=11, edges=None):
     '''
     depth = depth * alpha
     depth_median_blurred = masked_median_blur(depth, alpha, kernel_size=kernel_size) * alpha
-    alpha_eroded = erosion(alpha, kernel=torch.ones(kernel_size, kernel_size).to(alpha.device), engine = 'convolution')
-    if(edges != None):
-        print("&&&&&&&&&&&&&&")
-        print(sum(1. - alpha_eroded))
-        alpha_eroded = (1. - alpha_eroded) * edges
-        alpha_eroded = 1. - alpha_eroded
+    alpha_eroded = erosion(alpha, kernel=torch.ones(kernel_size, kernel_size).to(alpha.device), engine = 'convolution', edge_i = edges)
+    # if(edges != None):
+    #     alpha_eroded = (1. - alpha_eroded) * edges
+    #     alpha_eroded = 1. - alpha_eroded
     depth[alpha_eroded == 0] = depth_median_blurred[alpha_eroded == 0]
     return depth
 
@@ -152,21 +150,58 @@ class Inpainter():
         
         
         
+        
 
         num_bins = len(depth_bins) - 1
+        
+                # save layered depth
+        
+        for i in range(num_bins):
+            alpha_i = (depth >= depth_bins[i]) * (depth < depth_bins[i+1])
+            tmp_d = depth
+            print((tmp_d.permute(0, 2, 3, 1)[0, :, :, 0]*alpha_i[0, :, :]).cpu().numpy().shape)
+            layered_depth = (tmp_d.permute(0, 2, 3, 1)[0, :, :, 0]*alpha_i[0, :, :]).cpu().numpy()
+            layered_depth = ((2**(8*2))-1) * (layered_depth - layered_depth.min()) / (layered_depth.max() - layered_depth.min())
+            cv2.imwrite(os.path.join('./layered_depth', 'layer_og', '{:s}.png'.format(str(i))), layered_depth[0].astype("uint16"))
+        
+        
+        
         print(">>>>>>>>>>>>--------")
         print(depth_bins)
         print(rgb.shape)
         
-        edges = edges * edges_norm
-        thd = torch.quantile(edges, 0.9)
-        print()
-        edges = erosion(edges, self.context_erosion_kernel, engine = 'convolution', min_to_max=True, thd=thd)
+        print("*******************")
+        print(edges.shape)
+        
+        # edges = edges * edges_norm
+        thd = torch.quantile(edges_norm, 0.95)
+        print(thd)
+        edges_norm = edges*edges_norm
+        
+        # TODO: mulyiply edges with norm edges
+        # edges = erosion(edges, self.context_erosion_kernel, engine = 'convolution', min_to_max=True, thd=thd)
+        print("aiheihehehahahahahahahahah")
+        print(edges.max())
+        print(edges.min())
+        # cv2.imwrite('edge_k5.png', edges)
+        
+        # test = torch.tensor([254]).cuda()
+        # test = test.repeat(edges.shape[2], edges.shape[3])
+        # ones = torch.tensor([1]).cuda()
+        # test = test*edges
+        # test = test+ones
+        # print("============+++++========")
+        # print(test.max())
+        # print(test.min())
+        # print(test.shape)
+        # cv2.imwrite(os.path.join('./context_holes', 'edges_norm.png'), test[0][0].cpu().numpy())
+
+        
+        
         
         # edges = dilation(edges, self.context_erosion_kernel, engine = 'convolution')
         
-        print("*******************")
-        print(edges.shape)
+   
         
       
         
@@ -203,11 +238,13 @@ class Inpainter():
             #     depth_crack_mask_eroded = (depth_layer_diff > 0.001)*(alpha_i)
             
             # edges = (1. - (edges * alpha_i))
+            edge_i = edges * alpha_i
+            
 
             if i == 0:
                 rgba_i = torch.cat([rgb*alpha_i, alpha_i], dim=1)
                 rgba_layers.append(rgba_i)
-                depth_i = refine_near_depth_discontinuity(depth, alpha_i, edges=edges)
+                depth_i = refine_near_depth_discontinuity(depth, alpha_i, edges=edge_i)
                 # depth_i = torch.mul(depth_i, depth_crack_mask_eroded)
                 # depth_i = torch.add(depth_i, depth_add)
                 depth_layers.append(depth_i)
@@ -215,23 +252,38 @@ class Inpainter():
                 pre_alpha = alpha_i.bool()
                 pre_inpainted_depth = depth * alpha_i
             else:
-                alpha_i_eroded = erosion(alpha_i, self.context_erosion_kernel, engine = 'convolution')
-                alpha_i_eroded = (1. - alpha_i_eroded) * edges
-                alpha_i_eroded = 1. - alpha_i_eroded
+                
+                alpha_i_eroded = erosion(alpha_i, self.context_erosion_kernel, engine = 'convolution', edge_i = edge_i)
+                # alpha_i_eroded = alpha_i_eroded + edges
+                # alpha_i_eroded = (1. - alpha_i_eroded) * (edges*alpha_i)
+                # alpha_i_eroded = 1. - alpha_i_eroded
                 print("23333333333333666666666")
                 print((depth >= depth_bins[i]).shape)
-                # if alpha_i_eroded.sum() < 10:
-                #     continue
+                if alpha_i_eroded.sum() < 10:
+                    continue
                 
-                context = erosion((depth >= depth_bins[i]).float(), self.context_erosion_kernel, engine = 'convolution')
+                context = erosion((depth >= depth_bins[i]).float(), self.context_erosion_kernel, engine = 'convolution', edge_i=edge_i)
                 # if i!= num_bins-1:
                 #     context = torch.mul(context, depth_crack_mask_eroded)
                 #     context = torch.add(context, depth_add)
                 print("........[[[[[[[\\\\\\")
                 print(context.shape)
-                context = (1. - context) * edges
-                context = 1. - context
+                # context_holes = (1. - context) * edges
+                # context_holes = 1. - context
                 
+                test = torch.tensor([254]).cuda()
+                test = test.repeat(context.shape[2], context.shape[3])
+                ones = torch.tensor([1]).cuda()
+                test = test*edge_i
+                test = test+ones
+                print("============+++++========")
+                print(test.max())
+                print(test.min())
+                print(test.shape)
+                
+                cv2.imwrite(os.path.join('./context_holes/edge_i', '{:s}.png'.format(str(i))), test[0][0].cpu().numpy())
+                
+                # context=context_holes
                
                 
                
@@ -241,6 +293,8 @@ class Inpainter():
                 holes *= bbox
                 edge = torch.zeros_like(holes)
                 context_rgb = rgb * context
+                
+                
                 
                 # .......
                 # print((.permute(0, 2, 3, 1)[0, :, :, 0]*alpha_i[0, :, :]).cpu().numpy().shape)
@@ -258,7 +312,7 @@ class Inpainter():
                     # only keep the content whose depth is smaller than the upper limit of the current layer
                     # otherwise the inpainted content on the far-depth edge will falsely occlude the next layer.
                     inpainted_rgba_i *= depth_near_mask
-                    inpainted_depth_i = refine_near_depth_discontinuity(inpainted_depth_i, inpainted_rgba_i[:, [-1]], edges=edges)
+                    inpainted_depth_i = refine_near_depth_discontinuity(inpainted_depth_i, inpainted_rgba_i[:, [-1]])
 
                 inpainted_alpha_i = inpainted_rgba_i[:, [-1]].bool()
                 mask_wrong_ordering = (inpainted_depth_i <= pre_inpainted_depth) * inpainted_alpha_i

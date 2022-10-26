@@ -30,6 +30,7 @@ from new_inpainting.utils import (
     apply_scale_shift)
 from new_inpainting.model import SpaceTimeModel
 import time
+import open3d as o3d
 
 
 def paint_run(args, name_dir):
@@ -133,9 +134,20 @@ def paint_run(args, name_dir):
         
                     
         depth= read_MiDaS_depth(sample['depth_fi'], 3.0, config['output_h'], config['output_w'])
+
+        #TODO: check if able to convert disp_og into three dimension       
+        disp_og = depth / depth.max()
+        # disp_og *= (255.0/disp_og.max())
+        # disp_og = disp_og.astype(np.uint8)
+        print("@@@@@#######$$$$$$$@@@@@@@@@@@@@")
+        print(disp_og.max())
+        print(disp_og.min())
+        print(disp_og.shape)
         
-        # with open('depth_list_og.txt', 'w') as fp:
-        #     for sublist in depth_og:
+        
+        
+        # with open('depth_readed.txt', 'w') as fp:
+        #     for sublist in depth_png:
         #         if sublist is not None:    # filter out None items
         #             print(*sublist, file=fp)
         
@@ -208,6 +220,7 @@ def paint_run(args, name_dir):
      
             rs_depth = torchvision.transforms.ToTensor()(rs_depth).float()[None]
             rs_img = torchvision.transforms.ToTensor()(rs_img).float()[None]
+
             
             
             device = "cuda:{}".format(args.local_rank)
@@ -221,47 +234,44 @@ def paint_run(args, name_dir):
             abs_grad_y = cv2.convertScaleAbs(sobel_y)
         
             edges = cv2.addWeighted(abs_grad_x, 0.5, abs_grad_y, 0.5, 0)
+            edges = edges[:,:,0]
             print("sobelllllllllllllllllll")
             print(edges.max())
             print(edges.min())
             
             cv2.imwrite('edge_k5.png', edges)
             
-            # because depth has three dimension with same num, so filter it into 1 dim
-            edges, _ = edges.min(dim=1)
-            edges_norm = np.divide(edges,255)
+            
+            # normalized edges
+            # edges_norm = np.divide(edges,255)
             
             
             edge_thd = np.quantile(edges, .75)
             print(edge_thd)
             edge_thd = 123
-            edges = edges >= edge_thd
+            edges = edges <= edge_thd
             print("edge mask shape @@@@@@@@@@@@@@@@")
             print(edges.shape)
-            edges_norm = np.multiply(edges, edges_norm)
             
-            with open('edges_sobel.txt', 'w') as fp:
-                for sublist in edges:
-                    if sublist is not None:    # filter out None items
-                        print(*sublist, file=fp)
             
-            # with open('depth_normed.txt', 'w') as fp:
-            #     for sublist in depth_normed:
+            # with open('edges_sobel.txt', 'w') as fp:
+            #     for sublist in edges:
             #         if sublist is not None:    # filter out None items
             #             print(*sublist, file=fp)
             
-            
-         
-            # filtered_image = cv2.Laplacian(img_gray, ksize=3, ddepth=cv2.CV_16S)
-            
-            # edges = cv2.Canny(image=depth_png, threshold1=100, threshold2=200)
-            
-            # edges = edges == 0
             edges = torchvision.transforms.ToTensor()(edges).float()[None].cuda()
-            edges_norm = torchvision.transforms.ToTensor()(edges_norm).float()[None].cuda()
+            edges_norm = torchvision.transforms.ToTensor()(disp_og ).float()[None].cuda()
+            # edges, _ = edges.min(dim=1)
+            # edges_norm, _ = edges_norm.min(dim=1)
+            print(edges.shape)
+            print(edges_norm.shape)
+            # edges_norm = edges*edges_norm
             print("edgessssssssssssssssssssssssss")
-            print(edges.max())
-            print(edges.min())
+            print(edges.shape)
+            print(edges_norm.shape)
+            
+           
+        
             
             
          
@@ -319,10 +329,10 @@ def paint_run(args, name_dir):
                 all_coord.append(coord[alpha_i])
                 
                 # save layered depth
+                
                 # print((depth_layers[i].permute(0, 2, 3, 1)[0, :, :, 0]*alpha_i[0, :, :]).cpu().numpy().shape)
                 # layered_depth = (depth_layers[i].permute(0, 2, 3, 1)[0, :, :, 0]*alpha_i[0, :, :]).cpu().numpy()
                 # layered_depth = ((2**(8*2))-1) * (layered_depth - layered_depth.min()) / (layered_depth.max() - layered_depth.min())
-                
                 # cv2.imwrite(os.path.join('./layered_depth', 'layer', '{:s}.png'.format(str(i))), layered_depth.astype("uint16"))
                 
                 
