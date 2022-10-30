@@ -112,8 +112,12 @@ def paint_run(args, name_dir):
         print(f"Running depth extraction at {time.time()}")
 
         data, _ = read_pfm(sample['depth_fi'])
+        print("........@@@@@@@@@@@@")
+        depth_png_path = sample['depth_fi'].split("/")[2]
+        depth_png_path = depth_png_path.split(".")[0] + ".png"
+        print(os.path.join("./depth_out/", depth_png_path, ".png"))
+        depth_png = cv2.imread(os.path.join("./depth_out/", depth_png_path))
         
-        depth_png = cv2.imread("./depth_out/15.png")
         
         # with open('depth_data.txt', 'w') as fp:
         #     for sublist in depth_png:

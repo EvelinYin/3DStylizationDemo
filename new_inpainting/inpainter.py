@@ -156,13 +156,13 @@ class Inpainter():
         
                 # save layered depth
         
-        for i in range(num_bins):
-            alpha_i = (depth >= depth_bins[i]) * (depth < depth_bins[i+1])
-            tmp_d = depth
-            print((tmp_d.permute(0, 2, 3, 1)[0, :, :, 0]*alpha_i[0, :, :]).cpu().numpy().shape)
-            layered_depth = (tmp_d.permute(0, 2, 3, 1)[0, :, :, 0]*alpha_i[0, :, :]).cpu().numpy()
-            layered_depth = ((2**(8*2))-1) * (layered_depth - layered_depth.min()) / (layered_depth.max() - layered_depth.min())
-            cv2.imwrite(os.path.join('./layered_depth', 'layer_og', '{:s}.png'.format(str(i))), layered_depth[0].astype("uint16"))
+        # for i in range(num_bins):
+        #     alpha_i = (depth >= depth_bins[i]) * (depth < depth_bins[i+1])
+        #     tmp_d = depth
+        #     print((tmp_d.permute(0, 2, 3, 1)[0, :, :, 0]*alpha_i[0, :, :]).cpu().numpy().shape)
+        #     layered_depth = (tmp_d.permute(0, 2, 3, 1)[0, :, :, 0]*alpha_i[0, :, :]).cpu().numpy()
+        #     layered_depth = ((2**(8*2))-1) * (layered_depth - layered_depth.min()) / (layered_depth.max() - layered_depth.min())
+        #     cv2.imwrite(os.path.join('./layered_depth', 'layer_og', '{:s}.png'.format(str(i))), layered_depth[0].astype("uint16"))
         
         
         
@@ -176,10 +176,10 @@ class Inpainter():
         # edges = edges * edges_norm
         thd = torch.quantile(edges_norm, 0.95)
         print(thd)
-        edges_norm = edges*edges_norm
+        # edges_norm = edges*edges_norm
         
         # TODO: mulyiply edges with norm edges
-        # edges = erosion(edges, self.context_erosion_kernel, engine = 'convolution', min_to_max=True, thd=thd)
+        edges = erosion(edges, self.context_erosion_kernel, engine = 'convolution', min_to_max=True, thd=thd)
         print("aiheihehehahahahahahahahah")
         print(edges.max())
         print(edges.min())
