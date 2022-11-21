@@ -190,13 +190,9 @@ def erosion(
         neighborhood[kernel == 0] = -max_val
 
     if engine == 'unfold':
-        print(output.shape)
         output = output.unfold(2, se_h, 1)
-        print("unfold 11111111111111")
-        print(output.shape)
         output = output.unfold(3, se_w, 1)
-        print("unfold 2222222222222")
-        print(output.shape)
+        
         
         # output=output.cpu()
         # neighborhood=neighborhood.cpu()
@@ -206,9 +202,7 @@ def erosion(
         # print((output - neighborhood).shape)
         # print(neighborhood)
         output, _ = torch.min(output - neighborhood, 4)
-        print(output.shape)
         output, _ = torch.min(output, 4)
-        print(output.shape)
     elif engine == 'convolution':
         
         B, C, H, W = tensor.size()
@@ -220,33 +214,31 @@ def erosion(
         # print(pad_e)
         # print(B)
         # print(C)
-        print("now 2d convolution")
+        # print("now 2d convolution")
         
         output = F.conv2d(
             output.view(B * C, 1, Hpad, Wpad), reshape_kernel, padding=0, bias=-neighborhood.view(-1)
         )
-        print(output.shape)
-        print(reshape_kernel.shape)
+        # print(output.shape)
+        # print(reshape_kernel.shape)
         if min_to_max == False:
-            if edge_i != None:
-                print("?????????????''''''''''''''''''''")
-                print(edge_i.shape)
-                edge_rep = edge_i.repeat(1,reshape_kernel.shape[0],1,1)
-                print(edge_rep.shape)
-                output = torch.add(output, edge_rep)
-                print(output.shape)
             output, _ = output.min(dim=1)
-            print(output.shape)
         else:
-            output = output >= thd
+            # output = output >= thd
             output, _ = output.max(dim=1)
+            
         
         output = output.view(B, C, H, W)
     else:
         raise NotImplementedError(f"engine {engine} is unknown, use 'convolution' or 'unfold'")
 
-    print((output >= torch.ones(output.shape).cuda()).long().shape)
-    return (output >= torch.ones(output.shape).cuda()).long()
+    if edge_i != None:
+        print("**************************************")
+        print(output.shape)
+        print(edge_i.shape)
+        output = torch.gt(output, 0).int() | torch.gt(edge_i, 0).int()
+        
+    return output
 
 
 def opening(

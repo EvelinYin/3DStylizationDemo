@@ -30,7 +30,7 @@ from new_inpainting.utils import (
     apply_scale_shift)
 from new_inpainting.model import SpaceTimeModel
 import time
-import open3d as o3d
+import torchvision.utils as vutils
 
 
 def paint_run(args, name_dir):
@@ -108,15 +108,15 @@ def paint_run(args, name_dir):
         print("Current Source ==> ", sample['src_pair_name'])
         mesh_fi = os.path.join(config['mesh_folder'], sample['src_pair_name'] +'.ply')
         image = imageio.imread(sample['ref_img_fi'])
+        
 
         print(f"Running depth extraction at {time.time()}")
 
         data, _ = read_pfm(sample['depth_fi'])
-        print("........@@@@@@@@@@@@")
-        depth_png_path = sample['depth_fi'].split("/")[2]
-        depth_png_path = depth_png_path.split(".")[0] + ".png"
-        print(os.path.join("./depth_out/", depth_png_path, ".png"))
-        depth_png = cv2.imread(os.path.join("./depth_out/", depth_png_path))
+        
+        # depth_png_path = sample['depth_fi'].split("/")[2]
+        # depth_png_path = depth_png_path.split(".")[0] + ".png"
+        # depth_png = cv2.imread(os.path.join("./depth_out/", depth_png_path))
         
         
         # with open('depth_data.txt', 'w') as fp:
@@ -134,20 +134,24 @@ def paint_run(args, name_dir):
         else:
             config['gray_image'] = False
         
+        
         image = cv2.resize(image, (config['output_w'], config['output_h']), interpolation=cv2.INTER_NEAREST)
         
                     
-        depth= read_MiDaS_depth(sample['depth_fi'], 3.0, config['output_h'], config['output_w'])
+        depth, disp= read_MiDaS_depth(sample['depth_fi'], 3.0, config['output_h'], config['output_w'])
+        
+        
 
         #TODO: check if able to convert disp_og into three dimension       
-        disp_og = depth / depth.max()
+        # disp_og = depth / depth.max()
         # disp_og *= (255.0/disp_og.max())
         # disp_og = disp_og.astype(np.uint8)
         print("@@@@@#######$$$$$$$@@@@@@@@@@@@@")
-        print(disp_og.max())
-        print(disp_og.min())
-        print(disp_og.shape)
-        
+        print(disp.max())
+        print(disp.min())
+        print(disp.shape)
+        cv2.imwrite(os.path.join('./layered_depth', 'disparity.png'), cv2.normalize(disp, None, alpha = 0, beta = 255, norm_type = cv2.NORM_MINMAX, dtype = cv2.CV_32F))
+        depth_png = cv2.normalize(disp, None, alpha = 0, beta = 255, norm_type = cv2.NORM_MINMAX, dtype = cv2.CV_32F)
         
         
         # with open('depth_readed.txt', 'w') as fp:
@@ -216,11 +220,7 @@ def paint_run(args, name_dir):
             
             rs_img = image    
             rs_depth = depth
-            print("testtttt image shapeeeeeeeeeeeee")
-            print(image.shape)
-            print(image)
-            # edges = edge_detector(image)
-            # print(edges>=0.5)
+
      
             rs_depth = torchvision.transforms.ToTensor()(rs_depth).float()[None]
             rs_img = torchvision.transforms.ToTensor()(rs_img).float()[None]
@@ -238,7 +238,6 @@ def paint_run(args, name_dir):
             abs_grad_y = cv2.convertScaleAbs(sobel_y)
         
             edges = cv2.addWeighted(abs_grad_x, 0.5, abs_grad_y, 0.5, 0)
-            edges = edges[:,:,0]
             print("sobelllllllllllllllllll")
             print(edges.max())
             print(edges.min())
@@ -249,11 +248,16 @@ def paint_run(args, name_dir):
             # normalized edges
             # edges_norm = np.divide(edges,255)
             
+            # edges_norm = edges / edges.max()
+            # depth_norm = depth_png / depth_png.max()
+            # edge_resp = np.multiply(edges_norm, depth_norm)
             
-            edge_thd = np.quantile(edges, .75)
+            
+            # edge_thd = np.quantile(edge_resp, .95)
+            edge_thd = np.quantile(edges, .95)
             print(edge_thd)
-            edge_thd = 123
-            edges = edges <= edge_thd
+            # edge_thd = 123
+            edges = edges >= edge_thd
             print("edge mask shape @@@@@@@@@@@@@@@@")
             print(edges.shape)
             
@@ -264,25 +268,26 @@ def paint_run(args, name_dir):
             #             print(*sublist, file=fp)
             
             edges = torchvision.transforms.ToTensor()(edges).float()[None].cuda()
-            edges_norm = torchvision.transforms.ToTensor()(disp_og ).float()[None].cuda()
+            depth_png = torchvision.transforms.ToTensor()(depth_png ).float()[None].cuda()
             # edges, _ = edges.min(dim=1)
             # edges_norm, _ = edges_norm.min(dim=1)
             print(edges.shape)
-            print(edges_norm.shape)
-            # edges_norm = edges*edges_norm
-            print("edgessssssssssssssssssssssssss")
-            print(edges.shape)
-            print(edges_norm.shape)
             
            
-        
-            
-            
-         
             inpainter = Inpainter(args)
             scale_shift = torch.tensor([1., 0.]).float()[None][0]
             rs_depth = apply_scale_shift(rs_depth, scale_shift[0], scale_shift[1])
-            rgba_layers, depth_layers, mask_layers = inpainter.sequential_inpainting(rs_img, rs_depth, edges, edges_norm)
+            
+            # layered_depth = depth
+            # # print(test_dd.shape)
+            # # layered_depth = (test_dd.permute(0, 2, 3, 1)[0, :, :, 0]).cpu().numpy()
+            # # layered_depth = (tmp_d.permute(0, 2, 3, 1)[0, :, :, 0]*alpha_i[0, :, :]).cpu().numpy()
+            # # layered_depth = ((2**(8*2))-1) * (layered_depth - layered_depth.min()) / (layered_depth.max() - layered_depth.min())
+            # layered_depth = ((2**(8*2))-1) * (layered_depth - layered_depth.min()) / (layered_depth.max() - layered_depth.min())
+            # cv2.imwrite(os.path.join('./layered_depth', 'test_dd.png'), layered_depth.astype("uint16"))
+            
+            
+            rgba_layers, depth_layers, mask_layers = inpainter.sequential_inpainting(rs_img, rs_depth, edges, depth_png)
 
             h, w = config['original_h'], config['original_w']
             coord1 = get_coord_grids_pt(h, w, device=device).float()
@@ -297,6 +302,7 @@ def paint_run(args, name_dir):
 
             
             depth_layers = apply_scale_shift(depth_layers, scale_shift[0], scale_shift[1])
+            
             
             
             num_layers = len(rgba_layers)
@@ -334,10 +340,22 @@ def paint_run(args, name_dir):
                 
                 # save layered depth
                 
+                
+                tmp_d = 1. / depth_layers[i]
+                
+                tmp_d = (tmp_d[0, 0, :, :]* alpha_i[0, :, :]).cpu().numpy()
+                tmp_d = cv2.normalize(tmp_d, None, alpha = 0, beta = 255, norm_type = cv2.NORM_MINMAX, dtype = cv2.CV_32F)
+                print(tmp_d.max())
+                print(tmp_d.min())
+                # tmp_d = tmp_d * alpha_i[0, :, :].cpu().numpy()
+                
                 # print((depth_layers[i].permute(0, 2, 3, 1)[0, :, :, 0]*alpha_i[0, :, :]).cpu().numpy().shape)
                 # layered_depth = (depth_layers[i].permute(0, 2, 3, 1)[0, :, :, 0]*alpha_i[0, :, :]).cpu().numpy()
-                # layered_depth = ((2**(8*2))-1) * (layered_depth - layered_depth.min()) / (layered_depth.max() - layered_depth.min())
-                # cv2.imwrite(os.path.join('./layered_depth', 'layer', '{:s}.png'.format(str(i))), layered_depth.astype("uint16"))
+                cv2.imwrite(os.path.join('./layered_depth', 'layer_inpainted', '{:s}.png'.format(str(i))), tmp_d)
+                
+                tmp_r = ((rgba_i*alpha_i).permute(0, 2, 3, 1)[0]).cpu().numpy()
+                tmp_r = cv2.normalize(tmp_r, None, alpha = 0, beta = 255, norm_type = cv2.NORM_MINMAX, dtype = cv2.CV_32F)
+                imageio.imwrite(os.path.join('./layered_depth/rgb_inpainted', '{:s}.png'.format(str(i))), tmp_r) 
                 
                 
 
@@ -358,6 +376,8 @@ def paint_run(args, name_dir):
             
             all_depth = all_depth.cpu().numpy()     
             all_coord = all_coord.cpu().numpy()
+            
+            
            
             
             out = {'uv': all_coord[..., :2].astype(np.int16), 

@@ -977,14 +977,14 @@ def read_MiDaS_depth(disp_fi, disp_rescale=10., h=None, w=None):
         disp, _ = read_pfm(disp_fi)
     else:
         disp = imageio.imread(disp_fi).astype(np.float32)
-    disp = disp - disp.min()
-    disp = cv2.blur(disp / disp.max(), ksize=(3, 3)) * disp.max()
-    disp = (disp / disp.max()) * disp_rescale
+    disp_norm = disp - disp.min()
+    disp_norm = cv2.blur(disp_norm / disp_norm.max(), ksize=(3, 3)) * disp_norm.max()
+    disp_norm = (disp_norm / disp_norm.max()) * disp_rescale
     if h is not None and w is not None:
-        disp = resize(disp / disp.max(), (h, w), order=1) * disp.max()
-    depth = 1. / np.maximum(disp, 0.05)
+        disp_norm = resize(disp_norm / disp_norm.max(), (h, w), order=1) * disp_norm.max()
+    depth = 1. / np.maximum(disp_norm, 0.05)
 
-    return depth
+    return depth, disp_norm
 
 def follow_image_aspect_ratio(depth, image):
     H, W = image.shape[:2]
