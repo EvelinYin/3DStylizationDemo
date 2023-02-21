@@ -139,8 +139,8 @@ def paint_run(args, name_dir):
         
                     
         depth, disp= read_MiDaS_depth(sample['depth_fi'], 3.0, config['output_h'], config['output_w'])
-        
-        
+        print("()()()()()()()()()()()()()()()")
+        print(sample['ref_img_fi'])        
 
         #TODO: check if able to convert disp_og into three dimension       
         # disp_og = depth / depth.max()

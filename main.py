@@ -3,6 +3,7 @@ from LST_libs.run_LST import LST_run
 from Midas_lib.run_depth import depth_run
 from Inpainting_lib.run_inpainting import paint_run
 from Render_lib.run_render import render_run
+from AdaAttN.run_style  import adaattn_run
 import torch
 from new_inpainting.config import config_parser
 # TODO:delete
@@ -70,7 +71,7 @@ if __name__ == "__main__":
     parser.add_argument('-fov', '--fov', type=float, default=None,
                         help='output (vertical) field of view')
     
-    parser.add_argument('-cam', '--motion', type=str, default='circle', 
+    parser.add_argument('-cam', '--motion', type=str, default='ken_burns', 
                         choices=('zoom', 'dolly_zoom', 'ken_burns', 
                                  'swing', 'circle', 'static'),
                         help='camera motion')
@@ -88,6 +89,24 @@ if __name__ == "__main__":
                         help='if True, apply anti-aliasing')
     # parser.add_argument('--config', type=str, default='argument.yml',help='Configure of post processing')
     
+    #AdaAttn
+#     --content_path datasets/contents \
+# --style_path datasets/styles \
+# --name AdaAttN \
+# --model adaattn \
+# --dataset_mode unaligned \
+# --load_size 512 \
+# --crop_size 512 \
+# --image_encoder_path checkpoints/vgg_normalised.pth \
+# --gpu_ids 0 \
+# --skip_connection_3 \
+# --shallow_layer 
+
+
+    # parser.add_argument('--name', default="AdaAttN")
+    # parser.add_argument('--name', default="AdaAttN")
+    # parser.add_argument('--name', default="AdaAttN")
+    
     # new inpainting
     args = config_parser(parser)
 
@@ -104,10 +123,14 @@ if __name__ == "__main__":
     torch.backends.cudnn.benchmark = True
 
     # compute depth maps
-    depth_run(args.contentPath, args.depth_out, args.model_weights, args.model_type, args.optimize)
+    # depth_run(args.contentPath, args.depth_out, args.model_weights, args.model_type, args.optimize)
 
     # compute LST
-    LST_run(parser)
+    # LST_run(parser)
+    
+    #AdaAttn
+    # adaattn_run()
+    
     
     name_dir = {}
     # img_names = glob.glob(os.path.join(args.contentPath, "*"))
