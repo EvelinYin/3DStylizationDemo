@@ -129,6 +129,7 @@ class AdaAttNModel(BaseModel):
         self.c = input_dict['c'].to(self.device)
         self.s = input_dict['s'].to(self.device)
         self.image_paths = input_dict['name']
+        
 
     def encode_with_intermediate(self, input_img):
         results = [input_img]

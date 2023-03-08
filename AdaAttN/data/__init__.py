@@ -27,6 +27,7 @@ def find_dataset_using_name(dataset_name):
     
     dataset = None
     target_dataset_name = dataset_name.replace('_', '') + 'dataset'
+    
     for name, cls in datasetlib.__dict__.items():
         if name.lower() == target_dataset_name.lower() \
            and issubclass(cls, BaseDataset):
@@ -83,4 +84,7 @@ class CustomDatasetDataLoader:
 def create_dataset(opt, sampler=None):
     data_loader = CustomDatasetDataLoader(opt, sampler)
     dataset = data_loader.load_data()
+    print("+++++))))))000000")
+    for i, data in enumerate(dataset):
+        print(data['name'])
     return dataset

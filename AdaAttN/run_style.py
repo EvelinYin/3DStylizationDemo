@@ -34,28 +34,11 @@ from .util.visualizer import save_images
 from .util import html
 import argparse
 from .options.test_options import TestOptions
+# import torchvision.utils as vutils
 
 
-def adaattn_run():
-    # parser = argparse.ArgumentParser()
-    # parser.add_argument('--content_path', default="data/content/")
-    # parser.add_argument('--style_path', default="data/style/")
-    # parser.add_argument('--name', default="AdaAttN")
-    # parser.add_argument('--dataset_mode', default="unaligned")
-    # parser.add_argument('--load_size', default="512")
-    # parser.add_argument('--crop_size', default="512")
-    # parser.add_argument('--image_encoder_path', default="checkpoints/vgg_normalised.pth")
-    # parser.add_argument('--gpu_ids', default="0")
-    
-    # ps = argparse.ArgumentParser()
-    # ps.add_argument('--crop_size111', default="512")
-    # t = TestOptions().initialize(ps)
-    print("???!")
-    # opt = t.parse_args()  # get test options
-    # print(opt.crop_size)
-    
+def adaattn_run():  
     opt = TestOptions().parse()
-    print("???!!!")
     # hard-code some parameters for test
     opt.num_threads = 0   # test code only supports num_threads = 0
     opt.batch_size = 1    # test code only supports batch_size = 1
@@ -83,7 +66,11 @@ def adaattn_run():
         model.test()           # run inference
         visuals = model.get_current_visuals()  # get image results
         img_path = model.get_image_paths()     # get image paths
+        print(";;;;;;;;")
+        print(img_path)
+        # img_path = "./LST_out"
         if i % 5 == 0:  # save images to an HTML file
             print('processing (%04d)-th image... %s' % (i, img_path))
         save_images(webpage, visuals, img_path, width=opt.display_winsize)
+        # vutils.save_image(visuals,'%s/%s_%s.png'%(opt.outf,contentName,styleName),normalize=True,scale_each=True,nrow=opt.batchSize)
     webpage.save()  # save the HTML

@@ -25,7 +25,7 @@ def save_images(webpage, visuals, image_path, width=256):
 
     This function will save images stored in 'visuals' to the HTML file specified by 'webpage'.
     """
-    image_dir = webpage.get_image_dir()
+    # image_dir = webpage.get_image_dir()
     short_path = ntpath.basename(image_path[0])
     name = os.path.splitext(short_path)[0]
 
@@ -33,9 +33,14 @@ def save_images(webpage, visuals, image_path, width=256):
     ims, txts, links = [], [], []
 
     for label, im_data in visuals.items():
+        if label == "c" or label == "s":
+            continue
         im = util.tensor2im(im_data)
-        image_name = '%s_%s.png' % (name, label)
-        save_path = os.path.join(image_dir, image_name)
+        # image_name = '%s_%s.png' % (name, label)
+        image_name = '%s.png' % (name)
+        save_path = os.path.join("./LST_out/", image_name)
+        print("poopoppopopopopopop")
+        print(save_path)
         util.save_image(im, save_path)
         ims.append(image_name)
         txts.append(label)
