@@ -47,7 +47,9 @@ def paint_run(args, name_dir):
     os.makedirs(os.path.join(config['ldi_folder'], 'ldi'), exist_ok=True)
 
     # input folder list
-    sample_list = get_MiDaS_samples(config['LST_folder'], config['depth_folder'], config, config['specific'], name_dir=name_dir)
+    print(config['style_folder'])
+    print(config['depth_folder'])
+    sample_list = get_MiDaS_samples(config['style_folder'], config['depth_folder'], config, config['specific'], name_dir=name_dir)
     
     # normal_canvas, all_canvas = None, None
 
@@ -114,10 +116,6 @@ def paint_run(args, name_dir):
 
         data, _ = read_pfm(sample['depth_fi'])
         
-        # depth_png_path = sample['depth_fi'].split("/")[2]
-        # depth_png_path = depth_png_path.split(".")[0] + ".png"
-        # depth_png = cv2.imread(os.path.join("./depth_out/", depth_png_path))
-        
         
         # with open('depth_data.txt', 'w') as fp:
         #     for sublist in depth_png:
@@ -139,17 +137,18 @@ def paint_run(args, name_dir):
         
                     
         depth, disp= read_MiDaS_depth(sample['depth_fi'], 3.0, config['output_h'], config['output_w'])
-        print("()()()()()()()()()()()()()()()")
-        print(sample['ref_img_fi'])        
+        
+        
+        # TODO: delete
+        test_layer_d = imageio.imread("."+sample['depth_fi'].split(".")[1]+".png") / 65535.
+        test_layer_d = median_filter(test_layer_d, size=5)
+        test_layer_d = 1. / np.maximum(test_layer_d, 1e-2)
+              
 
         #TODO: check if able to convert disp_og into three dimension       
         # disp_og = depth / depth.max()
         # disp_og *= (255.0/disp_og.max())
         # disp_og = disp_og.astype(np.uint8)
-        print("@@@@@#######$$$$$$$@@@@@@@@@@@@@")
-        print(disp.max())
-        print(disp.min())
-        print(disp.shape)
         cv2.imwrite(os.path.join('./layered_depth', 'disparity.png'), cv2.normalize(disp, None, alpha = 0, beta = 255, norm_type = cv2.NORM_MINMAX, dtype = cv2.CV_32F))
         depth_png = cv2.normalize(disp, None, alpha = 0, beta = 255, norm_type = cv2.NORM_MINMAX, dtype = cv2.CV_32F)
         
@@ -164,6 +163,7 @@ def paint_run(args, name_dir):
 
         if not(config['load_ply'] is True and os.path.exists(mesh_fi)):
             vis_photos, vis_depths = sparse_bilateral_filtering(depth.copy(), image.copy(), config, num_iter=config['sparse_iter'], spdb=False)
+            
             depth = vis_depths[-1]
             model = None
             torch.cuda.empty_cache()
@@ -285,6 +285,11 @@ def paint_run(args, name_dir):
             # # layered_depth = ((2**(8*2))-1) * (layered_depth - layered_depth.min()) / (layered_depth.max() - layered_depth.min())
             # layered_depth = ((2**(8*2))-1) * (layered_depth - layered_depth.min()) / (layered_depth.max() - layered_depth.min())
             # cv2.imwrite(os.path.join('./layered_depth', 'test_dd.png'), layered_depth.astype("uint16"))
+            
+            # TODO: delete!
+            test_layer_d = resize_img(test_layer_d, 1)
+            test_layer_d = torchvision.transforms.ToTensor()(test_layer_d).float()[None].cuda()
+            rs_depth = test_layer_d
             
             
             rgba_layers, depth_layers, mask_layers = inpainter.sequential_inpainting(rs_img, rs_depth, edges, depth_png)

@@ -58,13 +58,7 @@ class BaseOptions():
         parser.add_argument('--verbose', action='store_true', help='if specified, print more debugging information')
         parser.add_argument('--suffix', default='', type=str, help='customized suffix: opt.name = opt.name + suffix: e.g., {model}_{netG}_size{load_size}')
         parser.add_argument('--image_encoder_path', default='checkpoints/AdaAttN_model/vgg_normalised.pth', type=str)
-        # parser.add_argument('--skip_connection_3')
-        # parser.add_argument('--shallow_layer')
-        # parser.set_defaults(image_encoder_path = 'checkpoints/vgg_normalised.pth')
-        print("????why")
-        # optt, _ = parser.parse_known_args()
-        # print(optt.content_path)
-        # print(parser.crop_size)
+        
         
         self.initialized = True
         return parser

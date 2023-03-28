@@ -38,7 +38,7 @@ def save_images(webpage, visuals, image_path, width=256):
         im = util.tensor2im(im_data)
         # image_name = '%s_%s.png' % (name, label)
         image_name = '%s.png' % (name)
-        save_path = os.path.join("./LST_out/", image_name)
+        save_path = os.path.join("./AdaAttN_out/", image_name)
         print("poopoppopopopopopop")
         print(save_path)
         util.save_image(im, save_path)

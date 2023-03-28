@@ -147,7 +147,7 @@ class Inpainter():
      
         
         
-        depth_bins = get_depth_bins(depth)
+        depth_bins = get_depth_bins(depth, num_bins=3)
         
         
         
@@ -275,12 +275,28 @@ class Inpainter():
                 pre_inpainted_depth = depth * alpha_i
                 
                 
-                tmp_d = 1. / depth
-                tmp_d = tmp_d[0, 0, :, :].cpu().numpy()
-                tmp_d = cv2.normalize(tmp_d, None, alpha = 0, beta = 255, norm_type = cv2.NORM_MINMAX, dtype = cv2.CV_32F)
-                tmp_d = tmp_d * alpha_i[0, 0, :, :].cpu().numpy() * depth_i[0, 0, :, :].float().cpu().numpy()
+                # tmp_d = 1. / depth
+                # tmp_d = tmp_d[0, 0, :, :].cpu().numpy()
+                # tmp_d = cv2.normalize(tmp_d, None, alpha = 0, beta = 255, norm_type = cv2.NORM_MINMAX, dtype = cv2.CV_32F)
+                # tmp_d = tmp_d * alpha_i[0, 0, :, :].cpu().numpy() * depth_i[0, 0, :, :].float().cpu().numpy()
                 
-                cv2.imwrite(os.path.join('./layered_depth', 'layer_erosion', '{:s}.png'.format(str(i))), tmp_d)
+                # cv2.imwrite(os.path.join('./layered_depth', 'layer_erosion', '{:s}.png'.format(str(i))), tmp_d)
+                
+                
+                # green = torch.tensor([[0, 250, 68]]).cuda()
+                # green = green.repeat(alpha_i_eroded.shape[2], alpha_i_eroded.shape[3], 1)
+                # # print(green.shape)
+                # rgb_filter = ((1. - alpha_i) + alpha_i_eroded)
+                # rgb_filter = (rgb*(1. - rgb_filter)).permute(0, 2, 3, 1)[0]
+                # rgb_filter = (rgb_filter!=0).float()
+                # rgb_filter_rev = 1. - rgb_filter
+                # green = (rgb_filter * green).cpu().numpy()
+                # all_rgbas = cv2.normalize(all_rgbas, None, alpha = 0, beta = 255, norm_type = cv2.NORM_MINMAX, dtype = cv2.CV_32F)      
+                # print("====")
+                # t = all_rgbas * rgb_filter_rev.cpu().numpy()
+                # all_rgbas = t + green
+                # print(all_rgbas.shape)
+                # imageio.imwrite(os.path.join('./layered_depth/rgbs', '{:s}.png'.format(str(i))), all_rgbas) 
             else:
                 
                 alpha_i_eroded = erosion(alpha_i, self.context_erosion_kernel, engine = 'convolution', edge_i = edge_i)
@@ -325,13 +341,35 @@ class Inpainter():
                 edge = torch.zeros_like(holes)
                 context_rgb = rgb * context
                 
+                # Original code
                 # all_rgbas = (context_rgb.permute(0, 2, 3, 1)).cpu().numpy()
                 # all_rgbas = all_rgbas[0, :, :, :3]
-                # print("rgbbbbbbbbbbbbbbbbbbbbbb")
-                # print(all_rgbas.shape)
-                # all_rgbas = cv2.normalize(all_rgbas, None, alpha = 0, beta = 255, norm_type = cv2.NORM_MINMAX, dtype = cv2.CV_32F)
                 
-                # cv2.imwrite(os.path.join('./layered_depth/rgbs', '{:s}.png'.format(str(i))), all_rgbas)
+                yellow = torch.tensor([[255, 255, 0]]).cuda()
+                yellow = yellow.repeat(alpha_i_eroded.shape[2], alpha_i_eroded.shape[3], 1)
+                test = (1. - edges)*alpha_i
+                test = (rgb*test).permute(0, 2, 3, 1)[0]
+                test = (test!=0).float()
+                test_rev = 1. - test
+                yellow = (test * yellow).cpu().numpy() 
+                
+                print("rgbbbbbbbbbbbbbbbbbbbbbb")
+                green = torch.tensor([[0, 250, 68]]).cuda()
+                green = green.repeat(alpha_i_eroded.shape[2], alpha_i_eroded.shape[3], 1)
+                # print(green.shape)
+                rgb_filter = ((1. - alpha_i) + alpha_i_eroded)
+                rgb_filter = (rgb*(1. - rgb_filter)).permute(0, 2, 3, 1)[0]
+                rgb_filter = (rgb_filter!=0).float()
+                rgb_filter_rev = 1. - rgb_filter
+                green = (rgb_filter * green).cpu().numpy()
+                all_rgbas = cv2.normalize(all_rgbas, None, alpha = 0, beta = 255, norm_type = cv2.NORM_MINMAX, dtype = cv2.CV_32F)      
+                print("====")
+                t1 = all_rgbas * test_rev.cpu().numpy()
+                all_rgbas = t1 + yellow
+                t = all_rgbas * rgb_filter_rev.cpu().numpy()
+                all_rgbas = t + green
+                print(all_rgbas.shape)
+                imageio.imwrite(os.path.join('./layered_depth/rgbs', '{:s}.png'.format(str(i))), all_rgbas) 
                 
                 
                 
@@ -367,8 +405,6 @@ class Inpainter():
                 pre_alpha[inpainted_alpha_i] = True
                 pre_inpainted_depth[inpainted_alpha_i > 0] = inpainted_depth_i[inpainted_alpha_i > 0]
 
-        print("wobulijpefhoseieqpoiqurpeaihfoiseuhfcisuducsfgwiurgfi")
-        print(len(depth_layers))
         rgba_layers = torch.stack(rgba_layers)
         depth_layers = torch.stack(depth_layers)
         mask_layers = torch.stack(mask_layers)

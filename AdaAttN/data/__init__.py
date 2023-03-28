@@ -84,7 +84,6 @@ class CustomDatasetDataLoader:
 def create_dataset(opt, sampler=None):
     data_loader = CustomDatasetDataLoader(opt, sampler)
     dataset = data_loader.load_data()
-    print("+++++))))))000000")
     for i, data in enumerate(dataset):
         print(data['name'])
     return dataset

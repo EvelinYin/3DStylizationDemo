@@ -11,7 +11,7 @@ class TestOptions(BaseOptions):
         print('kkkkkk')
         # print(parser.crop_size111)
         parser = BaseOptions.initialize(self, parser)  # define shared options
-        parser.add_argument('--results_dir', type=str, default='./LST_out/', help='saves results here.')
+        parser.add_argument('--results_dir', type=str, default='./AdaAttN_out/', help='saves results here.')
         parser.add_argument('--phase', type=str, default='test', help='train, val, test, etc')
         # Dropout and Batchnorm has different behavioir during training and test.
         parser.add_argument('--eval', action='store_true', help='use eval mode during test time.')
